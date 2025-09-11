@@ -1,0 +1,6 @@
+export const environment = {
+    production: true,
+    apiUrl : "http://localhost:3002",
+    userImagesUrl : "http://localhost:3002/static/images",
+    filesUrl : "http://localhost:3002/files",
+};

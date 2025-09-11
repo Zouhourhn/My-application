@@ -1,0 +1,326 @@
+<div class="dashboard">
+  
+  <div class="cards-column">
+   
+    <div class="card-pair">
+      <mat-card class="kpi-card">
+        <img src="/assets/images/svgs/date_range_49dp_000000_FILL0_wght400_GRAD0_opsz48.svg" alt="durée">
+        <h3>Durée moyenne</h3>
+        <p class="kpi-value">{{ avgDuration }} jours</p>
+      </mat-card>
+      
+      <mat-card class="kpi-card">
+        <img src="/assets/images/svgs/acute_36dp_000000_FILL0_wght400_GRAD0_opsz40.svg" alt="livraison">
+        <h3>Livraison à temps</h3>
+        <p class="kpi-value">{{ onTimeRate }}%</p>
+      </mat-card>
+    </div>
+
+    
+    <div class="card-pair">
+      <mat-card class="kpi-card">
+        <img src="/assets/images/svgs/warning_49dp_000000_FILL0_wght400_GRAD0_opsz48.svg" alt="retard">
+        <h3>Projets en retard</h3>
+        <p class="kpi-value">{{ lateProjects }}</p>
+      </mat-card>
+      
+      <mat-card class="kpi-card">
+        <img src="/assets/images/svgs/group-svgrepo-com (1).svg">
+        <h3>Taille moyenne des équipes</h3>
+      <div class="kpi-value">{{ teamSizeData.average || 0 }} membres</div>
+      <div class="details">
+        <div *ngFor="let project of teamSizeData.teamSizes || []" class="detail-item">
+          <span>{{ project.project }}</span>
+          <span>{{ project.size }} membres</span>
+        </div>
+      </div>
+      </mat-card>
+    </div>
+  </div>
+
+ 
+  <div class="chart-container">
+    <div class="header">
+      <h3>Nombre de projets par chef d’équipe</h3>
+      <div class="legend">
+        <div class="legend-item">
+          <div class="color-box"></div>
+          <span>Projets</span>
+        </div>
+      </div>
+    </div>
+    <div id="teamLeadersChart">
+      <apx-chart
+        [series]="teamLeadersChart.series"
+        [chart]="teamLeadersChart.chart"
+        [xaxis]="teamLeadersChart.xaxis"
+        [yaxis]="teamLeadersChart.yaxis"
+        [colors]="teamLeadersChart.colors"
+        [plotOptions]="teamLeadersChart.plotOptions"
+        [dataLabels]="teamLeadersChart.dataLabels"
+        [tooltip]="teamLeadersChart.tooltip">
+      </apx-chart>
+    </div>
+  </div>
+  
+  <mat-card class="ratio-card">
+    <h3>Projets</h3>
+  <div class="chart-container">
+    <apx-chart
+      [series]="projectsRatioChart.series"
+      [chart]="projectsRatioChart.chart"
+      [labels]="projectsRatioChart.labels"
+      [colors]="projectsRatioChart.colors"
+      [plotOptions]="projectsRatioChart.plotOptions">
+    </apx-chart>
+  </div>
+
+</mat-card>
+
+
+ <div class="chart-container">
+    <div class="header2">
+      <h3 class="h3"> Nombre de projets par ingénieur</h3>
+      <div class="legend">
+        <div class="legend-item">
+          <div class="color-box2"></div>
+          <span>Projets</span>
+        </div>
+      </div>
+    </div>
+    <div id="EngineerChart">
+      <apx-chart
+        [series]="enginnerChart.series"
+        [chart]="enginnerChart.chart"
+        [xaxis]="enginnerChart.xaxis"
+        [yaxis]="enginnerChart.yaxis"
+        [colors]="enginnerChart.colors"
+        [plotOptions]="enginnerChart.plotOptions"
+        [dataLabels]="enginnerChart.dataLabels"
+        [tooltip]="enginnerChart.tooltip">
+      </apx-chart>
+    </div>
+  </div>
+<div class="card">
+  <h3>🔝 Top 5 projets les plus longs</h3>
+  <ul>
+    <li *ngFor="let p of longestProjects">{{ p.name }} - {{ p.duration | number:'1.0-1' }} jours</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>🔝 Top 5 projets les plus courts</h3>
+  <ul>
+    <li *ngFor="let p of shortestProjects">{{ p.name }} - {{ p.duration | number:'1.0-1' }} jours</li>
+  </ul>
+</div>
+ <div class="cards-column">
+  <div class="card-pair">
+        <mat-card class="kpii-card">
+           <img src="/assets/images/svgs/warning_49dp_000000_FILL0_wght400_GRAD0_opsz48.svg" alt="durée">
+        <h3>Tâches en retard (actuelles)</h3>
+        <p class="kpii-value">{{ currentLateTasks }}</p>
+        </mat-card>
+        <mat-card class="kpii-card">
+          <img src="/assets/images/svgs/warning_49dp_000000_FILL0_wght400_GRAD0_opsz48.svg" alt="durée">
+        <h3>Taux tâches en retard</h3>
+        <p class="kpii-value">{{lateTasksRate}}%</p>
+        </mat-card>
+</div>
+  <div class="card-pair">
+    
+         <mat-card class="kpii-card">
+           <img src="/assets/images/svgs/date_range_49dp_000000_FILL0_wght400_GRAD0_opsz48.svg" alt="durée">
+  <h3> Taux de conformité des livraisons</h3>
+ 
+  <div class="kpii-value">{{ complianceRate }}%</div>
+         </mat-card>
+
+ <mat-card class="kpii-card">
+   <img style="color:blue" src="/assets/images/svgs/folder-svgrepo-com.svg" alt="durée">
+  <h3> Nombre moyen de fichiers par projet</h3>
+  <p class="kpii-value">{{ avgFiles | number:'1.0-1' }}</p>
+   </mat-card>
+  </div>
+       
+      </div>
+ <div class="chart-container">
+    
+<apx-chart
+      [series]="avgDurationChart.series"
+      [chart]="avgDurationChart.chart"
+      [xaxis]="avgDurationChart.xaxis"
+      [title]="avgDurationChart.title">
+    </apx-chart>
+    </div>
+ <div class="chart-container">
+     <div class="filter-buttons">
+    <button 
+      [class.active]="activePeriod === 'weekly'"
+      (click)="setPeriod('weekly')">
+      Hebdomadaire
+    </button>
+    <button 
+      [class.active]="activePeriod === 'monthly'"
+      (click)="setPeriod('monthly')">
+      Mensuel
+    </button>
+  </div>
+    <apx-chart
+      [series]="chartData.series"
+      [chart]="chartData.chart"
+      [xaxis]="chartData.xaxis"
+      [title]="chartData.title">
+    </apx-chart>
+  </div>
+<div class="table">
+  <h3>👷‍♂️ Taux d’occupation des ingénieurs</h3>
+<table border="1" cellpadding="5">
+  <thead>
+    <tr>
+      <th>Ingénieur</th>
+      <th>Heures actives</th>
+      <th>Taux d’occupation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let row of data">
+      <td>{{ row.engineerName || row._id }}</td>
+      <td>{{ row.totalActiveHours | number:'1.0-1' }} h</td>
+      <td>{{ row.occupancyRate | number:'1.0-1' }} %</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<div class="card" *ngIf="mostReliableEngineer">
+  <h4>🏆 Ingénieur le plus fiable</h4>
+  <p><strong>{{ mostReliableEngineer.engineerName }}</strong></p>
+  <p>Tâches complétées : {{ mostReliableEngineer.totalTasks }}</p>
+  <p>Tâches en retard : {{ mostReliableEngineer.lateTasks }}</p>
+  <p>Fiabilité : {{ mostReliableEngineer.reliabilityRate | number:'1.0-1' }}%</p>
+</div>
+
+
+<div class="satisfaction-card">
+      <h2>Satisfaction Client</h2>
+      
+      <div class="overall-rating">
+        <div class="big-rating">{{satisfactionData?.averageRating || 0}}/5</div>
+        <div class="rating-details">
+          <p>Basé sur {{satisfactionData?.totalRated || 0}} évaluations</p>
+        </div>
+      </div>
+
+      <div class="distribution" *ngIf="satisfactionData?.distribution?.length">
+        <h3>Détail par projet</h3>
+        <div class="project-rating" *ngFor="let item of satisfactionData?.distribution">
+          <div class="project-name">{{item.project}}</div>
+          <div class="rating">
+            <span class="rating-value">{{item.rating}}</span>
+            <mat-icon>star</mat-icon>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="!satisfactionData?.totalRated" class="no-data">
+        Aucune évaluation client disponible
+      </div>
+    </div>
+
+  <div *ngIf="isLoading" class="loading">
+    <mat-spinner diameter="40"></mat-spinner>
+    <span>Chargement des données...</span>
+  </div>
+
+    <div class="table">
+  <h3>⏱️ Temps estimé vs réel</h3>
+<table border="1" cellpadding="5">
+  <thead>
+    <tr>
+      <th>Projet</th>
+      <th> temps estimé</th>
+      <th>temps réel </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let project of timeComparisonData">
+      <td>{{ project.project }}</td>
+      <td> {{ project.estimated }}j</td>
+      <td> {{ project.actual }}j
+        <span [class.positive]="project.difference <= 0" 
+                  [class.negative]="project.difference > 0">
+              ({{ project.difference > 0 ? '+' : '' }}{{ project.difference }}j)
+            </span>
+      </td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+     <div class="kpi_pair">
+    <div class="card">
+      <h3>📋 Charge de travail</h3>
+      <div class="details">
+        <div *ngFor="let eng of workloadData" class="detail-item">
+          <span>{{ eng.user?.[0]?.fullName || 'Inconnu' }}</span>
+          <span>{{ eng.taskCount }} tâches ({{ eng.completed }} terminées)</span>
+        </div>
+      </div>
+    </div>
+<div class="card risky">
+      <h3>⚠️ Projets à risque</h3>
+      <div class="details">
+        <div *ngFor="let project of riskyProjects" class="detail-item risky">
+          <span>{{ project.name }}</span>
+          <span>
+            {{ project.lateTasks }} retards, 
+            {{ project.unassignedTasks }} non assignées
+          </span>
+        </div>
+        <div *ngIf="riskyProjects.length === 0" class="no-risk">
+          🎉 Aucun projet à risque
+        </div>
+      </div>
+    </div>
+
+</div>
+    
+     <div class="card">
+      <h3>🔄 Roulement des ingénieurs</h3>
+      <div class="kpi-value">{{ turnoverData.turnoverRate || 0 }}%</div>
+      <div class="details">
+        <p>{{ turnoverData.projectsWithTurnover || 0 }} / {{ turnoverData.totalProjects || 0 }} projets</p>
+        <p>avec changement d'équipe</p>
+      </div>
+    </div>
+
+   
+
+ <div class="chart-container">
+  <apx-chart
+    [series]="chartOptions.series"
+    [chart]="chartOptions.chart"
+    [xaxis]="chartOptions.xaxis"
+    [title]="chartOptions.title">
+  </apx-chart>
+</div>
+
+   <div class="chart-container">
+  <apx-chart
+    [series]="retourChart.series"
+    [chart]="retourChart.chart"
+    [xaxis]="retourChart.xaxis"
+    [title]="retourChart.title">
+  </apx-chart>
+</div>
+
+  </div>
+
+
+   
+
+
+  
+
+ 
+  

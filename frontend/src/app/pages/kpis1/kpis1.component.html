@@ -1,0 +1,90 @@
+<!-- first row -->
+<div class="row">
+  <div class="col-md-7 col-sm-12">
+    <!-- team leaders participation chart -->
+    <mat-card class="shadow-none theme-card b-radius-30">
+      <mat-card-header>
+        <mat-card-title class="m-b-0">{{ 'Team Leaders participations' | translate }}</mat-card-title>
+      </mat-card-header>
+      <mat-card-content class="b-t-1">
+        @if(!teamLeadersParticiaptionsChartOptions){
+        <app-empty-data></app-empty-data>
+        }@else{
+        <apx-chart [series]="teamLeadersParticiaptionsChartOptions?.series"
+          [chart]="teamLeadersParticiaptionsChartOptions?.chart"
+          [plotOptions]="teamLeadersParticiaptionsChartOptions?.plotOptions"
+          [xaxis]="teamLeadersParticiaptionsChartOptions?.xaxis">
+        </apx-chart>
+        }
+      </mat-card-content>
+    </mat-card>
+  </div>
+  <div class="col-md-5 col-sm-12">
+    <mat-card class="shadow-none theme-card b-radius-30">
+      <mat-card-header>
+        <mat-card-title class="m-b-0">{{ 'Project by status' | translate }}</mat-card-title>
+      </mat-card-header>
+      <mat-card-content class="b-t-1 justify-content-center">
+        <apx-chart
+          [series]="projectStatusPercentageChartOptions.series"
+          [chart]="projectStatusPercentageChartOptions.chart"
+          [labels]="projectStatusPercentageChartOptions.labels"
+          [responsive]="projectStatusPercentageChartOptions.responsive"
+        ></apx-chart>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+<!-- second row -->
+<div class="row">
+  <div class="col-md-6 col-sm-12">
+    <!-- team leaders participation chart -->
+    <mat-card class="shadow-none theme-card b-radius-30">
+      <mat-card-header>
+        <mat-card-title class="m-b-0">{{ 'Top 5 longest projects' | translate }}</mat-card-title>
+      </mat-card-header>
+      <mat-card-content class="b-t-1">
+        @if(!topShortestAndLonguestProjects.longest){
+          <app-empty-data></app-empty-data>
+        }@else{
+          <ul>
+            <!-- @for(p of topShortestAndLonguestProjects.longest; track p){
+              <li>{{ p.name }} - {{ p.duration | number:'1.0-1' }} jours</li>
+            } -->
+            @for(item of topShortestAndLonguestProjects.longest ; track item.project._id){
+                    <div class="d-flex align-items-start justify-content-between m-b-12 dep-hover b-b-1 p-b-4" (click)="goToProject(item.project._id)">
+                        <span class="f-s-14 f-w-600"> {{ item.project.Projectname }} </span>
+                        <span class="f-s-14 f-w-600"> {{ item.duration }}j </span>
+                    </div>
+                }
+          </ul>
+        }
+      </mat-card-content>
+    </mat-card>
+  </div>
+  <div class="col-md-6 col-sm-12">
+    <!-- team leaders participation chart -->
+    <mat-card class="shadow-none theme-card b-radius-30">
+      <mat-card-header>
+        <mat-card-title class="m-b-0">{{ 'Top 5 Shortest projects' | translate }}</mat-card-title>
+      </mat-card-header>
+      <mat-card-content class="b-t-1">
+        @if(!topShortestAndLonguestProjects.shortest){
+          <app-empty-data></app-empty-data>
+        }@else{
+          <ul>
+            <!-- @for(p of topShortestAndLonguestProjects.longest; track p){
+              <li>{{ p.name }} - {{ p.duration | number:'1.0-1' }} jours</li>
+            } -->
+            @for(item of topShortestAndLonguestProjects.shortest ; track item.project._id){
+                    <div class="d-flex align-items-center justify-content-between m-b-12 dep-hover b-b-1 p-b-4" (click)="goToProject(item.project._id)">
+                        <span class="f-s-14 f-w-600"> {{ item.project.Projectname }} </span>
+                        <span class="f-s-14 f-w-600"> {{ item.duration }}j </span>
+                    </div>
+                }
+          </ul>
+        }
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
