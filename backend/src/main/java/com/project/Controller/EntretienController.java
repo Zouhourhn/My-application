@@ -1,16 +1,10 @@
 package com.project.Controller;
 
-import java.awt.print.Pageable;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.web.bind.annotation.*;
 
 import com.project.Dto.EntretienDTO;
 import com.project.Service.EntretienService;
@@ -21,12 +15,16 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class EntretienController {
 	 @Autowired
-    private final EntretienService entretienService;
+    private EntretienService entretienService;
 
 
 	 @GetMapping
-	    public Page<EntretienDTO> getEntretien(Pageable pageable)
-	    {
+	    public Page<EntretienDTO> getEntretien(
+             @RequestParam(defaultValue = "0") int page,
+             @RequestParam(defaultValue = "10") int size
+     )
+     {
+         Pageable pageable = PageRequest.of(page, size);
 		 return entretienService.getAllEntretien(pageable);
 	    	
 	    }

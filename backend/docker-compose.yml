@@ -1,15 +1,15 @@
 version: '3.9'
 
 services:
-  app:
-    build: .
-    container_name: interview-app
-    ports:
-      - "8080:8080"
-    environment:
-      SPRING_PROFILES_ACTIVE: nk
-    depends_on:
-      - db
+  # app:
+  #   build: .
+  #   container_name: interview-app
+  #   ports:
+  #     - "8080:8080"
+  #   environment:
+  #     SPRING_PROFILES_ACTIVE: nk
+  #   depends_on:
+  #     - db
 
   db:
     image: mysql:8.0

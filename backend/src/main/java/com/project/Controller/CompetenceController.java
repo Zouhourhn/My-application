@@ -22,8 +22,8 @@ import lombok.RequiredArgsConstructor;
 @RequestMapping("competence")
 @RequiredArgsConstructor
 public class CompetenceController {
-	 @Autowired
-    private final CompetenceService competenceService;
+    @Autowired
+    private CompetenceService competenceService;
 
 
 	@GetMapping
@@ -38,8 +38,6 @@ public class CompetenceController {
     {
 	return competenceService.addOneCompetence(competence);	
     }
-
-   
 
     @DeleteMapping("/{id}")
     public void deleteOneCompetence(@PathVariable long id)

@@ -12,26 +12,19 @@ import { TranslateService } from '@ngx-translate/core';
   templateUrl: './app.component.html',
 })
 export class AppComponent implements OnInit {
-  title = 'SmartERP';
+  title = 'Interviewi';
   banner = "1";
 
   constructor(
-    private _auth : AuthService,
+    // private _auth : AuthService,
     private _message : MessageService,
     private translate: TranslateService,
   ){}
 
   ngOnInit() {
     this.initUserLanguage();
-    this._auth.autoLogin();
-
-    const banner_value = localStorage.getItem("banner");
-    if(banner_value != null || banner_value != undefined){
-      this.banner = banner_value;
-    }else{
-      this.banner = "1";
-    }
-    this.autoLogout()
+    // this._auth.autoLogin();
+    // this.autoLogout()
   }
 
   initUserLanguage(){
@@ -43,28 +36,21 @@ export class AppComponent implements OnInit {
     }
     this.translate.use('en');
   };
-
-  closeBanner(){
-    if(this.banner = "1"){
-      localStorage.setItem("banner", "0");
-      this.banner = "0";
-    }
-  }
-  autoLogout(){
-    const payload = this._auth.getAuthUser();
-    if (payload && payload.token) {
-      const tokenPayload = JSON.parse(atob(payload.token.split('.')[1]));
-      const expirationDate = new Date(tokenPayload.exp * 1000);
-      const now = new Date();
-      if (expirationDate > now) {
-        this._auth.autoLogout(expirationDate.getTime() - now.getTime());
-      } else {
-        this._auth.logout();
-        this._message.showErrorMessage("Token expired, you're logged out");
-      }
-    }else{
-      this._auth.logout();
-    }
-  }
+  // autoLogout(){
+  //   const payload = this._auth.getAuthUser();
+  //   if (payload && payload.token) {
+  //     const tokenPayload = JSON.parse(atob(payload.token.split('.')[1]));
+  //     const expirationDate = new Date(tokenPayload.exp * 1000);
+  //     const now = new Date();
+  //     if (expirationDate > now) {
+  //       this._auth.autoLogout(expirationDate.getTime() - now.getTime());
+  //     } else {
+  //       this._auth.logout();
+  //       this._message.showErrorMessage("Token expired, you're logged out");
+  //     }
+  //   }else{
+  //     this._auth.logout();
+  //   }
+  // }
 
 }

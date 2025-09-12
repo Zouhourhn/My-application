@@ -30,7 +30,7 @@ public class RecruteurServiceImplement implements RecruteurService {
 
 	}
 	@Override
-	public Page<RecruteurDTO> getAllRecruteur(java.awt.print.Pageable pageable) {
+	public Page<RecruteurDTO> getAllRecruteur(Pageable pageable) {
 		// TODO Auto-generated method stub
 		return null;
 	}

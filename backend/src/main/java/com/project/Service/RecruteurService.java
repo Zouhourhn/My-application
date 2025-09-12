@@ -1,11 +1,11 @@
 package com.project.Service;
 
 
-import java.awt.print.Pageable;
 
 import org.springframework.data.domain.Page;
 
 import com.project.Dto.RecruteurDTO;
+import org.springframework.data.domain.Pageable;
 
 
 public interface RecruteurService {

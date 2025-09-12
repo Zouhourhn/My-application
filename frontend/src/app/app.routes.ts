@@ -15,26 +15,8 @@ export const routes: Routes = [
     children: [
       {
         path: '',
-        redirectTo: '/auth',
+        redirectTo: '/admins',
         pathMatch: 'full',
-      },
-      
-      {
-        path : 'tasks',
-        loadComponent: () => import('./pages/tasks/tasks.component').then(m => m.TasksComponent),
-      },
-      {
-        path : 'tasks/:id',
-        loadComponent: () => import('./pages/task-details/task-details.component').then(m => m.TaskDetailsComponent),
-      },
-      {
-        path : 'notifications',
-        loadComponent: () => import('./pages/notifications/notifications.component').then(m => m.NotificationsComponent),
-      },
-      //projects route
-      {
-        path : 'projects',
-        loadChildren : ()=>import('./pages/project-details/project-details.routes').then(m => m.ProjectDetailsRoutes),
       },
       {
         path: 'account',
@@ -51,9 +33,32 @@ export const routes: Routes = [
       },
       {
         path: 'calendar',
-        canActivate : [ AuthGuard ],
+        // canActivate : [ AuthGuard ],
         loadComponent: () =>
           import('./pages/my-calendar/my-calendar.component').then((m) => m.MyCalendarComponent),
+      },
+      // =============================================================
+      
+      {
+        path : 'admins',
+        loadComponent: () => import('./pages/admins/admins.component').then(m => m.AdminsComponent),
+      },
+      {
+        path : 'tasks',
+        loadComponent: () => import('./pages/tasks/tasks.component').then(m => m.TasksComponent),
+      },
+      {
+        path : 'tasks/:id',
+        loadComponent: () => import('./pages/task-details/task-details.component').then(m => m.TaskDetailsComponent),
+      },
+      {
+        path : 'notifications',
+        loadComponent: () => import('./pages/notifications/notifications.component').then(m => m.NotificationsComponent),
+      },
+      //projects route
+      {
+        path : 'projects',
+        loadChildren : ()=>import('./pages/project-details/project-details.routes').then(m => m.ProjectDetailsRoutes),
       },
       {
         path: 'admin',

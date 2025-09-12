@@ -1,5 +1,6 @@
 package com.project.Service;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -12,7 +13,8 @@ import com.project.Repository.AdminRepository;
 
 @Service
 public class AdminServiceImplement implements AdminService {
-	
+
+    @Autowired
 	private AdminRepository adminRepository;
 
 	@Override

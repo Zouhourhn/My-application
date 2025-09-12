@@ -6,5 +6,4 @@ import org.springframework.stereotype.Repository;
 import com.project.Model.Categorie;
 @Repository
 public interface CategorieRepository extends JpaRepository<Categorie, Long>{
-
 }

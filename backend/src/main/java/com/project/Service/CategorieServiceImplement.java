@@ -1,5 +1,6 @@
 package com.project.Service;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 
 import org.springframework.data.domain.Pageable;
@@ -12,6 +13,7 @@ import com.project.Repository.CategorieRepository;
 
 @Service
 public class CategorieServiceImplement implements CategorieService{
+    @Autowired
 	private CategorieRepository categorieRepository;
 
 
@@ -28,15 +30,7 @@ public class CategorieServiceImplement implements CategorieService{
 
 	@Override
 	public Page<CategorieDTO> getAllCategorie(Pageable pageable) {
-		Page<Categorie> categories=categorieRepository.findAll(pageable);
+		Page<Categorie> categories = categorieRepository.findAll(pageable);
 		return categories.map(CategorieMapper::convertToDto);
-
 	}
-
-	@Override
-	public Page<CategorieDTO> getAllCategorie(java.awt.print.Pageable pageable) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
 }

@@ -15,22 +15,22 @@ export class SocketService {
     //the socket connects automatically whenever a user sign in 
 
     connectUserToSocket(){
-        this._authService.authenticatedUser$.pipe(
-            take(1),
-            map(user=>{
-                if(!user){
-                    return EMPTY;
-                }
-                return user.id
-            })
-        ).subscribe(
-            id => {
-                this.socket.emit("PMA_ACTIVE_USER", id);
-            }
-        )
+        // this._authService.authenticatedUser$.pipe(
+        //     take(1),
+        //     map(user=>{
+        //         if(!user){
+        //             return EMPTY;
+        //         }
+        //         return user.id
+        //     })
+        // ).subscribe(
+        //     id => {
+        //         this.socket.emit("PMA_ACTIVE_USER", id);
+        //     }
+        // )
     }
 
     receiveEvent() {
-        return this.socket.fromEvent('PMA_EVENT');
+        // return this.socket.fromEvent('PMA_EVENT');
     }
 }

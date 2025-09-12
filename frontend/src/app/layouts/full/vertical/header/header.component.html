@@ -221,23 +221,24 @@
             </div>
           </div>
         </a>
-        @if(currentUser!.roles[0] === "Engineer" || currentUser!.roles[0] === "Team Leader"){
-          <a class="p-y-16 text-decoration-none d-block text-hover-primary" style="cursor: pointer;" (click)="swicthRole()">
-            <div class="d-flex align-items-center">
-              <button mat-mini-fab class="text-primary bg-light-primary shadow-none rounded">
-                <img [src]="'/assets/images/svgs/icon-inbox.svg'" width="20" />
-              </button>
-  
-              <div class="m-l-16">
-                <h5 class="f-s-14 f-w-600 m-0 textprimary mat-subtitle-1 hover-text">
-                  {{ (currentUser!.roles[0] === 'Team Leader' ? 'Switch to Engineer' : 'Switch to Team Leader') | translate }}
-                </h5>
-                <!-- <span class="mat-body-1">{{ 'Account Settings' | translate }}</span> -->
+        @if(currentUser){
+          @if(currentUser!.roles[0] === "Engineer" || currentUser!.roles[0] === "Team Leader"){
+            <a class="p-y-16 text-decoration-none d-block text-hover-primary" style="cursor: pointer;" (click)="swicthRole()">
+              <div class="d-flex align-items-center">
+                <button mat-mini-fab class="text-primary bg-light-primary shadow-none rounded">
+                  <img [src]="'/assets/images/svgs/icon-inbox.svg'" width="20" />
+                </button>
+    
+                <div class="m-l-16">
+                  <h5 class="f-s-14 f-w-600 m-0 textprimary mat-subtitle-1 hover-text">
+                    {{ (currentUser!.roles[0] === 'Team Leader' ? 'Switch to Engineer' : 'Switch to Team Leader') | translate }}
+                  </h5>
+                  <!-- <span class="mat-body-1">{{ 'Account Settings' | translate }}</span> -->
+                </div>
               </div>
-            </div>
-          </a>
+            </a>
+          }
         }
-
         <!-- upgrade -->
         <!-- <div class="p-24 overflow-hidden bg-light-primary rounded position-relative m-y-16">
           <div class="d-flex align-items-center">

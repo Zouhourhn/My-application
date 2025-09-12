@@ -42,10 +42,10 @@ export function HttpLoaderFactory(http: HttpClient): any {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
 }
 
-const config: SocketIoConfig = { 
-  url: environment.apiUrl, 
-  options: {}
-};
+// const config: SocketIoConfig = { 
+//   url: environment.apiUrl, 
+//   options: {}
+// };
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -85,6 +85,6 @@ export const appConfig: ApplicationConfig = {
         },
       })
     ),
-    importProvidersFrom(SocketIoModule.forRoot(config))
+    // importProvidersFrom(SocketIoModule.forRoot(config))
   ],
 };
