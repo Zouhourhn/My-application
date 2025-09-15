@@ -9,6 +9,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -20,6 +21,9 @@ public class UserService {
 
     @Autowired
     private UserRepository userRepository;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     public String save(RegisterRequest request) {
         if (userRepository.findByEmail(request.getEmail()) != null) {
@@ -37,8 +41,9 @@ public class UserService {
         userAccount.setFirstName(request.getFirstName());
         userAccount.setLastName(request.getLastName());
         userAccount.setEmail(request.getEmail());
-        userAccount.setRoles("USER_ROLE");
-        userAccount.setEnabled(false);
+        userAccount.setRoles(request.getRole() + "_ROLE");
+        userAccount.setEnabled(true);
+        userAccount.setPassword(passwordEncoder.encode(request.getPassword()));
         userRepository.save(userAccount);
         return userAccount;
     }

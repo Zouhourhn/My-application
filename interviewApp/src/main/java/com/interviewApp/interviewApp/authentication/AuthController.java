@@ -18,9 +18,6 @@ public class AuthController {
 
     @PostMapping("/register")
     public ApiResponse register(@RequestBody RegisterRequest request) {
-        System.out.println("auth controller");
-        System.out.println(request.getEmail());
-        System.out.println(request.getPassword());
         return ApiResponse.builder()
                 .timestamp(LocalDateTime.now())
                 .message("signup successfully")

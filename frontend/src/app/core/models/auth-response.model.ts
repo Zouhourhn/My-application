@@ -1,5 +1,3 @@
-import { Company } from "./company.model";
-
 export interface AuthResponse {
     token: string;
     id: string;

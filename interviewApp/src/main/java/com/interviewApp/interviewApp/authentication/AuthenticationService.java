@@ -10,6 +10,8 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 
 @Service
 @RequiredArgsConstructor
@@ -34,10 +36,14 @@ public class AuthenticationService {
         authenticationManager.authenticate(authentication);
         //generate a jwt token to send back
         var jwtToken = jwtService.generateToken(user);
-
         return AuthenticationResponse.builder()
-                .user(UserDto.fromEntity(user))
-                .access_token(jwtToken)
+                .fullName(user.getUsername() + " " + user.getLastName())
+                .phone(user.getPhone())
+                .roles(List.of(user.getRoles()))
+                .id(user.getId())
+                .roles(List.of(user.getRoles()))
+                .email(user.getEmail())
+                .token(jwtToken)
                 .build();
     }
 

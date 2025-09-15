@@ -24,7 +24,7 @@ public class JwtService {
 //    @Value("${application.security.jwt.secret-key.expiration}")
 //    private long jwtExpiration;
 
-    private final String secretKey = "mysupersecretkey123456";
+    private final String secretKey = "404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970";
     private final long jwtExpiration = 3600000; // 1 hour in ms
 
     public String extractUsername(String token) {

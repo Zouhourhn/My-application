@@ -1,12 +1,17 @@
 package com.interviewApp.interviewApp.authentication;
 
-import com.interviewApp.interviewApp.dtos.UserDto;
 import lombok.Builder;
 import lombok.Data;
+
+import java.util.List;
 
 @Data
 @Builder
 public class AuthenticationResponse {
-    private UserDto user;
-    private String access_token;
+    private String fullName;
+    private String phone;
+    private Long id;
+    private String email;
+    private List<String> roles;
+    private String token;
 }
