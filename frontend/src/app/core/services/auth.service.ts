@@ -63,19 +63,9 @@ export class AuthService {
       let route = '/auth';
       const roles = this.getAuthUser()?.roles;
       if(roles && roles.length){
-        switch (roles![0].toUpperCase()) {
-          case 'ADMIN':
-            route = `/admin/dashboard`
-            break;
-          case 'RECRUTEUR':
-            route = "/recruteur/dashboard"
-            break;
-          case 'USER':
-            route = `/user/dashboard`
-            break;
-            default:
-              route = "/auth"
-        }
+        route = `${roles[0]}/dashboard`
+      }else{
+        route = "/auth"
       }
       this._router.navigate([route])      
     }

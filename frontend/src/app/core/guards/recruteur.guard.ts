@@ -5,7 +5,7 @@ import { AuthService } from '../services/auth.service';
 export const RecruteurGuard: CanActivateFn = (route, state) => {
   const _auth  =  inject(AuthService);
   const _router  =  inject(Router);
-  if(_auth.getAuthUser() && _auth.getAuthUser()!.id && _auth.getAuthUser()!.roles.includes('Recruteur') ){
+  if(_auth.getAuthUser() && _auth.getAuthUser()!.id && _auth.getAuthUser()!.roles.includes('RECRUTEUR') ){
     return true;
   }
   _router.navigate(['/unauthorized'])
