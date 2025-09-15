@@ -4,11 +4,11 @@ import { FullComponent } from './layouts/full/full.component';
 import { AuthGuard } from './core/guards/auth.guard';
 import { AccountSettingHomeComponent } from './pages/account-settings/account-setting-home/account-setting-home.component';
 import { AdminGuard } from './core/guards/admin.guard';
-import { EngnieerGuard } from './core/guards/engineer.guard';
-import { LeaderGuard } from './core/guards/leader.guard';
-import { ClientGuard } from './core/guards/client.guard';
+import { RecruteurGuard } from './core/guards/recruteur.guard';
+import { UserGuard } from './core/guards/user.guard';
 
 export const routes: Routes = [
+  // ==================== shared routes =========================================
   {
     path: '',
     component: FullComponent,
@@ -36,30 +36,8 @@ export const routes: Routes = [
         // canActivate : [ AuthGuard ],
         loadComponent: () =>
           import('./pages/my-calendar/my-calendar.component').then((m) => m.MyCalendarComponent),
-      },
-      // =============================================================
-      
-      {
-        path : 'admins',
-        loadComponent: () => import('./pages/admins/admins.component').then(m => m.AdminsComponent),
-      },
-      {
-        path : 'tasks',
-        loadComponent: () => import('./pages/tasks/tasks.component').then(m => m.TasksComponent),
-      },
-      {
-        path : 'tasks/:id',
-        loadComponent: () => import('./pages/task-details/task-details.component').then(m => m.TaskDetailsComponent),
-      },
-      {
-        path : 'notifications',
-        loadComponent: () => import('./pages/notifications/notifications.component').then(m => m.NotificationsComponent),
-      },
-      //projects route
-      {
-        path : 'projects',
-        loadChildren : ()=>import('./pages/project-details/project-details.routes').then(m => m.ProjectDetailsRoutes),
-      },
+      },    
+      //======================== path for routes by role ============================
       {
         path: 'admin',
         canActivate : [ AuthGuard, AdminGuard ],
@@ -67,53 +45,41 @@ export const routes: Routes = [
           {
             path: '',
             loadChildren: () =>
-              import('./routes/admin.routes').then(
-                (m) => m.AdminRoutes
+              import('./routes/admin1.routes').then(
+                (m) => m.Admin1Routes
               ),
           },
         ],
       },
       {
-        path: 'leader',
-        canActivate : [ AuthGuard, LeaderGuard ],
+        path: 'recruteur',
+        canActivate : [ AuthGuard, RecruteurGuard ],
         children: [
           {
             path: '',
             loadChildren: () =>
-              import('./routes/leader.routes').then(
-                (m) => m.LeaderRoutes
+              import('./routes/recruteur.routes').then(
+                (m) => m.RecruteurRoutes
               ),
           },
         ],
       },
       {
-        path: 'engineer',
-        canActivate : [ AuthGuard, EngnieerGuard ],
+        path: 'user',
+        canActivate : [ AuthGuard, UserGuard ],
         children: [
           {
             path: '',
             loadChildren: () =>
-              import('./routes/engineer.routes').then(
-                (m) => m.EngineerRoutes
-              ),
-          },
-        ],
-      },
-      {
-        path: 'client',
-        canActivate : [ AuthGuard, ClientGuard ],
-        children: [
-          {
-            path: '',
-            loadChildren: () =>
-              import('./routes/client.routes').then(
-                (m) => m.ClientRoutes
+              import('./routes/user.routes').then(
+                (m) => m.UserRoutes
               ),
           },
         ],
       },
     ],
   },
+  // =================== authentication route =============================
   {
     path: 'auth',
     component: BlankComponent,
@@ -124,9 +90,10 @@ export const routes: Routes = [
           import('./pages/authentication/authentication.routes').then(
             (m) => m.AuthenticationRoutes
           ),
-      },
+        },
     ],
   },
+  // =================== else =============================
   {
     path: '**',
     loadComponent: ()=> import('./pages/page_not_found/page-not-found.component').then(m=>m.AppErrorComponent),
