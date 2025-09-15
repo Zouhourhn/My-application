@@ -21,9 +21,9 @@ public class Messagerie extends BaseEntity{
 	private String text ;
 
 	@ManyToOne(optional = false,fetch = FetchType.EAGER)
-	private Utilisateur emetteur;
+	private User emetteur;
 	@ManyToOne(optional = false,fetch = FetchType.EAGER)
-	private Utilisateur recepteur;
+	private User recepteur;
 
 	
 }

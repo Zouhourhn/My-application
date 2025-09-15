@@ -18,7 +18,7 @@ import com.project.Mapper.UtilisateurMapper;
 import com.project.Model.Candidature;
 import com.project.Model.Competence;
 import com.project.Model.Curriculum;
-import com.project.Model.Utilisateur;
+import com.project.Model.User;
 import com.project.Repository.CandidatureRepository;
 import com.project.Repository.CompetenceRepository;
 import com.project.Repository.CurriculumRepository;
@@ -58,13 +58,13 @@ public class UtilisateurServiceImplement implements UtilisateurService {
 
 	@Override
 	public UtilisateurDTO assignCandidatureToUtilisateur(long id, CandidatureDTO candidature) {
-		Utilisateur utilisateur=utilisateurRepository.findById(id).orElse(null);
-		if(utilisateur!=null)
+		User user =utilisateurRepository.findById(id).orElse(null);
+		if(user !=null)
 		{
 			Candidature cand=CandidatureMapper.convertToEntity(candidature);
-			cand.setUtilisateur(utilisateur);
+			cand.setUser(user);
 			candidatureRepository.save(cand);
-			return UtilisateurMapper.convertToDto(utilisateur);
+			return UtilisateurMapper.convertToDto(user);
 		}
 		
 		return null;
@@ -72,33 +72,33 @@ public class UtilisateurServiceImplement implements UtilisateurService {
 
 	@Override
 	public UtilisateurDTO assignCurriculumToUtilisateur(long id, CurriculumDTO curriculum) {
-		Utilisateur utilisateur=utilisateurRepository.findById(id).orElse(null);
-		if(utilisateur!=null)
+		User user =utilisateurRepository.findById(id).orElse(null);
+		if(user !=null)
 		{
 			Curriculum cur=CurriculumMapper.convertToEntity(curriculum);
-			cur.setUtilisateur(utilisateur);
+			cur.setUser(user);
 			curriculumRepository.save(cur);
-			return UtilisateurMapper.convertToDto(utilisateur);
+			return UtilisateurMapper.convertToDto(user);
 		}
 		return null;
 	}
 
 	@Override
 	public UtilisateurDTO assignCompetenceToUtilisateur(long id, CompetenceDTO competence) {
-		Utilisateur utilisateur=utilisateurRepository.findById(id).orElse(null);
-		if(utilisateur!=null)
+		User user =utilisateurRepository.findById(id).orElse(null);
+		if(user !=null)
 		{
 			Competence comp=CompetenceMapper.convertToEntity(competence);
-			comp.setUtilisateur(utilisateur);
+			comp.setUser(user);
 			competenceRepository.save(comp);
-			return UtilisateurMapper.convertToDto(utilisateur);
+			return UtilisateurMapper.convertToDto(user);
 		}
 		return null;
 	}
 
 	@Override
 	public Page<UtilisateurDTO> getAllUtilisateurs(Pageable pageable) {
-			Page<Utilisateur> utilisateurs=utilisateurRepository.findAll(pageable);
+			Page<User> utilisateurs=utilisateurRepository.findAll(pageable);
 			return utilisateurs.map(UtilisateurMapper::convertToDto);
 	}
 

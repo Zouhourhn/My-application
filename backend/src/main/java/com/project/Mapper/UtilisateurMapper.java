@@ -2,20 +2,20 @@ package com.project.Mapper;
 import org.modelmapper.ModelMapper;
 
 import com.project.Dto.UtilisateurDTO;
-import com.project.Model.Utilisateur;
+import com.project.Model.User;
 
 
 public class UtilisateurMapper {
 	
 	private static final ModelMapper modelMapper= new ModelMapper();
 
-	public static UtilisateurDTO convertToDto(Utilisateur utilisateur)
+	public static UtilisateurDTO convertToDto(User user)
 	{
-		return modelMapper.map(utilisateur, UtilisateurDTO.class);
+		return modelMapper.map(user, UtilisateurDTO.class);
 	}
-	public static Utilisateur convertToEntity(UtilisateurDTO utilisateurDTO)
+	public static User convertToEntity(UtilisateurDTO utilisateurDTO)
 	{
-		return modelMapper.map(utilisateurDTO, Utilisateur.class);
+		return modelMapper.map(utilisateurDTO, User.class);
 	}
 	
 	

@@ -34,13 +34,13 @@ export class AppSideRegisterComponent implements OnInit{
 
   ngOnInit(): void {
     this.form = this._fb.group({
-      fullName : ['', Validators.required],
+      firstName : ['', Validators.required],
+      lastName : ['', Validators.required],
       email : ['', Validators.required],
       phone : ['', Validators.required],
       password : ['', [Validators.required, Validators.minLength(6)]],
       confirmPassword : ['',[Validators.required, Validators.minLength(6)]],
       roles : ['', [Validators.required, Validators.minLength(1)]],
-      company : [''],
     })
   }
 

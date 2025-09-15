@@ -29,7 +29,7 @@ public class Profil extends BaseEntity {
 	@OneToOne(cascade = CascadeType.ALL)
 	@MapsId
 	@JoinColumn(name = "id")
-	private Utilisateur utilisateur;
+	private User user;
 
 	
 }

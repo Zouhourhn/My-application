@@ -1,13 +1,13 @@
 package com.project.Dto;
 
 
-import com.project.Model.Utilisateur;
+import com.project.Model.User;
 
 
 import lombok.Getter;
 import lombok.Setter;
 @Getter
 @Setter
-public class AdminDTO  extends Utilisateur{
+public class AdminDTO  extends User {
 
 }

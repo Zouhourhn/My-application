@@ -15,7 +15,7 @@ export const routes: Routes = [
     children: [
       {
         path: '',
-        redirectTo: '/admins',
+        redirectTo: '/auth',
         pathMatch: 'full',
       },
       {

@@ -20,7 +20,7 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 @Inheritance(strategy = InheritanceType.JOINED)
-public class Utilisateur extends BaseEntity {
+public class User extends BaseEntity {
     @Column(nullable = false)
     private String nom;
     
@@ -31,17 +31,20 @@ public class Utilisateur extends BaseEntity {
     private String email;
     
     @Column(nullable = false)
-    private String mdp;
+    private String password;
 
-    @OneToMany(mappedBy = "utilisateur")
+    @Column(nullable = true)
+    private boolean isEnabled;
+
+    @OneToMany(mappedBy = "User")
     @OnDelete(action = OnDeleteAction.CASCADE)
     private List<Candidature> candidatures;
 
-    @OneToMany(mappedBy = "utilisateur")
+    @OneToMany(mappedBy = "User")
     @OnDelete(action = OnDeleteAction.CASCADE)
     private List<Curriculum> curriculums;
 
-    @OneToMany(mappedBy = "utilisateur")
+    @OneToMany(mappedBy = "User ")
     @OnDelete(action = OnDeleteAction.CASCADE)
     private List<Competence> competences;
 }

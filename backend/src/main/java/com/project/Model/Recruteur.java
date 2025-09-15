@@ -12,7 +12,7 @@ import lombok.Setter;
 @Entity
 @NoArgsConstructor
 @AllArgsConstructor
-public class Recruteur extends Utilisateur {
+public class Recruteur extends User {
     @Column(nullable = false)
     private String entreprise;
     

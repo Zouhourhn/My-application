@@ -13,18 +13,17 @@ import { TranslateService } from '@ngx-translate/core';
 })
 export class AppComponent implements OnInit {
   title = 'Interviewi';
-  banner = "1";
 
   constructor(
-    // private _auth : AuthService,
+    private _auth : AuthService,
     private _message : MessageService,
     private translate: TranslateService,
   ){}
 
   ngOnInit() {
     this.initUserLanguage();
-    // this._auth.autoLogin();
-    // this.autoLogout()
+    this._auth.autoLogin();
+    this.autoLogout()
   }
 
   initUserLanguage(){
@@ -36,21 +35,20 @@ export class AppComponent implements OnInit {
     }
     this.translate.use('en');
   };
-  // autoLogout(){
-  //   const payload = this._auth.getAuthUser();
-  //   if (payload && payload.token) {
-  //     const tokenPayload = JSON.parse(atob(payload.token.split('.')[1]));
-  //     const expirationDate = new Date(tokenPayload.exp * 1000);
-  //     const now = new Date();
-  //     if (expirationDate > now) {
-  //       this._auth.autoLogout(expirationDate.getTime() - now.getTime());
-  //     } else {
-  //       this._auth.logout();
-  //       this._message.showErrorMessage("Token expired, you're logged out");
-  //     }
-  //   }else{
-  //     this._auth.logout();
-  //   }
-  // }
-
+  autoLogout(){
+    const payload = this._auth.getAuthUser();
+    if (payload && payload.token) {
+      const tokenPayload = JSON.parse(atob(payload.token.split('.')[1]));
+      const expirationDate = new Date(tokenPayload.exp * 1000);
+      const now = new Date();
+      if (expirationDate > now) {
+        this._auth.autoLogout(expirationDate.getTime() - now.getTime());
+      } else {
+        this._auth.logout();
+        this._message.showErrorMessage("Token expired, you're logged out");
+      }
+    }else{
+      this._auth.logout();
+    }
+  }
 }

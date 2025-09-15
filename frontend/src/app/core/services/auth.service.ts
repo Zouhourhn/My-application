@@ -18,7 +18,7 @@ export class AuthService {
     private authenticatedUserSubject = new BehaviorSubject<AuthResponse | null>(null);
     authenticatedUser$ = this.authenticatedUserSubject.asObservable();
 
-    readonly PMA_APP_KEY = "PMA_APP_KEY"
+    readonly INTERVIEWI_APP_KEY = "INTERVIEWI_APP_KEY"
     private tokenExpirationTimer: any;
 
     private readonly baseUrl = `${environment.apiUrl}/api/v1/auth`;
@@ -33,18 +33,18 @@ export class AuthService {
     }
 
     login(auth : any) {
-        return this._http.post<ApiResponse<AuthResponse>>(`${this.baseUrl}/login`, auth);
+        return this._http.post<ApiResponse<AuthResponse>>(`${this.baseUrl}/authenticate`, auth);
       }
     signup(data: any) {
-      return this._http.post<ApiResponse<{ message : string }>>(`${this.baseUrl}/signup`, data);
+      return this._http.post<ApiResponse<{ message : string }>>(`${this.baseUrl}/register`, data);
     }
 
     saveAuthToLS(data: AuthResponse) {
-      localStorage.setItem(this.PMA_APP_KEY, JSON.stringify(data))
+      localStorage.setItem(this.INTERVIEWI_APP_KEY, JSON.stringify(data))
     }
 
     loadAuthFromLS(): AuthResponse | null {
-      let auth = localStorage.getItem(this.PMA_APP_KEY);
+      let auth = localStorage.getItem(this.INTERVIEWI_APP_KEY);
       if (auth) {
         return JSON.parse(auth);
       }
@@ -67,15 +67,14 @@ export class AuthService {
           case 'ADMIN':
             route = `/admin/dashboard`
             break;
-          case 'ENGINEER':
-            route = "/engineer/dashboard"
+          case 'RECRUTEUR':
+            route = "/recruteur/dashboard"
             break;
-          case 'TEAM LEADER':
-            route = `/leader/dashboard`
+          case 'USER':
+            route = `/user/dashboard`
             break;
-          case 'CLIENT':
-            route = `/client/dashboard`
-            break;
+            default:
+              route = "/auth"
         }
       }
       this._router.navigate([route])      
@@ -83,7 +82,7 @@ export class AuthService {
 
     logout() {
       this.authenticatedUserSubject.next(null);
-      localStorage.removeItem(this.PMA_APP_KEY);
+      localStorage.removeItem(this.INTERVIEWI_APP_KEY);
       this._router.navigateByUrl("/auth")
     }
 

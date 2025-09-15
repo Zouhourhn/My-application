@@ -20,5 +20,5 @@ public class Competence extends BaseEntity {
 
 	@ManyToOne(optional = false,fetch = FetchType.EAGER)
 
-	private Utilisateur utilisateur;
+	private User user;
 }
