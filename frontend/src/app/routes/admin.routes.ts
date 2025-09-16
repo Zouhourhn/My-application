@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-export const Admin1Routes: Routes = [
+export const AdminRoutes: Routes = [
     {
         path : '',
         redirectTo : 'dashboard',

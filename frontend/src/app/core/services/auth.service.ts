@@ -63,7 +63,7 @@ export class AuthService {
       let route = '/auth';
       const roles = this.getAuthUser()?.roles;
       if(roles && roles.length){
-        route = `${roles[0]}/dashboard`
+        route = `${roles[0].toLowerCase()}/dashboard`
       }else{
         route = "/auth"
       }

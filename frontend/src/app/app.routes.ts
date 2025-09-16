@@ -45,8 +45,8 @@ export const routes: Routes = [
           {
             path: '',
             loadChildren: () =>
-              import('./routes/admin1.routes').then(
-                (m) => m.Admin1Routes
+              import('./routes/admin.routes').then(
+                (m) => m.AdminRoutes
               ),
           },
         ],
