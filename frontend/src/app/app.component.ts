@@ -13,7 +13,6 @@ import { TranslateService } from '@ngx-translate/core';
 })
 export class AppComponent implements OnInit {
   title = 'SmartERP';
-  banner = "1";
 
   constructor(
     private _auth : AuthService,
@@ -24,13 +23,7 @@ export class AppComponent implements OnInit {
   ngOnInit() {
     this.initUserLanguage();
     this._auth.autoLogin();
-
-    const banner_value = localStorage.getItem("banner");
-    if(banner_value != null || banner_value != undefined){
-      this.banner = banner_value;
-    }else{
-      this.banner = "1";
-    }
+    
     this.autoLogout()
   }
 
@@ -44,12 +37,6 @@ export class AppComponent implements OnInit {
     this.translate.use('en');
   };
 
-  closeBanner(){
-    if(this.banner = "1"){
-      localStorage.setItem("banner", "0");
-      this.banner = "0";
-    }
-  }
   autoLogout(){
     const payload = this._auth.getAuthUser();
     if (payload && payload.token) {

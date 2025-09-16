@@ -38,12 +38,12 @@ public class AuthenticationService {
         var jwtToken = jwtService.generateToken(user);
         String role = user.getRoles().replace("_ROLE", "");
         return AuthenticationResponse.builder()
-                .fullName(user.getUsername() + " " + user.getLastName())
-                .roles(List.of(user.getRoles().replace("_ROLE", "")))
-                .id(user.getId())
+                .fullName(user.getFirstName() + " " + user.getLastName())
                 .roles(List.of(role))
+                .id(user.getId())
                 .email(user.getEmail())
                 .token(jwtToken)
+                .profile_id(user.getProfile().getId())
                 .build();
     }
 

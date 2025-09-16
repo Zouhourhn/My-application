@@ -67,14 +67,11 @@ export class AuthService {
           case 'ADMIN':
             route = `/admin/dashboard`
             break;
-          case 'ENGINEER':
-            route = "/engineer/dashboard"
+          case 'USER':
+            route = "/user/dashboard"
             break;
-          case 'TEAM LEADER':
-            route = `/leader/dashboard`
-            break;
-          case 'CLIENT':
-            route = `/client/dashboard`
+          case 'RECRUTEUR':
+            route = `/recruteur/dashboard`
             break;
         }
       }

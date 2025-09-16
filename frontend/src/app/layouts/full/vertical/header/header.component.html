@@ -95,14 +95,14 @@
     <img [src]="selectedLanguage.icon" class="rounded-circle object-cover icon-20" />
   </button>
   <mat-menu #flags="matMenu" class="cardWithShadow">
-    @for(lang of languages; track lang.icon) {
+    <!-- @for(lang of languages; track lang.icon) {
     <button mat-menu-item (click)="changeLanguage(lang)">
       <div class="d-flex align-items-center">
         <img [src]="lang.icon" class="rounded-circle object-cover m-r-8 icon-20" />
         <span class="mat-subtitle-1 f-s-14">{{ lang.language }}</span>
       </div>
     </button>
-    }
+    } -->
   </mat-menu>
 
   <!-- --------------------------------------------------------------- -->
@@ -130,7 +130,7 @@
         @if(serverNotifications?.total === 0){
           <p class="p-y-24 text-center">{{ 'Oops! seems you don"t have any notification yet' | translate  }}</p>
         }@else{
-          @for(notification of serverNotifications?.notifications; track notification._id) {
+          <!-- @for(notification of serverNotifications?.notifications; track notification._id) {
           <button mat-menu-item class="p-y-8" (click)="openNotification(notification)" [class.bg-light-accent]="notification.status === 'unread'" style="border-bottom: 1px solid rgb(235, 235, 235);">
             <div class="d-flex align-items-center">
               <div class="bg-light-primary d-flex align-items-center justify-content-center rounded-circle" style="height: 50px;width: 50px;aspect-ratio: 1/1;">
@@ -150,7 +150,7 @@
               </div>
             </div>
           </button>
-          }
+          } -->
         }
       }
     </div>
@@ -166,7 +166,7 @@
   <!-- profile Dropdown -->
   <!-- --------------------------------------------------------------- -->
   <button mat-icon-button [matMenuTriggerFor]="profilemenu" aria-label="Notifications">
-    <img src="{{ imagesUrl }}/{{ currentUser?.image }}" class="rounded-circle object-cover icon-35 profile-dd" style="width: 35px;height: 35px;aspect-ratio: 1/1;" />
+    <img src="/assets/images/svgs/icon-account.svg" class="rounded-circle object-cover icon-35 profile-dd" style="width: 35px;height: 35px;aspect-ratio: 1/1;" />
   </button>
   <mat-menu #profilemenu="matMenu" class="topbar-dd cardWithShadow">
     <ng-scrollbar class="position-relative" style="height: 647px">
@@ -174,10 +174,10 @@
         <h6 class="f-s-16 f-w-600 m-0 mat-subtitle-1">{{ 'User Profile' | translate }}</h6>
         @if(currentUser){
           <div class="d-flex align-items-center p-b-24 b-b-1 m-t-16">
-            <img src="{{ imagesUrl }}/{{ currentUser.image }}" class="rounded-circle" style="width: 95px;height: 95px;aspect-ratio: 1/1;" />
+            <img src="/assets/images/svgs/icon-account.svg" class="rounded-circle" style="width: 95px;height: 95px;aspect-ratio: 1/1;" />
             <div class="m-l-16">
               <h6 class="f-s-14 f-w-600 m-0 mat-subtitle-1"> {{ currentUser.fullName }} </h6>
-              <span class="f-s-14 d-block m-b-4">{{ currentUser!.roles[0] }}</span>
+              <!-- <span class="f-s-14 d-block m-b-4">{{ currentUser!.roles[0] }}</span> -->
               <!-- <span class="d-flex align-items-center">
                 <i-tabler name="mail" class="icon-15 m-r-4"></i-tabler>
                 {{ currentUser.email }}

@@ -100,8 +100,8 @@ export class UserService {
     );
   }
 
-  updateProfile(id : string, data : any){
-    return this._http.patch<ApiResponse<User>>(`${this.baseUrl}/${id}/profile`, data);
+  updateProfile(id : string, data : {phone : string, presentation : string, address : string, firstsName : string, lastName : string }){
+    return this._http.put<ApiResponse<User>>(`${this.baseUrl}/${id}`, data);
   }
 
   updateuserRole(id: any, data : any){

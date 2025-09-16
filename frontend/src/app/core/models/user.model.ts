@@ -2,6 +2,8 @@
 export interface User {
     _id : string;
     fullName : string;
+    firstName : string;
+    lastName : string;
     phone : string;
     email : string;
     roles? : string[];
@@ -15,4 +17,5 @@ export interface User {
     title? : string,
     company? : string,
     Billing? : string,
+    presentation? : string,
 }

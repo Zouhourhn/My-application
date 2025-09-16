@@ -7,7 +7,7 @@ export function loggedUserInterceptor(req: HttpRequest<unknown>, next: HttpHandl
   const _auth = inject(AuthService);
   const clone = req.clone({
     headers: req.headers
-      .set('current_user', _auth.getAuthUser()?.id ?? '')
+    .set('current_user', _auth.getAuthUser()?.id ?? '')
   });
   return next(clone);
 }

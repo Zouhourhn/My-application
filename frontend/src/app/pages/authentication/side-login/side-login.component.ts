@@ -46,8 +46,6 @@ export class AppSideLoginComponent {
     if(!this.form.valid) return;
     this._auth.login(this.form.value).subscribe(
       (response : any)=>{
-        console.log(response)
-        return;
         this._auth.saveAuthToLS(response.data)
         this._auth.setAuthUser(response.data);
         this._auth.redirectUser();

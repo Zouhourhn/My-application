@@ -99,12 +99,12 @@ export class HeaderComponent implements OnInit{
     private _auth: AuthService,
     private _user: UserService,
     private _router: Router,
-    private _socketService : SocketService,
+    // private _socketService : SocketService,
     private _notificationService : NotificationService,
     private _messageService : MessageService,
   ) {
     translate.setDefaultLang('fr');
-    _socketService.connectUserToSocket();
+    // _socketService.connectUserToSocket();
   }
 
   @Input() showToggle = true;
@@ -144,23 +144,23 @@ export class HeaderComponent implements OnInit{
         }
       }
     );
-    this.fetchNotifications();
+    // this.fetchNotifications();
     this.notifications$.subscribe(
       res=> {
         this.serverNotifications = res!;
       }
     );
-    this._socketService.receiveEvent().subscribe(
-      (event  : any) => {
-        this._notificationService.setNotifications(event);
-        this._messageService.showSuccessMessage(event.title)
-      }
-    );
+    // this._socketService.receiveEvent().subscribe(
+    //   (event  : any) => {
+    //     this._notificationService.setNotifications(event);
+    //     this._messageService.showSuccessMessage(event.title)
+    //   }
+    // );
   }
 
-  fetchNotifications(){
-    this._notificationService.getNotifications();
-  }
+  // fetchNotifications(){
+  //   this._notificationService.getNotifications();
+  // }
 
   readAllNotifications(){
     this._auth.authenticatedUser$.pipe(

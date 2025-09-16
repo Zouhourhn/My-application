@@ -7,6 +7,8 @@ import { AdminGuard } from './core/guards/admin.guard';
 import { EngnieerGuard } from './core/guards/engineer.guard';
 import { LeaderGuard } from './core/guards/leader.guard';
 import { ClientGuard } from './core/guards/client.guard';
+import { UserGuard } from './core/guards/user.guard';
+import { RecruteurGuard } from './core/guards/recruteur.guard';
 
 export const routes: Routes = [
   {
@@ -55,6 +57,7 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/my-calendar/my-calendar.component').then((m) => m.MyCalendarComponent),
       },
+      //===================== routes by roles =======================
       {
         path: 'admin',
         canActivate : [ AuthGuard, AdminGuard ],
@@ -64,6 +67,32 @@ export const routes: Routes = [
             loadChildren: () =>
               import('./routes/admin.routes').then(
                 (m) => m.AdminRoutes
+              ),
+          },
+        ],
+      },
+      {
+        path: 'user',
+        canActivate : [ AuthGuard, UserGuard ],
+        children: [
+          {
+            path: '',
+            loadChildren: () =>
+              import('./routes/user.routes').then(
+                (m) => m.UserRoutes
+              ),
+          },
+        ],
+      },
+      {
+        path: 'recruteur',
+        canActivate : [ AuthGuard, RecruteurGuard ],
+        children: [
+          {
+            path: '',
+            loadChildren: () =>
+              import('./routes/recruteur.routes').then(
+                (m) => m.RecruteurRoutes
               ),
           },
         ],

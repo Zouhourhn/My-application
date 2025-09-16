@@ -1,8 +1,10 @@
 package com.interviewApp.interviewApp.services;
 
 import com.interviewApp.interviewApp.authentication.RegisterRequest;
+import com.interviewApp.interviewApp.dtos.UpdateProfileRequest;
 import com.interviewApp.interviewApp.entities.Profile;
 import com.interviewApp.interviewApp.entities.User;
+import com.interviewApp.interviewApp.exception.EntityNotFoundException;
 import com.interviewApp.interviewApp.exception.InvalidEntityException;
 import com.interviewApp.interviewApp.repository.UserRepository;
 import lombok.AllArgsConstructor;
@@ -12,6 +14,8 @@ import lombok.Setter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 @Getter
@@ -25,6 +29,27 @@ public class UserService {
 
     @Autowired
     private PasswordEncoder passwordEncoder;
+
+    public User findByEmail(String email) {
+        return userRepository.findByEmail(email);
+    }
+
+    public UpdateProfileRequest updateUserProfile(Long id,  UpdateProfileRequest updateProfileRequest) {
+        User user = userRepository.findById(id).orElseThrow(()->new EntityNotFoundException("User with this id not found"));
+        user.setFirstName(updateProfileRequest.getFirstName());
+        user.setLastName(updateProfileRequest.getLastName());
+        Profile profile = user.getProfile();
+        profile.setAddress(updateProfileRequest.getAddress());
+        profile.setPhone(updateProfileRequest.getPhone());
+        profile.setPresentation(updateProfileRequest.getPresentation());
+        user.setProfile(profile);
+        userRepository.save(user);
+        return updateProfileRequest;
+    }
+
+    public List<User> findAllUsers(){
+        return userRepository.findAll();
+    }
 
     public String save(RegisterRequest request) {
         if (userRepository.findByEmail(request.getEmail()) != null) {

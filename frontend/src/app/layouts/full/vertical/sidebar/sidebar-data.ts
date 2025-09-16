@@ -11,6 +11,12 @@ export const navItems: NavItem[] = [
     roles : ['Admin']
   },
   {
+    displayName: 'Dashboard',
+    iconName: 'dashboard',
+    route: '/user/dashboard',
+    roles : ['USER']
+  },
+  {
     displayName: 'Projects',
     iconName: 'flag',
     route: '/projects',

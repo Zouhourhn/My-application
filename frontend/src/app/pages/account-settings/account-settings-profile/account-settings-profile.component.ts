@@ -1,8 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { EMPTY, switchMap, tap } from 'rxjs';
+import { LoaderComponent } from 'src/app/components/loader/loader.component';
 import { AuthService } from 'src/app/core/services/auth.service';
 import { MessageService } from 'src/app/core/services/message.service';
+import { ProfileService } from 'src/app/core/services/profile.service';
 import { UserService } from 'src/app/core/services/users.service';
 import { UpdateUserDetailsDialogComponent } from 'src/app/shared/dialogs/update-user-details-dialog/update-user-details-dialog.component';
 import { UploadImageDialogComponent } from 'src/app/shared/dialogs/upload-image-dialog/upload-image-dialog.component';
@@ -13,7 +15,8 @@ import { environment } from 'src/environments/environment.development';
   selector: 'app-account-settings-profile',
   standalone: true,
   imports: [
-    SharedModule
+    SharedModule,
+    LoaderComponent
     
   ],
   templateUrl: './account-settings-profile.component.html',
@@ -26,11 +29,13 @@ export class AccountSettingsProfileComponent implements OnInit {
     public _message: MessageService,
     public _auth: AuthService,
     public _user: UserService,
+    private _profile : ProfileService
   ){}
 
   currentUserImage : string | null = null;
   imagesUrl = environment.userImagesUrl;
   currentUser : any | null = null;
+  loading = false;
 
   ngOnInit(): void {
     this.initUser();
@@ -38,18 +43,15 @@ export class AccountSettingsProfileComponent implements OnInit {
 
   initUser(){
     this._auth.authenticatedUser$.pipe(
-      tap(
-        user => {
-          if(user){
-            this.currentUserImage = user.image;
-            this.currentUser = user;
-          }
-        }
-      ),
-      switchMap(user => !user ? EMPTY : this._user.findById(user?.id!))
+      switchMap(user => {
+        if(!user) return EMPTY;
+        this.currentUser = user;
+        return this._profile.findById(user?.profile_id)
+      })
     ).subscribe(
       res => {
-        this.currentUser = res.data;
+        this.loading = false;
+        this.currentUser = { ...this.currentUser, ...res.data }
       }
     )
   }

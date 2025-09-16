@@ -8,10 +8,7 @@ import lombok.NoArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @NoArgsConstructor
 @AllArgsConstructor
@@ -22,7 +19,8 @@ public class ProfileController {
     @Autowired
     private ProfileService profileService;
 
-    public ApiResponse findById(@RequestParam Long id){
+    @GetMapping("/{id}")
+    public ApiResponse findById(@PathVariable Long id){
         return ApiResponse.builder()
                 .code(HttpStatus.OK.value())
                 .status(HttpStatus.OK)
@@ -30,7 +28,9 @@ public class ProfileController {
                 .data(profileService.findById(id))
                 .build();
     }
-    public ApiResponse update(@RequestParam Long id, @RequestBody Profile updated){
+
+    @PutMapping("/{id}")
+    public ApiResponse update(@PathVariable Long id, @RequestBody Profile updated){
         return ApiResponse.builder()
                 .code(HttpStatus.OK.value())
                 .status(HttpStatus.OK)

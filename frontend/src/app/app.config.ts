@@ -62,7 +62,7 @@ export const appConfig: ApplicationConfig = {
       withInterceptors([
         errorInterceptor, 
         jwtInterceptor, 
-        loggedUserInterceptor
+        // loggedUserInterceptor
       ])
     ),
     provideClientHydration(),
@@ -85,6 +85,6 @@ export const appConfig: ApplicationConfig = {
         },
       })
     ),
-    importProvidersFrom(SocketIoModule.forRoot(config))
+    // importProvidersFrom(SocketIoModule.forRoot(config))
   ],
 };
