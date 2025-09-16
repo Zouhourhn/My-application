@@ -29,7 +29,7 @@
                             <mat-header-cell *matHeaderCellDef class="f-w-600 mat-subtitle-1 f-s-14 p-l-0">
                                 {{ 'User' | translate }}
                             </mat-header-cell>
-                            <mat-cell class="p-16 p-l-0" *matCellDef="let element" (click)="showDetails(element._id)"
+                            <mat-cell class="p-16 p-l-0" *matCellDef="let element" (click)="showDetails(element.id)"
                                 style="cursor: pointer;">
                                 <div class="d-flex align-items-center">
                                     <img [src]="element.image ?? '../assets/images/profile/user-1.jpg'" [alt]="element.fullName"
@@ -69,8 +69,8 @@
                             <mat-cell class="p-16" *matCellDef="let element">
                                 <div class="d-flex gap-8" style="flex-wrap: wrap;">
                                     
-                                    <span class="bg-light-{{ element.role == 'ADMIN' ? 'primary' : 'error' }} text-{{ element.role == 'ADMIN' ? 'primary' : 'error' }} rounded f-w-600 p-6 p-y-2 f-s-12">
-                                        {{ element.role }}
+                                    <span class="bg-light-{{ element.roles == 'ADMIN' ? 'primary' : 'error' }} text-{{ element.roles == 'ADMIN' ? 'primary' : 'error' }} rounded f-w-600 p-6 p-y-2 f-s-12">
+                                        {{ element.roles }}
                                     </span>
                                     
                                 </div>
@@ -90,7 +90,7 @@
                                 </button>
                                 <mat-menu #menu="matMenu" class="cardWithShadow" xPosition="before">
                                     @if(showDetailsButton){
-                                        <button mat-menu-item (click)="showDetails(element._id)">
+                                        <button mat-menu-item (click)="showDetails(element.id)">
                                             <div class="d-flex align-items-center gap-4">
                                                 <i-tabler name="eye"></i-tabler>
                                                 <span class="f-s-14">{{ 'Details' | translate }}</span>
@@ -103,14 +103,14 @@
                                             <span class="f-s-14">{{ 'Update' | translate }}</span>
                                         </div>
                                     </button>
-                                    <button mat-menu-item (click)="delete(element._id)">
+                                    <button mat-menu-item (click)="delete(element.id)">
                                         <div class="d-flex align-items-center gap-4">
                                             <i-tabler name="trash"></i-tabler>
                                             <span class="f-s-14">{{ 'Delete' | translate }}</span>
                                         </div>
                                     </button>
                                     @if(showEnableButton){
-                                    <button mat-menu-item (click)="enableUser(element._id)">
+                                    <button mat-menu-item (click)="enableUser(element.id)">
                                         <div class="d-flex align-items-center gap-4">
                                             <i-tabler name="check"></i-tabler>
                                             <span class="f-s-14">{{ 'Enable' | translate }}</span>

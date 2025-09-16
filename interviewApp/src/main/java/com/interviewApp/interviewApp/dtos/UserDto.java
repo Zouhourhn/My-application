@@ -15,7 +15,7 @@ public class UserDto {
     private LocalDate Birthday;
     private String email;
     private String phone;
-    private String role;
+    private String roles;
 
 
 
@@ -25,7 +25,7 @@ public class UserDto {
                 .email(User.getEmail())
                 .firstName(User.getFirstName())
                 .lastName(User.getLastName())
-                .role(User.getRoles().replace("ROLE_", ""))
+                .roles(User.getRoles().replace("ROLE_", ""))
                 .build();
     }
 

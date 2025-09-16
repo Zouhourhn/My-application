@@ -35,6 +35,11 @@ public class UserService {
         return userRepository.findByEmail(email);
     }
 
+    public UserDto findById(Long id) {
+        User user = userRepository.findById(id).orElseThrow(()->new EntityNotFoundException("User with this id not found"));
+        return UserDto.fromEntity(user);
+    }
+
     public UpdateProfileRequest updateUserProfile(Long id,  UpdateProfileRequest updateProfileRequest) {
         User user = userRepository.findById(id).orElseThrow(()->new EntityNotFoundException("User with this id not found"));
         user.setFirstName(updateProfileRequest.getFirstName());

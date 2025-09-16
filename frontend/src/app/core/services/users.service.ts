@@ -192,22 +192,12 @@ export class UserService {
   }
   findById(id: any){
     let url = `${this.baseUrl}/${id}`;
-    return this._http.get<ApiResponse<User>>(`${url}`).pipe(
-      map(res => ({ 
-        ...res, 
-        data : {
-          ...res.data!,
-          image: `${environment.userImagesUrl}/${res.data!.image}` 
-        }
-      })
-    )
-  )
+    return this._http.get<ApiResponse<User>>(`${url}`)
   }
   getallEngineer() {
     return this._http.get<User[]>(`${this.baseUrl}/getAllEng`).pipe(
       map((users: any) => users.map((user : any) => ({ ...user, image: `${environment.userImagesUrl}/${user.image}` })))
     );
-
 
   }
   getEngineer(){

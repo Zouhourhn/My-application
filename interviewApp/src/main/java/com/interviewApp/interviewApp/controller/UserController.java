@@ -37,7 +37,17 @@ public class UserController {
                 .build();
     }
 
-    @PatchMapping("{id}")
+    @GetMapping("/{id}")
+    public ApiResponse findById(@PathVariable Long id) {
+        return ApiResponse.builder()
+                .status(HttpStatus.OK)
+                .message("User fetched successfully")
+                .code(HttpStatus.OK.value())
+                .data(userService.findById(id))
+                .build();
+    }
+
+    @PatchMapping("/{id}")
     public ApiResponse enabeUser(@PathVariable Long id) {
         return ApiResponse.builder()
                 .code(HttpStatus.OK.value())

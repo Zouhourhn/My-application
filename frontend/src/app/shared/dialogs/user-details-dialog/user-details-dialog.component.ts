@@ -16,6 +16,7 @@ import { UserService } from 'src/app/core/services/users.service';
 export class UserDetailsDialogComponent implements OnInit{
 
   user : User | null = null;
+  contentLoading = true;
   
   constructor(
     private _user : UserService,
@@ -30,6 +31,7 @@ export class UserDetailsDialogComponent implements OnInit{
     this._user.findById(this.data.id).subscribe(
       res => {
         this.user = res.data!;
+        this.contentLoading = false;
       }
     )
   }
