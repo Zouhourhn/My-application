@@ -235,4 +235,13 @@ export class UserService {
   sendMail(data : any){
     return this._http.post(`${this.baseUrl}/email`, data);
   }    
+
+  //========================== new methods
+    fetchUsers(filter : { role : any }){
+      let url = `${this.baseUrl}?`;
+      if(filter){
+        if (filter.role) url += `role=${filter.role}&`;
+      }
+      return this._http.get<ApiResponse<User[]>>(`${url}`);
     }
+  }

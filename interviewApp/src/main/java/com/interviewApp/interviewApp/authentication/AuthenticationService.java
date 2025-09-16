@@ -36,7 +36,7 @@ public class AuthenticationService {
         authenticationManager.authenticate(authentication);
         //generate a jwt token to send back
         var jwtToken = jwtService.generateToken(user);
-        String role = user.getRoles().replace("_ROLE", "");
+        String role = user.getRoles().replace("ROLE_", "");
         return AuthenticationResponse.builder()
                 .fullName(user.getFirstName() + " " + user.getLastName())
                 .roles(List.of(role))

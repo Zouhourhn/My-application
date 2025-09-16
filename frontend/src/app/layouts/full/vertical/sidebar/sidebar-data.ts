@@ -23,10 +23,10 @@ export const navItems: NavItem[] = [
     roles : ['Admin'],
   },
   {
-    displayName: 'Engineers',
+    displayName: 'Users',
     iconName: 'users',
-    route: '/admin/engineers',
-    roles : ['Admin'],
+    route: '/admin/users',
+    roles : ['ADMIN'],
   },
   {
     displayName: 'Clients',

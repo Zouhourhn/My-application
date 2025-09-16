@@ -2,6 +2,7 @@ package com.interviewApp.interviewApp.services;
 
 import com.interviewApp.interviewApp.authentication.RegisterRequest;
 import com.interviewApp.interviewApp.dtos.UpdateProfileRequest;
+import com.interviewApp.interviewApp.dtos.UserDto;
 import com.interviewApp.interviewApp.entities.Profile;
 import com.interviewApp.interviewApp.entities.User;
 import com.interviewApp.interviewApp.exception.EntityNotFoundException;
@@ -47,8 +48,15 @@ public class UserService {
         return updateProfileRequest;
     }
 
-    public List<User> findAllUsers(){
-        return userRepository.findAll();
+    public UserDto enableUser(Long id){
+        User user = userRepository.findById(id).orElseThrow(()->new EntityNotFoundException("User with this id not found"));
+        user.setEnabled(!user.isEnabled());
+        userRepository.save(user);
+        return UserDto.fromEntity(user);
+    }
+
+    public List<UserDto> findAllUsers(){
+        return userRepository.findAll().stream().map(UserDto::fromEntity).toList();
     }
 
     public String save(RegisterRequest request) {
@@ -75,7 +83,7 @@ public class UserService {
         userAccount.setFirstName(request.getFirstName());
         userAccount.setLastName(request.getLastName());
         userAccount.setEmail(request.getEmail());
-        userAccount.setRoles(request.getRole() + "_ROLE");
+        userAccount.setRoles("ROLE_" + request.getRole());
         userAccount.setEnabled(true);
         userAccount.setPassword(passwordEncoder.encode(request.getPassword()));
         userRepository.save(userAccount);

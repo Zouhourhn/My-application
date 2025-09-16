@@ -64,15 +64,15 @@
         
                         <ng-container matColumnDef="roles">
                             <mat-header-cell *matHeaderCellDef class="f-w-600 mat-subtitle-1 f-s-14">
-                                {{ 'Roles' | translate }}
+                                {{ 'Role' | translate }}
                             </mat-header-cell>
                             <mat-cell class="p-16" *matCellDef="let element">
                                 <div class="d-flex gap-8" style="flex-wrap: wrap;">
-                                    @for(role of element.roles; track role){
-                                    <span class="bg-light-accent text-accent rounded f-w-600 p-6 p-y-2 f-s-12">
-                                        {{ role }}
+                                    
+                                    <span class="bg-light-{{ element.role == 'ADMIN' ? 'primary' : 'error' }} text-{{ element.role == 'ADMIN' ? 'primary' : 'error' }} rounded f-w-600 p-6 p-y-2 f-s-12">
+                                        {{ element.role }}
                                     </span>
-                                    }
+                                    
                                 </div>
                             </mat-cell>
                         </ng-container>

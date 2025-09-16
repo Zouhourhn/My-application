@@ -15,6 +15,7 @@ public class UserDto {
     private LocalDate Birthday;
     private String email;
     private String phone;
+    private String role;
 
 
 
@@ -24,6 +25,7 @@ public class UserDto {
                 .email(User.getEmail())
                 .firstName(User.getFirstName())
                 .lastName(User.getLastName())
+                .role(User.getRoles().replace("ROLE_", ""))
                 .build();
     }
 
@@ -34,6 +36,7 @@ public class UserDto {
         user.setFirstName(userDto.getFirstName());
         user.setEmail(userDto.getEmail());
         user.setLastName(user.getLastName());
+        user.setRoles(user.getRoles());
         return user;
     }
 }

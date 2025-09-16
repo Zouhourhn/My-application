@@ -10,15 +10,15 @@ export const AdminRoutes: Routes = [
         path : 'dashboard',
         loadComponent : ()=>import('../pages/admin1-dashboard/admin1-dashboard.component').then(m => m.Admin1DashboardComponent)
     },
-    // {
-    //     path : 'engineers',
-    //     loadComponent : ()=>import('../pages/users/users.component').then(m => m.UsersComponent),
-    //     data : {
-    //         role : 'Admin',
-    //         searchedRole : 'Engineer',
-    //         title : 'All Engineers'
-    //     }
-    // },
+    {
+        path : 'users',
+        loadComponent : ()=>import('../pages/users/users.component').then(m => m.UsersComponent),
+        data : {
+            role : 'ADMIN',
+            searchedRole : 'users',
+            title : 'All Users'
+        }
+    },
     // {
     //     path : 'gantt',
     //     loadComponent : ()=>import('../pages/gantt/gantt.component').then(m => m.GanttComponent),

@@ -2,6 +2,7 @@ package com.interviewApp.interviewApp.controller;
 
 import com.interviewApp.interviewApp.dtos.ApiResponse;
 import com.interviewApp.interviewApp.dtos.UpdateProfileRequest;
+import com.interviewApp.interviewApp.dtos.UserDto;
 import com.interviewApp.interviewApp.entities.User;
 import com.interviewApp.interviewApp.repository.UserRepository;
 import com.interviewApp.interviewApp.services.UserService;
@@ -27,8 +28,23 @@ public class UserController {
     private UserService userService;
 
     @GetMapping
-    public List<User> findAll() {
-        return userService.findAllUsers();
+    public ApiResponse  findAll() {
+        return ApiResponse.builder()
+                .status(HttpStatus.OK)
+                .message("Users fetched successfully")
+                .code(HttpStatus.OK.value())
+                .data(userService.findAllUsers())
+                .build();
+    }
+
+    @PatchMapping("{id}")
+    public ApiResponse enabeUser(@PathVariable Long id) {
+        return ApiResponse.builder()
+                .code(HttpStatus.OK.value())
+                .message("user enabled/disabled successfully")
+                .code(HttpStatus.OK.value())
+                .data(userService.enableUser(id))
+                .build();
     }
 
     @PutMapping("/{id}")

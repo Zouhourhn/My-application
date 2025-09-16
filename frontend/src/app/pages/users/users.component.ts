@@ -92,19 +92,19 @@ export class UsersComponent implements OnInit, AfterViewInit{
       take(1),
       switchMap(data => {
         this.role = data['role']
-        if(data['enabled'] && data['page'] === 'signuprequests' ){
-          this.showDetailsButton = false;
-          this.showEnableButton = true;
-          return this._users.findAll({ enabled : data['enabled']})
-        }
-        if(data['role']){
-          return this._users.findAll({ roles : [data['searchedRole']] })
+        // if(data['enabled'] && data['page'] === 'signuprequests' ){
+        //   this.showDetailsButton = false;
+        //   this.showEnableButton = true;
+        //   return this._users.findAll({ enabled : data['enabled']})
+        // }
+        if(this.role){
+          return this._users.fetchUsers({ role : [data['searchedRole']] })
         }
         return EMPTY;
       })
     ).subscribe(
       res => {
-        this.users = res.data!.users!;
+        this.users = res.data!;
         this.filteredUsers = this.users;
         this.refreshMatTable(this.filteredUsers);
         this.loading = false;
