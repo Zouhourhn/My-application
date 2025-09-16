@@ -29,7 +29,8 @@ public class User implements UserDetails {
     private String roles;
     private boolean enabled = true;
 
-    @OneToOne
+    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "profile_id")
     private Profile profile;
 
     @Override

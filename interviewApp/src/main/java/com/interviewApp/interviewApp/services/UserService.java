@@ -81,4 +81,27 @@ public class UserService {
         userRepository.save(userAccount);
         return userAccount;
     }
+
+
+    public void initAdminAccount(){
+        if(userRepository.findByEmail("admin@mail.com") == null){
+            User user = new User();
+            user.setFirstName("Admin");
+            user.setLastName("Admin");
+            user.setEmail("admin@mail.com");
+            user.setPassword(passwordEncoder.encode("password"));
+            user.setRoles("ROLE_ADMIN");
+            user.setEnabled(true);
+            Profile profile = new Profile();
+            profile.setPresentation("Admin");
+            profile.setImage("Admin");
+            profile.setPhone("9999999");
+            profile.setAddress("Admin address");
+            user.setProfile(profile);
+            userRepository.save(user);
+            System.out.println("Admin Account initialized successfully ...");
+            System.out.println("Admin email : admin@mail.com");
+            System.out.println("Admin password : password");
+        }
+    }
 }
