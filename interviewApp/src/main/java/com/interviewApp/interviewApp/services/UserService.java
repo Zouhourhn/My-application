@@ -1,6 +1,7 @@
 package com.interviewApp.interviewApp.services;
 
 import com.interviewApp.interviewApp.authentication.RegisterRequest;
+import com.interviewApp.interviewApp.entities.Profile;
 import com.interviewApp.interviewApp.entities.User;
 import com.interviewApp.interviewApp.exception.InvalidEntityException;
 import com.interviewApp.interviewApp.repository.UserRepository;
@@ -38,6 +39,14 @@ public class UserService {
 
     private User saveNewUser(RegisterRequest request) {
         User userAccount = new User();
+        Profile profile = new Profile();
+
+        profile.setPresentation(request.getPresentation());
+        profile.setImage("SOMETHING");
+        profile.setPhone(request.getPhone());
+        profile.setAddress(request.getAddress());
+
+        userAccount.setProfile(profile);
         userAccount.setFirstName(request.getFirstName());
         userAccount.setLastName(request.getLastName());
         userAccount.setEmail(request.getEmail());

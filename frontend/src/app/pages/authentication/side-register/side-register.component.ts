@@ -34,15 +34,13 @@ export class AppSideRegisterComponent implements OnInit{
 
   ngOnInit(): void {
     this.form = this._fb.group({
-      firstName : ['', Validators.required],
-      lastName : ['', Validators.required],
+      fullName : ['', Validators.required],
       email : ['', Validators.required],
       phone : ['', Validators.required],
-      company : [''],
-      grade : [''],
       password : ['', [Validators.required, Validators.minLength(6)]],
       confirmPassword : ['',[Validators.required, Validators.minLength(6)]],
       roles : ['', [Validators.required, Validators.minLength(1)]],
+      company : [''],
     })
   }
 
@@ -72,18 +70,17 @@ export class AppSideRegisterComponent implements OnInit{
     e.preventDefault();
   }
   submit() {
-    // const formData = new FormData;
-    //   Object.keys(this.form.value).forEach(key => {
-    //     formData.append(key, this.form.value[key]);
-    //   });
-    //   if(this.userImage){
-    //     formData.append('image', this.userImage);
-    //   }
-    this._authService.signup(this.form.value).subscribe(
+    const formData = new FormData;
+      Object.keys(this.form.value).forEach(key => {
+        formData.append(key, this.form.value[key]);
+      });
+      if(this.userImage){
+        formData.append('image', this.userImage);
+      }
+      console.log(formData)
+    this._authService.signup(formData).subscribe(
       res=>{
         this._messageService.showSuccessMessage(res.message);
-        this.form.reset();
-        
       }
     )
   }

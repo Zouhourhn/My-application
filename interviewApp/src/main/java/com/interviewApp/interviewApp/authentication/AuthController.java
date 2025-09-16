@@ -29,9 +29,6 @@ public class AuthController {
 
     @PostMapping("/authenticate")
     public ApiResponse authenticate(@RequestBody AuthenticationRequest request) {
-        System.out.println("auth controller login");
-        System.out.println(request.getEmail());
-        System.out.println(request.getPassword());
         return ApiResponse.builder()
                 .timestamp(LocalDateTime.now())
                 .message("logged in successfully")

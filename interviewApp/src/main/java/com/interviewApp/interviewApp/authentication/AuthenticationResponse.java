@@ -9,9 +9,9 @@ import java.util.List;
 @Builder
 public class AuthenticationResponse {
     private String fullName;
-    private String phone;
     private Long id;
     private String email;
     private List<String> roles;
     private String token;
+    private Long profile_id;
 }

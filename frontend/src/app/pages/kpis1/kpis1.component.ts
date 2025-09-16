@@ -46,19 +46,41 @@ export class Kpis1Component implements OnInit {
 
   teamLeaderParticipationsSeries:any = [];
   teamLeaderParticipationsLabels:any = [];
-  projectStatusPercentage : { completed : number, pending : number, overdue : number };
+  projectStatusChartOptions : any;
   projectStatusPercentageChartOptions : any;
+  projectsByDepartmentChartOptions : any;
+  projectsByStatusOptions : any;
   teamLeadersParticiaptionsChartOptions : any;
   leadersParticipations:any = []
+  averageProjectsDuration : number = 0;
   topShortestAndLonguestProjects : { shortest : { project : Project, duration : number }[], longest : { project : Project, duration : number }[] };
+  projects : Project[] = [];
+  projectsByDepartments : { departments: string[], projects : number[] };
+  inTimeDeliveryRate : { rate: number, inTime : number, overdue : number, pending : number, all : number };
+
+  projectsByStatusPercentage : { inProgress : number, pending : number, overdue : number, completed : number };
+  
+  // projectsStatusChartSeries : any[] = [];
+  // projectsStatusChartlabels : any[] = [];
 
   ngOnInit(): void {    
     this.fetchTeamLeadersParticipations();
     this.fethcKpis();
+    this.fetchProjects();
   }
 
-  initProjectStatusPercentageChartOptions(series : any){
-    this.projectStatusPercentageChartOptions = {
+  fetchProjects(){
+    this._projectService.findAll().subscribe(
+      res =>{
+        this.projects = res.data?.projects!;
+        this.projectsByDepartments = this.getProjectsByDepartment();
+        this.initProjectsByDepartmentsChartOptions();
+      }
+    )
+  }
+
+  initProjectStatusChartOptions(series : any){
+    this.projectStatusChartOptions = {
           series: [series.completed, series.pending, series.overdue],
           chart: {
           width: 380,
@@ -78,16 +100,125 @@ export class Kpis1Component implements OnInit {
           }
         }]
       };
+  }
+  initProjectsByDepartmentsChartOptions(){
+    this.projectsByDepartmentChartOptions = {
+          series: this.projectsByDepartments.projects,
+          chart: {
+          width: 400,
+          type: 'pie',
+        },
+        labels: this.projectsByDepartments.departments,
+        responsive: [{
+          breakpoint: 480,
+          options: {
+            chart: {
+              width: 250
+            },
+          }
+        }]
+      };
+  }
+  initProjectStatusPercentageChartOptions(series: any, labels : any){
+    this.projectStatusPercentageChartOptions = {
+      series: [
+        {
+          name: "user",
+          data: series,
+        }
+      ],
+      annotations: {
+        points: [
+          {
+            x: "Bananas",
+            seriesIndex: 0,
+            label: {
+              borderColor: "#775DD0",
+              offsetY: 0,
+              style: {
+                color: "#fff",
+                background: "#775DD0"
+              },
+              text: "Bananas are good"
+            }
+          }
+        ]
+      },
+      chart: {
+        height: 250,
+        type: "bar"
+      },
+      plotOptions: {
+        bar: {
+          columnWidth: "50%",
+          endingShape: "rounded"
+        }
+      },
+      dataLabels: {
+        enabled: false
+      },
+      stroke: {
+        width: 2
+      },
 
+      grid: {
+        row: {
+          colors: ["#fff", "#f2f2f2"]
+        }
+      },
+      xaxis: {
+        labels: {
+          rotate: -45
+        },
+        categories: labels,
+        tickPlacement: "on"
+      },
+      yaxis: {
+        title: {
+          text: "Servings"
+        }
+      },
+      fill: {
+        type: "gradient",
+        gradient: {
+          shade: "light",
+          type: "horizontal",
+          shadeIntensity: 0.25,
+          gradientToColors: undefined,
+          inverseColors: true,
+          opacityFrom: 0.85,
+          opacityTo: 0.85,
+          stops: [50, 0, 100]
+        }
+      }
+    };
   }
 
   fethcKpis(){
     this._kpiService.getProjectsKpis().subscribe(
       res => {
         this.topShortestAndLonguestProjects = res.data.topShortestLonguestProjects
-        this.initProjectStatusPercentageChartOptions(res.data.projectStatusPercentage)
+        this.averageProjectsDuration = res.data.averageProjectsDuration;
+        this.inTimeDeliveryRate = res.data.inTimeDeliveryRate;
+        // this.projectsByStatusPercentage = res.data.projectStatusPercentage;
+        // this.initProjectsByStatusChartOptions();
+        this.initProjectStatusChartOptions(res.data.projectStatusPercentage);
+        // this.initProjectStatusPercentageChartOptions();
       }
     );
+  }
+
+  getProjectsByDepartment() {
+    const counts =  this.projects.reduce((acc, project) => {
+      if (project.type) {
+        acc[project.type] = (acc[project.type] || 0) + 1;
+      }
+      return acc;
+    }, {} as Record<string, number>);
+    return {
+      departments: Object.keys(counts),
+      projects: Object.values(counts)
+    };
   }
 
   goToProject(id : string){
@@ -113,7 +244,7 @@ export class Kpis1Component implements OnInit {
     this.teamLeadersParticiaptionsChartOptions = {
       series: [
         {
-          name: "Servings",
+          name: "user",
           data: this.teamLeaderParticipationsSeries
         }
       ],

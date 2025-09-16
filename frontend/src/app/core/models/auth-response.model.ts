@@ -1,3 +1,5 @@
+import { Company } from "./company.model";
+
 export interface AuthResponse {
     token: string;
     id: string;
@@ -6,4 +8,5 @@ export interface AuthResponse {
     roles: string[];
     image: string;
     department: string;
+    profile_id: string;
 }

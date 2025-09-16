@@ -18,7 +18,7 @@ export class AuthService {
     private authenticatedUserSubject = new BehaviorSubject<AuthResponse | null>(null);
     authenticatedUser$ = this.authenticatedUserSubject.asObservable();
 
-    readonly INTERVIEWI_APP_KEY = "INTERVIEWI_APP_KEY"
+    readonly PMA_APP_KEY = "PMA_APP_KEY"
     private tokenExpirationTimer: any;
 
     private readonly baseUrl = `${environment.apiUrl}/api/v1/auth`;
@@ -40,11 +40,11 @@ export class AuthService {
     }
 
     saveAuthToLS(data: AuthResponse) {
-      localStorage.setItem(this.INTERVIEWI_APP_KEY, JSON.stringify(data))
+      localStorage.setItem(this.PMA_APP_KEY, JSON.stringify(data))
     }
 
     loadAuthFromLS(): AuthResponse | null {
-      let auth = localStorage.getItem(this.INTERVIEWI_APP_KEY);
+      let auth = localStorage.getItem(this.PMA_APP_KEY);
       if (auth) {
         return JSON.parse(auth);
       }
@@ -63,16 +63,27 @@ export class AuthService {
       let route = '/auth';
       const roles = this.getAuthUser()?.roles;
       if(roles && roles.length){
-        route = `${roles[0].toLowerCase()}/dashboard`
-      }else{
-        route = "/auth"
+        switch (roles![0].toUpperCase()) {
+          case 'ADMIN':
+            route = `/admin/dashboard`
+            break;
+          case 'ENGINEER':
+            route = "/engineer/dashboard"
+            break;
+          case 'TEAM LEADER':
+            route = `/leader/dashboard`
+            break;
+          case 'CLIENT':
+            route = `/client/dashboard`
+            break;
+        }
       }
       this._router.navigate([route])      
     }
 
     logout() {
       this.authenticatedUserSubject.next(null);
-      localStorage.removeItem(this.INTERVIEWI_APP_KEY);
+      localStorage.removeItem(this.PMA_APP_KEY);
       this._router.navigateByUrl("/auth")
     }
 

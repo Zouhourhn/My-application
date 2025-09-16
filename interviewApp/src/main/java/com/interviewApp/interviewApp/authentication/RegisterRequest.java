@@ -13,4 +13,9 @@ public class RegisterRequest {
     private String email;
     private String role;
     private String password;
+    private String presentation;
+    private String address;
+    private String phone;
+    private String image;
+
 }

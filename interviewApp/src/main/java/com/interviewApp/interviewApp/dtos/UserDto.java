@@ -24,7 +24,6 @@ public class UserDto {
                 .email(User.getEmail())
                 .firstName(User.getFirstName())
                 .lastName(User.getLastName())
-                .phone(User.getPhone())
                 .build();
     }
 
@@ -35,7 +34,6 @@ public class UserDto {
         user.setFirstName(userDto.getFirstName());
         user.setEmail(userDto.getEmail());
         user.setLastName(user.getLastName());
-        user.setPhone(user.getPhone());
         return user;
     }
 }

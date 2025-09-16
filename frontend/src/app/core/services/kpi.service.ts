@@ -11,7 +11,7 @@ export class KpiService {
 
     constructor(private _http: HttpClient) { }
     
-    private readonly baseUrl = `${environment.apiUrl}/api/v1/kpis`;
+    private readonly baseUrl = `${environment.apiUrl}/api/v1/kpis2`;
 
     getProjectsKpis(){
         return this._http.get<ApiResponse<any>>(`${this.baseUrl}`)

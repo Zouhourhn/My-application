@@ -46,12 +46,12 @@ export class AppSideLoginComponent {
     if(!this.form.valid) return;
     this._auth.login(this.form.value).subscribe(
       (response : any)=>{
-        const roleString = response.data.roles[0].replace(/_ROLE$/, "").toUpperCase();
-        const data = { ...response.data, roles : [roleString]};
-        this._auth.saveAuthToLS(data)
-        this._auth.setAuthUser(data);
+        console.log(response)
+        return;
+        this._auth.saveAuthToLS(response.data)
+        this._auth.setAuthUser(response.data);
         this._auth.redirectUser();
-        this._message.showSuccessMessage(response.message);
+        this._message.showSuccessMessage(response.message)
         // this._router.navigate(['/starter'])
       }
     );

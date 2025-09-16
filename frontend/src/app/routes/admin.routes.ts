@@ -3,7 +3,7 @@ import { Routes } from '@angular/router';
 export const AdminRoutes: Routes = [
     {
         path : '',
-        redirectTo : 'dashboard',
+        redirectTo : 'home',
         pathMatch : 'full'
     },
     {
@@ -11,10 +11,26 @@ export const AdminRoutes: Routes = [
         loadComponent : ()=>import('../pages/admin1-dashboard/admin1-dashboard.component').then(m => m.Admin1DashboardComponent)
     },
     // {
-    //     path : 'projects',
-    //     // loadComponent : ()=>import('../pages/projects/projects.component').then(m => m.ProjectsComponent),
+    //     path : 'engineers',
+    //     loadComponent : ()=>import('../pages/users/users.component').then(m => m.UsersComponent),
     //     data : {
-    //         role : 'Team Leader'
+    //         role : 'Admin',
+    //         searchedRole : 'Engineer',
+    //         title : 'All Engineers'
+    //     }
+    // },
+    // {
+    //     path : 'gantt',
+    //     loadComponent : ()=>import('../pages/gantt/gantt.component').then(m => m.GanttComponent),
+    //     data : {
+    //         role : 'Admin',
+    //     }
+    // },
+    // {
+    //     path : 'projects',
+    //     data : {
+    //         role : 'Admin',
+    //         title : 'All Projects'
     //     },
     //     children : [
     //         {
@@ -28,7 +44,10 @@ export const AdminRoutes: Routes = [
     //         },
     //         {
     //             path : ':id',
-    //             loadChildren : ()=>import('../pages/project-details/project-details.routes').then(m => m.ProjectDetailsRoutes)
+    //             loadChildren : ()=>import('../pages/project-details/project-details.routes').then(m => m.ProjectDetailsRoutes),
+    //             data : {
+    //                 role : 'Admin'
+    //             }
     //         },
     //         {
     //             path : ':id/gantt',
@@ -37,31 +56,84 @@ export const AdminRoutes: Routes = [
     //     ]
     // },
     // {
-    //     path : 'tasks',
-    //     loadComponent : ()=>import('../pages/tasks/tasks.component').then(m => m.TasksComponent),
+    //     path : 'clients',
+    //     loadComponent : ()=>import('../pages/users/users.component').then(m => m.UsersComponent),
     //     data : {
-    //         role : 'Team Leader',
+    //         role : 'Admin',
+    //         searchedRole : 'Client',
+    //         title : 'All Clients',
+    //         page : 'clients'
     //     }
     // },
     // {
-    //     path : 'risks',
-    //     loadComponent : ()=>import('../pages/risks/risks.component').then(m => m.RisksComponent),
+    //     path : 'teamleaders',
+    //     loadComponent : ()=>import('../pages/users/users.component').then(m => m.UsersComponent),
     //     data : {
-    //         role : 'Team Leader',
+    //         role : 'Admin',
+    //         searchedRole : 'Team Leader',
+    //         title : 'All Team Leaders',
+    //         page : 'teamleaders'
     //     }
     // },
     // {
-    //     path : 'proces-verbaux',
-    //     loadComponent : ()=>import('../pages/proces-verbaux/proces-verbaux.component').then(m => m.ProcesVerbauxComponent),
+    //     path : 'signup-requests',
+    //     loadComponent : ()=>import('../pages/users/users.component').then(m => m.UsersComponent),
     //     data : {
-    //         role : 'Team Leader',
+    //         role : 'Admin',
+    //         enabled : 'false',
+    //         title : 'All Signup requests',
+    //         page : 'signuprequests'
     //     }
     // },
     // {
     //     path : 'reclamations',
     //     loadComponent : ()=>import('../pages/reclamations/reclamations.component').then(m => m.ReclamationsComponent),
     //     data : {
-    //         role : 'Team Leader',
+    //         role : 'Admin',
+    //         title : 'All Reclamations'
     //     }
-    // }
+    // },
+    // {
+    //     path : 'risks',
+    //     loadComponent : ()=>import('../pages/risks/risks.component').then(m => m.RisksComponent),
+    //     data : {
+    //         role : 'Admin',
+    //         title : 'All Risks'
+    //     }
+    // },
+    // {
+    //     path : 'tasks',
+    //     children : [
+    //         {
+    //             path : '',
+    //             loadComponent : ()=>import('../pages/tasks/tasks.component').then(m => m.TasksComponent),
+    //         },
+    //         {
+    //             path : ':id',
+    //             loadComponent : ()=>import('../pages/task-details/task-details.component').then(m => m.TaskDetailsComponent),
+    //         }
+    //     ]
+    // },
+    // {
+    //     path : 'proces-verbaux',
+    //     loadComponent : ()=>import('../pages/proces-verbaux/proces-verbaux.component').then(m => m.ProcesVerbauxComponent),
+    //     data : {
+    //         role : 'Admin',
+    //         title : 'All Proces'
+    //     }
+    // },
+    // {
+    //     path : 'appreciation-letters',
+    //     loadComponent : ()=>import('../pages/appreciation-letters/appreciation-letters.component').then(m => m.AppreciationLettersComponent)
+    // },
+    // {
+    //     path: 'kpis',
+    //     loadComponent:()=>import('../pages/kpis/kpis.component').then(m=> m.KpisComponent),
+
+    // },
+    // {
+    //     path: 'kpis1',
+    //     loadComponent:()=>import('../pages/kpis1/kpis1.component').then(m=> m.Kpis1Component),
+
+    // },
 ];

@@ -4,12 +4,12 @@
       <div class="p-24 h-100">
         @if(options.theme === 'light'){
         <a [routerLink]="['/']">
-          <img src="./assets/images/interviewi.png" class="align-middle m-2" alt="logo" />
+          <img src="./assets/images/pma_logo.png" class="align-middle m-2" alt="logo" />
         </a>
         }
         @if(options.theme === 'dark'){
         <a [routerLink]="['/']">
-          <img src="./assets/images/interviewi.png" class="align-middle m-2" alt="logo" />
+          <img src="./assets/images/pma_logo.png" class="align-middle m-2" alt="logo" />
         </a>
         }
 
@@ -22,7 +22,7 @@
       <div class="p-32 d-flex align-items-start align-items-lg-center justify-content-center h-100">
         <div class="row justify-content-center w-100">
           <div class="col-lg-9 max-width-form">
-            <h4 class="f-w-700 f-s-24 m-0">Welcome to Interviewi</h4>
+            <h4 class="f-w-700 f-s-24 m-0">Welcome to PMA</h4>
             <!-- <span class="f-s-14 d-block mat-body-1 m-t-8">Your Admin Dashboard</span> -->
 
             <!-- <div class="row m-t-24">
@@ -47,7 +47,7 @@
             <!-- <div class="or-border m-t-30">or sign up with</div> -->
 
             <form class="m-t-30" [formGroup]="form" (ngSubmit)="submit()">
-              <!-- image upload
+              <!-- image upload -->
               <div class="d-flex align-items-center m-b-16">
                 @if(selectedImagePreview){
                 <img class="mat-card-avatar" [src]="selectedImagePreview" class="rounded-circle" width="70"
@@ -57,29 +57,16 @@
                   class="{{selectedImagePreview ? 'm-l-16' : ''}} input-file-button">
                   <input type="file" (change)="selectFile($event)" />
                 </button>
-              </div> -->
+              </div>
 
-              <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">{{ 'First Name' | translate }}</mat-label>
+              <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">{{ 'Full Name' | translate }}</mat-label>
               <mat-form-field appearance="outline" class="w-100" color="primary">
-                <input matInput formControlName="firstName" />
-                @if(f['firstName'].touched && f['firstName'].invalid){
+                <input matInput formControlName="fullName" />
+                @if(f['fullName'].touched && f['fullName'].invalid){
                 <mat-hint class="m-b-16 error-msg">
-                  @if(f['firstName'].errors && f['firstName'].errors['required']){
+                  @if(f['fullName'].errors && f['fullName'].errors['required']){
                   <div class="text-error">
-                    {{ 'First Name is required' | translate }}
-                  </div>
-                  }
-                </mat-hint>
-                }
-              </mat-form-field>
-              <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">{{ 'Last Name' | translate }}</mat-label>
-              <mat-form-field appearance="outline" class="w-100" color="primary">
-                <input matInput formControlName="lastName" />
-                @if(f['lastName'].touched && f['lastName'].invalid){
-                <mat-hint class="m-b-16 error-msg">
-                  @if(f['lastName'].errors && f['lastName'].errors['required']){
-                  <div class="text-error">
-                    {{ 'Last Name is required' | translate }}
+                    {{ 'Full Name is required' | translate }}
                   </div>
                   }
                 </mat-hint>
@@ -120,7 +107,7 @@
                   <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">{{ 'Roles' | translate }}</mat-label>
                   <mat-form-field appearance="outline" class="w-100">
                     <mat-select formControlName="roles">
-                      @for(role of ['RECRUTEUR', 'USER']; track role){
+                      @for(role of ['Engineer', 'Team Leader', 'Client']; track role){
                       <mat-option [value]="role">{{ role }}</mat-option>
                       }
                     </mat-select>
@@ -179,7 +166,7 @@
                 }
               </mat-form-field>
 
-              @if(f['roles'].value.includes('RECRUTEUR')){
+              @if(f['roles'].value.includes('Client')){
               <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">{{ 'Company' | translate }}</mat-label>
               <mat-form-field appearance="outline" class="w-100" color="primary">
                 <input matInput formControlName="company" />
@@ -188,19 +175,6 @@
                   @if(f['company'].errors && f['company'].errors['required']){
                   <div class="text-error">
                     {{ 'Company is required' | translate }}
-                  </div>
-                  }
-                </mat-hint>
-                }
-              </mat-form-field>
-              <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">{{ 'Grade' | translate }}</mat-label>
-              <mat-form-field appearance="outline" class="w-100" color="primary">
-                <input matInput formControlName="grade" />
-                @if(f['grade'].touched && f['grade'].invalid){
-                <mat-hint class="m-b-16 error-msg">
-                  @if(f['grade'].errors && f['grade'].errors['required']){
-                  <div class="text-error">
-                    {{ 'Grade is required' | translate }}
                   </div>
                   }
                 </mat-hint>

@@ -1,9 +1,6 @@
 package com.interviewApp.interviewApp.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -30,8 +27,10 @@ public class User implements UserDetails {
     private String email;
     private String password;
     private String roles;
-    private String phone;
     private boolean enabled = true;
+
+    @OneToOne
+    private Profile profile;
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
