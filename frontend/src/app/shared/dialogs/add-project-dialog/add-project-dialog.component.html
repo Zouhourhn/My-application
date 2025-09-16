@@ -58,8 +58,8 @@
         <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">{{ 'Client' | translate }}</mat-label>
         <mat-form-field appearance="outline" class="w-100">
             <mat-select formControlName="client">
-                @for(c of clients; track c._id){
-                    <mat-option [value]="c._id">{{ c.fullName }}</mat-option>
+                @for(c of clients; track c.id){
+                    <mat-option [value]="c.id">{{ c.fullName }}</mat-option>
                 }
             </mat-select>
             @if(f['client'].touched && f['client'].invalid){
@@ -122,8 +122,8 @@
                 <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">{{ 'Team members' | translate }}</mat-label>
                 <mat-form-field appearance="outline" class="w-100">
                     <mat-select formControlName="equipe" multiple>
-                        @for(e of engineers; track e._id){
-                            <mat-option [value]="e._id">{{ e.fullName }}</mat-option>
+                        @for(e of engineers; track e.id){
+                            <mat-option [value]="e.id">{{ e.fullName }}</mat-option>
                         }
                     </mat-select>
                     @if(f['equipe'].touched && f['equipe'].invalid){
@@ -141,8 +141,8 @@
                 <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">{{ 'Team Leader' | translate }}</mat-label>
                 <mat-form-field appearance="outline" class="w-100">
                     <mat-select formControlName="TeamLeader">
-                        @for(l of teamLeaders; track l._id){
-                            <mat-option [value]="l._id">{{ l.fullName }}</mat-option>
+                        @for(l of teamLeaders; track l.id){
+                            <mat-option [value]="l.id">{{ l.fullName }}</mat-option>
                         }
                     </mat-select>
                     @if(f['TeamLeader'].touched && f['TeamLeader'].invalid){

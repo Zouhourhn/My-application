@@ -65,8 +65,8 @@
         <mat-form-field class="theme-select" appearance="outline">
           <mat-select (selectionChange)="handleClientSelect($event)" placeholder="Projects">
             <mat-option value='all'>{{'All' | translate}}</mat-option>
-            @for(p of clients; track p._id) {
-            <mat-option [value]="p._id">
+            @for(p of clients; track p.id) {
+            <mat-option [value]="p.id">
               {{ p?.fullName }}
             </mat-option>
             }
@@ -181,7 +181,7 @@
                       </mat-card-header>
                       <mat-card-content class="p-t-0">
                           <div class="d-flex align-items-center social-chips m-b-20">
-                              @for(user of p.equipe; track user._id){
+                              @for(user of p.equipe; track user.id){
                               <img src="{{imagesUrl}}/{{user?.image}}" width="50" height="50" alt="social"
                                   class="rounded-circle" matTooltip="{{user?.fullName}}" />
                               }

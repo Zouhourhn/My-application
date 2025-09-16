@@ -76,7 +76,7 @@
             <div class="d-flex align-items-center m-t-10">
                 @if(task?.Executor){
                     <div class="d-flex align-items-center social-chips">
-                        @for(user of task?.Executor; track user._id){
+                        @for(user of task?.Executor; track user.id){
                            <img
                            src="{{imagesUrl}}/{{user?.image}}"
                            width="40"
@@ -108,7 +108,7 @@
             <div class="d-flex align-items-center m-t-10">
                 @if(task?.Project?.equipe){
                     <div class="d-flex align-items-center social-chips">
-                        @for(user of task?.Project?.equipe; track user._id){
+                        @for(user of task?.Project?.equipe; track user.id){
                            <img
                            src="{{imagesUrl}}/{{user?.image}}"
                            width="40"

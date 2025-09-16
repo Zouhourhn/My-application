@@ -10,7 +10,7 @@
         <div style="position: relative;">
             @if(suggestedUsers){
                 <ul class="suggestion cardWithShadow">
-                    @for(user of suggestedUsers;track user._id){
+                    @for(user of suggestedUsers;track user.id){
                         <li class="suggest-item" (click)="handleUserSelect(user.email)"> 
                             <i-tabler name="mail"></i-tabler>
                             <span>{{ user.email }} </span>

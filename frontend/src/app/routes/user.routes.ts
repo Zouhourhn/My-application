@@ -10,6 +10,10 @@ export const UserRoutes: Routes = [
         path : 'dashboard',
         loadComponent : ()=>import('../pages/user-dashboard/user-dashboard.component').then(m => m.UserDashboardComponent)
     },
+    {
+        path : "curriculum",
+        loadComponent : ()=>import('../pages/curriculum/curriculum.component').then(m=>m.CurriculumComponent)
+    }
     // {
     //     path : 'projects',
     //     // loadComponent : ()=>import('../pages/projects/projects.component').then(m => m.ProjectsComponent),

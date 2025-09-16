@@ -127,7 +127,7 @@ export class ProjectDetailsLayoutComponent implements OnInit{
           this.role == 'Engineer' 
           && this.project.progress === 100 
           && this.project.status === 'Completed'
-          && this.project.rating?.memberToTeamLeaderRatings.map(x => x.member._id).includes(this.userId)
+          && this.project.rating?.memberToTeamLeaderRatings.map(x => x.member.id).includes(this.userId)
         ){
           this._dialog.open(EvaluateLeaderDialog2, { data : { projectId : this.project._id }, minWidth : '600px', maxWidth : '700px' });
         }

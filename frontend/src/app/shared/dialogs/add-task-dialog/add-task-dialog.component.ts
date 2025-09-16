@@ -86,14 +86,14 @@ export class AddtaskDialogComponent {
       }
     );   
     if(this.data.action == 'update'){
-      this._taskService.findById(this.data._id).subscribe(
+      this._taskService.findById(this.data.id).subscribe(
         res => {
           this.showTime = true;
           this.form.patchValue({ 
             Title : res.data!.Title, 
             Project : res.data!.Project._id,
-            Executor : res.data!.Executor.map(u => u._id),
-            companions : res.data!.companions?.map(u => u._id),
+            Executor : res.data!.Executor.map(u => u.id),
+            companions : res.data!.companions?.map(u => u.id),
             StartDate : res.data!.StartDate,
             Deadline : res.data!.Deadline,
             Priority : res.data!.Priority,

@@ -77,7 +77,7 @@ export class UsersComponent implements OnInit, AfterViewInit{
           this.filteredUsers = this.users;
         }
         if(result.action == 'update'){
-          const index = this.users.findIndex(e => e._id === obj._id)
+          const index = this.users.findIndex(e => e.id === obj._id)
           this.users[index] = result.data;
           this.filteredUsers = [...this.users];
         }
@@ -121,7 +121,7 @@ export class UsersComponent implements OnInit, AfterViewInit{
         this._users.deleteUser(result.event.data).subscribe(
           res => {
             this._message.showSuccessMessage(res.message);
-            this.users = this.users.filter(c => c._id !== res.data!._id);
+            this.users = this.users.filter(c => c.id !== res.data!.id);
             this.filteredUsers = this.users;
             this.refreshMatTable(this.filteredUsers);
           }
@@ -130,11 +130,11 @@ export class UsersComponent implements OnInit, AfterViewInit{
   }
 
   changeRole(user : User){
-    const dialogRef = this.dialog.open(ChangeUserRoleDialogComponent, { data : { id : user._id, role: user.roles  }, width : '500px' });
+    const dialogRef = this.dialog.open(ChangeUserRoleDialogComponent, { data : { id : user.id, role: user.roles  }, width : '500px' });
     dialogRef.afterClosed().subscribe((result) => {
       if(result && result.data){
         if(result.action == 'update'){
-          const index = this.users.findIndex(e => e._id === result.data._id)
+          const index = this.users.findIndex(e => e.id === result.data._id)
           this.users[index] = result.data;
           this.filteredUsers = [...this.users];
         }
@@ -155,7 +155,7 @@ export class UsersComponent implements OnInit, AfterViewInit{
   enableUser(id : string){
     this._users.enableUser(id).subscribe(
       res=>{
-        this.users = this.users.filter(u => u._id !== id);
+        this.users = this.users.filter(u => u.id !== id);
         this.filteredUsers = this.users;
         this.refreshMatTable(this.filteredUsers);
         this._message.showSuccessMessage(res.message);
@@ -164,10 +164,10 @@ export class UsersComponent implements OnInit, AfterViewInit{
   }
 
   updateAvatar(user : User){
-    const dialogRef = this.dialog.open(UpdateUserImageComponent, { data : { userID : user._id }, width : '600px'});
+    const dialogRef = this.dialog.open(UpdateUserImageComponent, { data : { userID : user.id }, width : '600px'});
     dialogRef.afterClosed().subscribe(
       result => {
-        const index = this.users.findIndex(user => user._id === user._id);
+        const index = this.users.findIndex(user => user.id === user.id);
         this.users[index].image = `${this.imagesUrl}/${result.data}`;
         this.filteredUsers = this.users;
         this.refreshMatTable(this.filteredUsers);

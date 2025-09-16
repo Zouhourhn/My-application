@@ -99,7 +99,7 @@ export class ReclamationsComponent {
     if(e.value.length == 0){
       this.filteredReclamations = this.reclamations;
     }else{
-      this.filteredReclamations = this.reclamations.filter(r => r.client._id === e.value);
+      this.filteredReclamations = this.reclamations.filter(r => r.client.id === e.value);
     }
     this.refreshMatTable(this.filteredReclamations);
   }

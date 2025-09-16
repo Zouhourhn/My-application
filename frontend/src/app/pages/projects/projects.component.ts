@@ -227,7 +227,7 @@ export class ProjectsComponent {
     if(!project.rating) return false;
     if(project.status != 'Completed') return false;
     if(project.progress != 100) return false;
-    if(project.rating.memberToTeamLeaderRatings.map(item => item.member._id).includes(this.currentUserId)) return false;
+    if(project.rating.memberToTeamLeaderRatings.map(item => item.member.id).includes(this.currentUserId)) return false;
     if(!project.rating.membersNotes.length) return false;
     return true
   }
@@ -246,8 +246,8 @@ export class ProjectsComponent {
 
   getProjectEquipeLength(project : Project){
     return new Set([
-      ...project.rating!.membersNotes.map(x => x.member._id),
-      ...project.equipe.map(x => x._id)
+      ...project.rating!.membersNotes.map(x => x.member.id),
+      ...project.equipe.map(x => x.id)
     ]).size;
   }
 
@@ -350,7 +350,7 @@ export class ProjectsComponent {
       dialogRef.afterClosed().subscribe((result) => {
         if(!result || !result.event) return;
           const index = this.projects.findIndex(p => p._id === projectId);
-          this.projects[index].rating?.memberToTeamLeaderRatings.push({ member : { _id : this.currentUserId } as User, note : result.event });
+          this.projects[index].rating?.memberToTeamLeaderRatings.push({ member : { id : this.currentUserId } as User, note : result.event });
           this.refreshMatTable(this.filteredProjects)
       })
   }

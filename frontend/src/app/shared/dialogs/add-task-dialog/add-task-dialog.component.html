@@ -36,8 +36,8 @@
         <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">{{ 'Executor' | translate }}</mat-label>
         <mat-form-field appearance="outline" class="w-100">
             <mat-select formControlName="Executor" multiple>
-                @for(e of engineers; track e._id){
-                <mat-option [value]="e._id">{{ e.fullName }}</mat-option>
+                @for(e of engineers; track e.id){
+                <mat-option [value]="e.id">{{ e.fullName }}</mat-option>
                 }
             </mat-select>
             @if(f['Executor'].touched && f['Executor'].invalid){
@@ -53,8 +53,8 @@
         <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">{{ 'Companions' | translate }}</mat-label>
         <mat-form-field appearance="outline" class="w-100">
             <mat-select formControlName="companions" multiple>
-                @for(e of engineers; track e._id){
-                <mat-option [value]="e._id">{{ e.fullName }}</mat-option>
+                @for(e of engineers; track e.id){
+                <mat-option [value]="e.id">{{ e.fullName }}</mat-option>
                 }
             </mat-select>
         </mat-form-field>

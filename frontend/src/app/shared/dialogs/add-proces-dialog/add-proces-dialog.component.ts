@@ -72,7 +72,7 @@ export class AddProcesDialogComponent {
             Type_Communication : res.data!.Type_Communication,
             description : res.data!.description,
             Project : res.data!.Project._id,
-            equipe : res.data!.equipe.map(u => u._id)
+            equipe : res.data!.equipe.map(u => u.id)
           });
         }
       );

@@ -168,7 +168,7 @@ export class EngineerDashboardComponent implements OnInit, AfterViewInit{
     if(e.value.length == 0) {
       this.filteredProjects = this.projects;
     }else{
-      this.filteredProjects = this.projects.filter(p => p.client._id === e.value);
+      this.filteredProjects = this.projects.filter(p => p.client.id === e.value);
     }
     this.refreshMatTable(this.filteredProjects);
   }

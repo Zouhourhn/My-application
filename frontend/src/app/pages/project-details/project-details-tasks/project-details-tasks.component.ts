@@ -96,7 +96,7 @@ export class ProjectDetailsTasksComponent {
   }
 
   onlyExecutorCanSee(task : Task){
-    return task.Executor.map(t => t._id).includes(this.currentUserId);
+    return task.Executor.map(t => t.id).includes(this.currentUserId);
   }
 
   addTask(action : 'Add' | 'update', obj : any){

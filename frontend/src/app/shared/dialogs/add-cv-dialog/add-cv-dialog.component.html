@@ -1,0 +1,54 @@
+<h5 mat-dialog-title class="mat-subtitle-1">{{ (data == null ? 'Add Cv' : 'Update Cv') | translate }}</h5>
+
+<mat-dialog-content style="max-width: 700px">
+    <form class="m-t-30" [formGroup]="form" (ngSubmit)="submit()">
+        <!-- image upload -->
+        <!-- @if(data.action == 'Add'){
+        <div class="d-flex align-items-center m-b-16">
+            @if(selectedImagePreview){
+            <img class="mat-card-avatar" [src]="selectedImagePreview" class="rounded-circle" width="70"
+                style="aspect-ratio: 1/1;object-fit: cover;" />
+            }
+            <button mat-flat-button color="primary" class="{{selectedImagePreview ? 'm-l-16' : ''}} input-file-button">
+                <input type="file" (change)="selectFile($event)" />
+            </button>
+        </div>
+        } -->
+
+        <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">{{ 'Url' | translate }}</mat-label>
+        <mat-form-field appearance="outline" class="w-100" color="primary">
+            <input matInput formControlName="url" />
+            @if(f['url'].touched && f['url'].invalid){
+            <mat-hint class="m-b-16 error-msg">
+                @if(f['url'].errors && f['url'].errors['required']){
+                <div class="text-error">
+                    {{ 'Url is required' | translate }}
+                </div>
+                }
+            </mat-hint>
+            }
+        </mat-form-field>
+
+        <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">{{ 'Title' | translate }}</mat-label>
+        <mat-form-field appearance="outline" class="w-100" color="primary">
+            <input matInput formControlName="title" />
+            @if(f['title'].touched && f['title'].invalid){
+            <mat-hint class="m-b-16 error-msg">
+                @if(f['title'].errors && f['title'].errors['required']){
+                <div class="text-error">
+                    {{ 'Title is required' | translate }}
+                </div>
+                }
+            </mat-hint>
+            }
+        </mat-form-field>
+
+        <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">{{ 'Visibility' | translate }}</mat-label>
+        <mat-form-field appearance="outline" class="w-100" color="primary">
+            <input matInput formControlName="visibility" />
+        </mat-form-field>
+        <button mat-flat-button color="primary" class="w-100" [disabled]="!form.valid">
+            {{ 'Submit' | translate }}
+        </button>
+    </form>
+</mat-dialog-content>

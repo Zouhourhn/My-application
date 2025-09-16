@@ -60,8 +60,8 @@
         <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">{{ 'Members' | translate }}</mat-label>
             <mat-form-field appearance="outline" class="w-100">
                 <mat-select formControlName="equipe" multiple>
-                    @for(e of users; track e._id){
-                        <mat-option [value]="e._id">{{ e?.fullName }}</mat-option>
+                    @for(e of users; track e.id){
+                        <mat-option [value]="e.id">{{ e?.fullName }}</mat-option>
                     }
                 </mat-select>
                 @if(f['equipe'].touched && f['equipe'].invalid){

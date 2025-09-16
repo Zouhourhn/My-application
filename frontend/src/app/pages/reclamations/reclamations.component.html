@@ -12,8 +12,8 @@
       <mat-form-field appearance="outline" class="w-100 hide-hint theme-select">
         <mat-select (selectionChange)="handleClientSelect($event)" placeholder="{{'Client' | translate}}...">
           <mat-option value="">All Clients</mat-option>
-          @for(c of clients; track c._id) {
-          <mat-option [value]="c._id">
+          @for(c of clients; track c.id) {
+          <mat-option [value]="c.id">
             {{ c?.fullName }}
           </mat-option>
           }

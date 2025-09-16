@@ -22,6 +22,12 @@ export const navItems: NavItem[] = [
     route: '/projects',
     roles : ['Admin'],
   },
+   {
+    displayName: 'My Curriculums',
+    iconName: 'flag',
+    route: '/user/curriculum',
+    roles : ['USER'],
+  },
   {
     displayName: 'Users',
     iconName: 'users',

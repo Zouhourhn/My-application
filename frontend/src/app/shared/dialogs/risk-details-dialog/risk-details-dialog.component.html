@@ -41,7 +41,7 @@
             <div class="d-flex align-items-center m-t-10">
                 @if(risk?.project?.equipe){
                     <div class="d-flex align-items-center social-chips">
-                        @for(user of risk?.project?.equipe; track user._id){
+                        @for(user of risk?.project?.equipe; track user.id){
                            <img
                            src="{{imagesUrl}}/{{user?.image}}"
                            width="40"

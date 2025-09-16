@@ -188,7 +188,7 @@ export class UserService {
 
   }
   deleteUser(id: any){
-    return this._http.delete<{ message : string, data : { _id : string } }>(`${this.baseUrl}/${id}`);
+    return this._http.patch<{ message : string, data : { id : string } }>(`${this.baseUrl}/${id}`, {});
   }
   findById(id: any){
     let url = `${this.baseUrl}/${id}`;

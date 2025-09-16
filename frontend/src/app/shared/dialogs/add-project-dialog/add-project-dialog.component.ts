@@ -92,11 +92,11 @@ export class AddProjectDialogComponent {
             Projectname : res.data!.Projectname, 
             type : res.data!.type,
             priority : res.data!.priority,
-            client : res.data!.client._id,
+            client : res.data!.client.id,
             dateDebut: res.data!.dateDebut,
             dateFin : res.data!.dateFin,
-            equipe : res.data!.equipe.map(e => e._id),
-            TeamLeader : res.data!.TeamLeader._id,
+            equipe : res.data!.equipe.map(e => e.id),
+            TeamLeader : res.data!.TeamLeader.id,
             description : res.data!.description
           });
         }
