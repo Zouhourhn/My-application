@@ -2,11 +2,13 @@ package com.interviewApp.interviewApp.services;
 
 
 import com.interviewApp.interviewApp.dtos.AddCurriculumRequest;
+import com.interviewApp.interviewApp.dtos.CurriculumDto;
 import com.interviewApp.interviewApp.dtos.UserDto;
 import com.interviewApp.interviewApp.entities.Curriculum;
 import com.interviewApp.interviewApp.entities.User;
 import com.interviewApp.interviewApp.exception.EntityNotFoundException;
 import com.interviewApp.interviewApp.repository.CurriculumRepository;
+import com.interviewApp.interviewApp.repository.UserRepository;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,41 +24,46 @@ public class CurriculumService {
     @Autowired
     private CurriculumRepository curriculumRepository;
     @Autowired
-    private UserService userService;
+    private UserRepository userRepository;
 
 
+    //this is a helper method
     public Curriculum getCurriculumById(Long id) {
         return curriculumRepository.findById(id).orElseThrow(()-> new EntityNotFoundException("Curriculum with this id not found"));
     }
 
-    public Curriculum create(AddCurriculumRequest request) {
-        System.out.println("Creating Curriculum");
+    public CurriculumDto getCurriculumDtoById(Long id) {
+        Curriculum curriculum = curriculumRepository.findById(id).orElseThrow(()-> new EntityNotFoundException("Curriculum with this id not found"));
+        return CurriculumDto.fromEntity(curriculum);
+    }
+
+    public CurriculumDto create(AddCurriculumRequest request) {
         Curriculum curriculum = new Curriculum();
         curriculum.setUrl(request.getUrl());
         curriculum.setTitle(request.getTitle());
         curriculum.setVisibility(request.isVisibility());
-        User user = UserDto.toEntity(userService.findById(request.getUserId()));
+        User user = userRepository.findById(request.getUserId()).orElseThrow(()->new EntityNotFoundException("User with this id not found"));
         curriculum.setUser(user);
-        System.out.println(curriculum.getUser().getId());
-        return curriculumRepository.save(curriculum);
+        curriculumRepository.save(curriculum);
+        return CurriculumDto.fromEntity(curriculum);
     }
 
-    public Curriculum delete(Long id) {
+    public CurriculumDto delete(Long id) {
         Curriculum curriculum = getCurriculumById(id);
         curriculumRepository.deleteById(id);
-        return curriculum;
+        return CurriculumDto.fromEntity(curriculum);
     }
 
-    public Curriculum update(Long id, AddCurriculumRequest request) {
+    public CurriculumDto update(Long id, AddCurriculumRequest request) {
         Curriculum curriculum = getCurriculumById(id);
         curriculum.setVisibility(request.isVisibility());
         curriculum.setTitle(request.getTitle());
         curriculum.setUrl(request.getUrl());
         curriculumRepository.save(curriculum);
-        return curriculum;
+        return CurriculumDto.fromEntity(curriculum);
     }
 
-    public List<Curriculum> findByUser(Long userId) {
-        return curriculumRepository.findByUser(userId);
+    public List<CurriculumDto> findByUser(Long userId) {
+        return curriculumRepository.findByUser(userId).stream().map(CurriculumDto::fromEntity).toList();
     }
 }

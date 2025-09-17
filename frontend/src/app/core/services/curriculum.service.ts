@@ -2,13 +2,14 @@ import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { environment } from "src/environments/environment";
 import { ApiResponse } from "../models/api-response.model";
+import { Curriculum } from "../models/carriculum.model";
 
 @Injectable({
     providedIn : 'root'
 })
 export class CurriculumService {
 
-    private readonly baseUrl = `${environment.apiUrl}/api/v1/curriculum`;
+    private readonly baseUrl = `${environment.apiUrl}/api/v1/cvs`;
 
     constructor(
         private _http : HttpClient
@@ -16,7 +17,7 @@ export class CurriculumService {
 
 
     findById(id : string){
-        return this._http.get(`${this.baseUrl}/${id}`)
+        return this._http.get<ApiResponse<Curriculum>>(`${this.baseUrl}/${id}`)
     }
 
     findByUser(userId : string){
@@ -24,7 +25,7 @@ export class CurriculumService {
     }
 
     delete(id : string){
-        return this._http.delete<ApiResponse<any>>(`${this.baseUrl}/${id}`)
+        return this._http.delete<ApiResponse<Curriculum>>(`${this.baseUrl}/${id}`)
     }
 
     udpate(id : string, updates : { title : string, url : string, visibility : boolean }){
@@ -32,7 +33,7 @@ export class CurriculumService {
     }
 
     create(data : { title : string, url : string, visibility : boolean, userId : string }){
-        return this._http.post<ApiResponse<any>>(`http://localhost:8080/api/v1/curriculum`, data)
+        return this._http.post<ApiResponse<any>>(`${this.baseUrl}`, data)
     }
 
 

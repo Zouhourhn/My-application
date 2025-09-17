@@ -5,7 +5,7 @@
     <mat-card-header class="d-flex justify-content-between">
         <mat-card-title>{{ 'My curriculums' | translate}}</mat-card-title>
         <div class="d-flex justify-content-between align-items-center">
-        @if(currentRole=='USER'){
+        @if(currentRole[0]=='USER'){
             <button mat-button (click)="addCV(null)" mat-flat-button color="primary">{{'Add Cv' |
             translate}}</button>
             }
@@ -15,6 +15,98 @@
         <!-- <mat-card-subtitle class="mat-body-1">get nore item with pagination</mat-card-subtitle> -->
     </mat-card-header>
     <mat-card-content>
-    </mat-card-content>
+        @if(loading){
+        <app-loader></app-loader>
+        }@else{
+        @if(filteredCvs.length == 0){
+            <app-empty-data></app-empty-data>
+        }@else{
+            <div class="table-responsive">
+            <table mat-table [dataSource]="dataSource" class="w-100 f-w-500 no-wrap">
+                <ng-container matColumnDef="title">
+                    <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">{{ 'Title' | translate }}</th>
+                    <td mat-cell *matCellDef="let element" (click)="showDetails(element.id)" style="cursor: pointer;">
+                        <div class="d-flex flex-column gap-8">
+                        <span matTooltip="{{ element.title }}" style="text-wrap: wrap;">
+                            {{ element.title }}
+                        </span>
+                        </div>
+                    </td>
+                </ng-container>
+                <ng-container matColumnDef="url">
+                    <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">{{ 'Url' | translate }}</th>
+                    <td mat-cell *matCellDef="let element" class="f-s-14">
+                        {{ element.url }}
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="visibility">
+                    <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">{{ 'Visibility' | translate }}</th>
+                    <td mat-cell *matCellDef="let element" class="f-s-14">
+                        @if(element.visibility){
+                            <i-tabler name="eye"></i-tabler>
+                        }
+                        @if(!element.visibility){
+                            <i-tabler name="eye-off"></i-tabler>
+                        }
+                    </td>
+                </ng-container>
+                
+        
+                <ng-container matColumnDef="actions">
+                <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+                    {{ 'Actions' | translate }}
+                </th>
+                <td mat-cell *matCellDef="let element" class="action-link" style="position: relative;">
+                    <button mat-icon-button [matMenuTriggerFor]="menu">
+                    <mat-icon>
+                        <i-tabler name="dots" class="icon-20"></i-tabler>
+                    </mat-icon>
+                    </button>
+                    <!-- <div [class.lab-banner]="element.type === 'Lab'">LAB</div> -->
+                    <mat-menu #menu="matMenu" class="cardWithShadow" xPosition="before">
+                    <button mat-menu-item (click)="showDetails(element.id)">
+                        <div class="d-flex align-items-center gap-4">
+                        <i-tabler name="eye"></i-tabler>
+                        <span class="f-s-14">{{ 'Details' | translate }}</span>
+                        </div>
+                    </button>
+                    @if(currentRole[0] == 'USER'){
+                    <button mat-menu-item (click)="addCV(element)">
+                        <div class="d-flex align-items-center gap-4">
+                        <i-tabler name="pencil"></i-tabler>
+                        <span class="f-s-14">{{ 'Update' | translate }}</span>
+                        </div>
+                    </button>
+                    }
+                    @if(currentRole[0] == 'USER'){
+                    <button mat-menu-item (click)="delete(element.id)">
+                        <div class="d-flex align-items-center gap-4">
+                        <i-tabler name="trash"></i-tabler>
+                        <span class="f-s-14">{{ 'Delete' | translate }}</span>
+                        </div>
+                    </button>
+                    }
+                    <!-- @if(currentRole != 'Client'){
+                    <button mat-menu-item (click)="uploadFile(element, false)">
+                        <div class="d-flex align-items-center gap-4">
+                        <i-tabler name="upload"></i-tabler>
+                        <span class="f-s-14">{{ 'Upload file' | translate }}</span>
+                        </div>
+                    </button>
+                    }                    -->
+                    </mat-menu>
+                </td>
+                </ng-container>
+        
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+            </table>
+            </div>
+        }
+        }
+    <mat-paginator [pageSizeOptions]="[10, 20]" showFirstLastButtons>
+    </mat-paginator>
+  </mat-card-content>
     </mat-card>
 }

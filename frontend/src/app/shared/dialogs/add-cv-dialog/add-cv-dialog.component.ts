@@ -39,7 +39,7 @@ export class AddCvDialogComponent {
     this.form = this._fb.group({
       url : ['', Validators.required],
       title : ['', Validators.required],
-      visibility : ['', Validators.required],
+      visibility : [''],
     })
     if(this.data != null){
       this.form.patchValue({ 
@@ -62,7 +62,12 @@ export class AddCvDialogComponent {
     }
 
     this._auth.authenticatedUser$.pipe(
-      switchMap(user=>this._cv.create({...this.form.value, userId : user?.id, visibility: true}))
+      switchMap(user=>{
+        if(this.data == null){
+          return this._cv.create({...this.form.value, userId : user?.id })
+        }
+        return this._cv.udpate(this.data.id, {...this.form.value, userId : user?.id })
+      })
     ).subscribe(
         res => {
           this.dialogRef.close({ data : res.data })

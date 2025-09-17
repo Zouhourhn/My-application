@@ -10,7 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/v1/curriculum")
+@RequestMapping("/api/v1/cvs")
 @AllArgsConstructor
 @NoArgsConstructor
 public class CurriculumController {
@@ -18,13 +18,25 @@ public class CurriculumController {
     @Autowired
     private CurriculumService curriculumService;
 
+    @PostMapping("")
+    public ApiResponse createCv(
+            @RequestBody AddCurriculumRequest request
+    ){
+        return ApiResponse.builder()
+                .status(HttpStatus.OK)
+                .code(HttpStatus.OK.value())
+                .message("Curriculum created successfully")
+                .data(curriculumService.create(request))
+                .build();
+    }
+
     @GetMapping("/{id}")
     public ApiResponse getCurriculumById(@PathVariable Long id){
         return ApiResponse.builder()
                 .status(HttpStatus.OK)
                 .code(HttpStatus.OK.value())
                 .message("Success")
-                .data(curriculumService.getCurriculumById(id))
+                .data(curriculumService.getCurriculumDtoById(id))
                 .build();
     }
 
@@ -35,17 +47,6 @@ public class CurriculumController {
                 .code(HttpStatus.OK.value())
                 .message("Success")
                 .data(curriculumService.findByUser(userId))
-                .build();
-    }
-    @PostMapping("/")
-    public ApiResponse create(
-            @RequestBody AddCurriculumRequest request
-    ){
-        return ApiResponse.builder()
-                .status(HttpStatus.OK)
-                .code(HttpStatus.OK.value())
-                .message("Curriculum created successfully")
-                .data(curriculumService.create(request))
                 .build();
     }
 

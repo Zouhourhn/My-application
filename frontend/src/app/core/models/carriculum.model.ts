@@ -3,4 +3,5 @@ export interface Curriculum {
     title : string;
     visibility : boolean;
     url : string;
+    userId : string
 }
