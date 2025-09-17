@@ -25,7 +25,12 @@ public class Curriculum {
     @JoinColumn(name = "user_id", nullable = true)
     User user;
 
-    @OneToMany(mappedBy = "curriculum", cascade = CascadeType.ALL, orphanRemoval = true)
+    @ManyToMany
+    @JoinTable(
+            name = "curriculum_competence",
+            joinColumns = @JoinColumn(name = "curriculum_id"),
+            inverseJoinColumns = @JoinColumn(name = "competence_id")
+    )
     private List<Competence> competences = new ArrayList<>();
 
 }

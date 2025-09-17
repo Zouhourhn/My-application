@@ -41,16 +41,6 @@ public class CompetenceController {
                 .build();
     }
 
-    @GetMapping("/cv/{cvId}")
-    public ApiResponse getByUser(@PathVariable Long cvId){
-        return ApiResponse.builder()
-                .status(HttpStatus.OK)
-                .code(HttpStatus.OK.value())
-                .message("Success")
-                .data(competenceService.getByCv(cvId))
-                .build();
-    }
-
     @PutMapping("/{id}")
     public ApiResponse update(
             @PathVariable Long id,

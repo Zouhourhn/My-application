@@ -17,6 +17,12 @@ export const navItems: NavItem[] = [
     roles : ['USER']
   },
   {
+    displayName: 'Offers',
+    iconName: 'offers',
+    route: '/recruteur/offres',
+    roles : ['RECRUTEUR']
+  },
+  {
     displayName: 'Projects',
     iconName: 'flag',
     route: '/projects',

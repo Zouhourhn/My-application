@@ -16,6 +16,8 @@ public class UserDto {
     private String email;
     private String phone;
     private String roles;
+    private String grade;
+    private String company;
 
 
 
@@ -26,6 +28,8 @@ public class UserDto {
                 .firstName(User.getFirstName())
                 .lastName(User.getLastName())
                 .roles(User.getRoles().replace("ROLE_", ""))
+                .grade(User.getGrade())
+                .company(User.getCompany())
                 .build();
     }
 
@@ -37,6 +41,8 @@ public class UserDto {
         user.setEmail(userDto.getEmail());
         user.setLastName(user.getLastName());
         user.setRoles(user.getRoles());
+        user.setGrade(user.getGrade());
+        user.setCompany(user.getCompany());
         return user;
     }
 }

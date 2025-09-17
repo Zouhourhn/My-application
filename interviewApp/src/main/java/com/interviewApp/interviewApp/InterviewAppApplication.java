@@ -16,7 +16,7 @@ public class InterviewAppApplication {
     @Bean
     public CommandLineRunner initAdmin(UserService userService) {
         return args -> {
-            userService.initAdminAccount();
+            userService.initAccounts();
         };
     }
 

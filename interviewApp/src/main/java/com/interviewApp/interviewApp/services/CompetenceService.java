@@ -35,9 +35,6 @@ public class CompetenceService {
     public Competence getCompetenceById(Long id) {
         return competenceRepository.findById(id).orElseThrow(()->new EntityNotFoundException("Competence with this id not found"));
     }
-    public List<CompetenceDto> getByCv(Long cvId) {
-        return competenceRepository.findByCv(cvId).stream().map(CompetenceDto::fromEntity).toList();
-    }
 
 
     public CompetenceDto getCompetenceDtoById(Long id) {
@@ -62,7 +59,6 @@ public class CompetenceService {
 
         Competence competence = new Competence();
         competence.setTitle(request.getTitle());
-        competence.setCurriculum(curriculum); // establish relationship
         Competence savedCompetence = competenceRepository.save(competence);
         curriculum.getCompetences().add(savedCompetence); // add to the list
 

@@ -3,6 +3,9 @@ package com.interviewApp.interviewApp.entities;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Getter
 @Setter
@@ -16,7 +19,10 @@ public class Competence {
     private Long id;
     private String title;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "curriculum_id", nullable = false)
-    private Curriculum curriculum;
+    @ManyToMany(mappedBy = "competences")
+    private List<Curriculum> curriculums = new ArrayList<>();
+
+    @ManyToMany(mappedBy = "competences")
+    private List<Offre> offres = new ArrayList<>();
+
 }

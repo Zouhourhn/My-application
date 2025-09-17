@@ -15,7 +15,8 @@ export interface User {
     hiringDate? : Date;
     address? : string,
     title? : string,
-    company? : string,
     Billing? : string,
     presentation? : string,
+    company : string;
+    grade : string;
 }

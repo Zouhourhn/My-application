@@ -10,6 +10,10 @@ export const RecruteurRoutes: Routes = [
         path : 'dashboard',
         loadComponent : ()=>import('../pages/recruteur-dashboard/recruteur-dashboard.component').then(m => m.RecruteurDashboardComponent)
     },
+    {
+        path : 'offres',
+        loadComponent : ()=>import('../pages/offres/offres.component').then(m => m.OffresComponent)
+    },
     // {
     //     path : 'projects',
     //     // loadComponent : ()=>import('../pages/projects/projects.component').then(m => m.ProjectsComponent),

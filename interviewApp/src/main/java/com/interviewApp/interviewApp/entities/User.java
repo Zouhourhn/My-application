@@ -9,6 +9,7 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
@@ -30,6 +31,8 @@ public class User implements UserDetails {
     private String email;
     private String password;
     private String roles;
+    private String grade;
+    private String company;
     private boolean enabled = true;
 
     @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
@@ -40,6 +43,9 @@ public class User implements UserDetails {
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return Arrays.stream(roles.split(",")).map(SimpleGrantedAuthority::new).toList();
     }
+
+    @OneToMany(mappedBy = "recruteur", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Offre> offres = new ArrayList<>();
 
     @Override
     public String getUsername() {

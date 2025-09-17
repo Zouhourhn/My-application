@@ -66,20 +66,6 @@ public class CurriculumService {
         return CurriculumDto.fromEntity(curriculum);
     }
 
-    public CurriculumDto addCompetence(Long id, String newCompetence) {
-        Curriculum curriculum = getCurriculumById(id);
-
-        Competence competence = new Competence();
-        competence.setTitle(newCompetence);
-        competence.setCurriculum(curriculum); // establish relationship
-
-        curriculum.getCompetences().add(competence); // add to the list
-
-        curriculumRepository.save(curriculum); // cascades save to competence (if CascadeType.ALL is set)
-
-        return CurriculumDto.fromEntity(curriculum);
-    }
-
     public List<CurriculumDto> findByUser(Long userId) {
         return curriculumRepository.findByUser(userId).stream().map(CurriculumDto::fromEntity).toList();
     }

@@ -1,0 +1,66 @@
+package com.interviewApp.interviewApp.controller;
+
+import com.interviewApp.interviewApp.dtos.AddOffreRequest;
+import com.interviewApp.interviewApp.dtos.ApiResponse;
+import com.interviewApp.interviewApp.services.OffreService;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@RequestMapping("/api/v1/offres")
+public class OffreController {
+
+    @Autowired
+    private OffreService offreServicee;
+
+    @GetMapping("")
+    public ApiResponse findAll(){
+        return ApiResponse.builder()
+                .data(offreServicee.findAll())
+                .code(HttpStatus.OK.value())
+                .status(HttpStatus.OK)
+                .build();
+    }
+    @GetMapping("/recruteur/{recruteurId}")
+    public ApiResponse findByRecruteur(
+            @PathVariable Long recruteurId
+    ){
+        return ApiResponse.builder()
+                .data(offreServicee.findByRecruteur(recruteurId))
+                .code(HttpStatus.OK.value())
+                .status(HttpStatus.OK)
+                .build();
+    }
+
+    @DeleteMapping("/{id}")
+    public ApiResponse delete(
+            @PathVariable Long id
+    ){
+        return ApiResponse.builder()
+                .data(offreServicee.delete(id))
+                .code(HttpStatus.OK.value())
+                .status(HttpStatus.OK)
+                .build();
+    }
+
+    @PutMapping("/{id}")
+    public ApiResponse update(
+            @PathVariable Long id,
+            @RequestBody AddOffreRequest request
+            ){
+        return ApiResponse.builder()
+                .data(offreServicee.update(id, request))
+                .code(HttpStatus.OK.value())
+                .status(HttpStatus.OK)
+                .build();
+    }
+}

@@ -3,8 +3,8 @@ import { CoreService } from 'src/app/core/services/core.service';
 import { FormGroup, FormControl, Validators, FormBuilder } from '@angular/forms';
 import { Router } from '@angular/router';
 import { SharedModule } from 'src/app/shared/shared/shared.module';
-import { AuthService } from 'src/app/core/services/auth.service';
 import { MessageService } from 'src/app/core/services/message.service';
+import { AuthService } from 'src/app/core/services/auth.service';
 
 @Component({
   selector: 'app-side-register',
