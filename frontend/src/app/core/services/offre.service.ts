@@ -33,7 +33,7 @@ export class OffreService {
         return this._http.put<ApiResponse<Offre>>(`${this.baseUrl}/${id}`, updates)
     }
 
-    create(data : { title : string, recruteurId : string, competences : Competences[], description : string, categoryId : string  }){
+    create(data : { title : string, recruteurId : string, competences : String[], description : string, categoryId : string  }){
         return this._http.post<ApiResponse<any>>(`${this.baseUrl}`, data)
     }
 

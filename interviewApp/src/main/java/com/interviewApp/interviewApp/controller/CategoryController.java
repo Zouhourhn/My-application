@@ -1,11 +1,11 @@
 package com.interviewApp.interviewApp.controller;
 
-import com.interviewApp.interviewApp.entities.Category;
+import com.interviewApp.interviewApp.dtos.ApiResponse;
 import com.interviewApp.interviewApp.services.CategoryService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/categories")
@@ -15,28 +15,53 @@ public class CategoryController {
     private CategoryService categoryService;
 
     @GetMapping()
-    public List<Category> findAll(){
-        return categoryService.findAll();
+    public ApiResponse findAll(){
+        return ApiResponse.builder()
+                .status(HttpStatus.OK)
+                .code(HttpStatus.OK.value())
+                .message("categories retrieved successfully")
+                .data(categoryService.findAll())
+                .build();
     }
 
     @GetMapping("/{id}")
-    public Category findById(@PathVariable Long id){
-        return categoryService.findById(id);
+    public ApiResponse findById(@PathVariable Long id){
+        return ApiResponse.builder()
+                .status(HttpStatus.OK)
+                .code(HttpStatus.OK.value())
+                .message("category retieved successfully")
+                .data(categoryService.findById(id))
+                .build();
     }
 
     @DeleteMapping("/{id}")
-    public Category delete(@PathVariable Long id){
-        return categoryService.delete(id);
+    public ApiResponse delete(@PathVariable Long id){
+        return ApiResponse.builder()
+                .status(HttpStatus.OK)
+                .code(HttpStatus.OK.value())
+                .message("category deleted successfully")
+                .data(categoryService.delete(id))
+                .build();
     }
     @PutMapping("/{id}")
-    public Category update(
+    public ApiResponse update(
             @PathVariable Long id,
             @RequestBody String title){
-        return categoryService.update(id, title);
+        return ApiResponse.builder()
+                .status(HttpStatus.OK)
+                .code(HttpStatus.OK.value())
+                .message("category updated successfully")
+                .data(categoryService.update(id, title))
+                .build();
     }
     @PostMapping("")
-    public Category create(
+    public ApiResponse create(
             @RequestBody String title){
-        return categoryService.create(title);
+        return ApiResponse.builder()
+                .status(HttpStatus.OK)
+                .code(HttpStatus.OK.value())
+                .message("categories created successfully")
+                .data(categoryService.create(title))
+                .build();
     }
 }
