@@ -6,7 +6,9 @@ import { switchMap, tap } from 'rxjs';
 import { EmptyDataComponent } from 'src/app/components/empty-data/empty-data.component';
 import { Curriculum } from 'src/app/core/models/carriculum.model';
 import { AuthService } from 'src/app/core/services/auth.service';
+import { CompetenceService } from 'src/app/core/services/competence.service';
 import { CurriculumService } from 'src/app/core/services/curriculum.service';
+import { AddCcompetenceDialogComponent } from 'src/app/shared/dialogs/add-competence-dialog/add-competence-dialog.component';
 import { AddCvDialogComponent } from 'src/app/shared/dialogs/add-cv-dialog/add-cv-dialog.component';
 import { ConfirmDeleteDialogComponent } from 'src/app/shared/dialogs/confirm-delete-dialog/confirm-delete-dialog.component';
 import { CvDetailsDialogComponent } from 'src/app/shared/dialogs/cv-details-dialog/cv-details-dialog.component';
@@ -27,6 +29,7 @@ export class CurriculumComponent implements OnInit{
   constructor(
     private _auth : AuthService,
     private _curriculum : CurriculumService,
+    private _competences : CompetenceService,
     public dialog: MatDialog,
   ){}
 
@@ -36,7 +39,7 @@ export class CurriculumComponent implements OnInit{
   currentRole : string[] | any;
   cvs : Curriculum[] = [];
   filteredCvs : Curriculum[] = [];
-  displayedColumns: string[] = ['title', 'url','visibility', 'actions'];
+  displayedColumns: string[] = ['title', 'url','visibility','competences', 'actions'];
   loading = true;
 
   dataSource : MatTableDataSource<Curriculum> = new MatTableDataSource<Curriculum>();
@@ -102,6 +105,32 @@ export class CurriculumComponent implements OnInit{
             const index = this.cvs.findIndex(e => e.id === obj.id)
             this.cvs[index] = result.data;
             this.filteredCvs = [...this.cvs];
+          }
+          this.refreshMatTable(this.filteredCvs);
+        }
+      });
+    }
+
+    addCompetence(cvId : string, obj : any){
+      //if obj is null, mean a creating action not update
+      const dialogRef = this.dialog.open(AddCcompetenceDialogComponent, { data : {cvId, obj}, width : '700px' });
+      dialogRef.afterClosed().subscribe((result) => {
+        if(result && result.data && result.cvId){
+          if(obj == null){
+            const index = this.cvs.findIndex(c => c.id === result.cvId);
+            this.cvs[index].competences = [ ...this.cvs[index].competences, result.data ];
+            this.filteredCvs = this.cvs;
+          }
+          if(obj != null){
+            const index = this.cvs.findIndex(e => e.id === result.cvId)
+            if(index !== -1){
+              const c_index = this.cvs[index].competences.findIndex(c => c.id === result.data.id);
+              if(c_index !== -1){
+                this.cvs[index].competences[c_index] = result.data
+                this.cvs = [...this.cvs];
+                this.filteredCvs = this.cvs;
+              }
+            }
           }
           this.refreshMatTable(this.filteredCvs);
         }

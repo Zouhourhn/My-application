@@ -36,9 +36,14 @@ public class UserService {
         return userRepository.findByEmail(email);
     }
 
-    public UserDto findById(Long id) {
+    //hepler method
+    public User findUserDtoById(Long id) {
         User user = userRepository.findById(id).orElseThrow(()->new EntityNotFoundException("User with this id not found"));
-        return UserDto.fromEntity(user);
+        return user;
+    }
+
+    public UserDto findById(Long id) {
+        return UserDto.fromEntity(findUserDtoById(id));
     }
 
     public UpdateProfileRequest updateUserProfile(Long id,  UpdateProfileRequest updateProfileRequest) {

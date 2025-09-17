@@ -3,10 +3,11 @@ package com.interviewApp.interviewApp.services;
 
 import com.interviewApp.interviewApp.dtos.AddCurriculumRequest;
 import com.interviewApp.interviewApp.dtos.CurriculumDto;
-import com.interviewApp.interviewApp.dtos.UserDto;
+import com.interviewApp.interviewApp.entities.Competence;
 import com.interviewApp.interviewApp.entities.Curriculum;
 import com.interviewApp.interviewApp.entities.User;
 import com.interviewApp.interviewApp.exception.EntityNotFoundException;
+import com.interviewApp.interviewApp.repository.CompetenceRepository;
 import com.interviewApp.interviewApp.repository.CurriculumRepository;
 import com.interviewApp.interviewApp.repository.UserRepository;
 import lombok.AllArgsConstructor;
@@ -25,6 +26,8 @@ public class CurriculumService {
     private CurriculumRepository curriculumRepository;
     @Autowired
     private UserRepository userRepository;
+    @Autowired
+    private CompetenceRepository competenceRepository;
 
 
     //this is a helper method
@@ -63,7 +66,25 @@ public class CurriculumService {
         return CurriculumDto.fromEntity(curriculum);
     }
 
+    public CurriculumDto addCompetence(Long id, String newCompetence) {
+        Curriculum curriculum = getCurriculumById(id);
+
+        Competence competence = new Competence();
+        competence.setTitle(newCompetence);
+        competence.setCurriculum(curriculum); // establish relationship
+
+        curriculum.getCompetences().add(competence); // add to the list
+
+        curriculumRepository.save(curriculum); // cascades save to competence (if CascadeType.ALL is set)
+
+        return CurriculumDto.fromEntity(curriculum);
+    }
+
     public List<CurriculumDto> findByUser(Long userId) {
         return curriculumRepository.findByUser(userId).stream().map(CurriculumDto::fromEntity).toList();
+    }
+
+    public Curriculum save(Curriculum curriculum){
+        return curriculumRepository.save(curriculum);
     }
 }

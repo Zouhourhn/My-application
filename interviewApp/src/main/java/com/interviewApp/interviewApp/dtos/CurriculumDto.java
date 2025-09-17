@@ -1,8 +1,11 @@
 package com.interviewApp.interviewApp.dtos;
 
+import com.interviewApp.interviewApp.entities.Competence;
 import com.interviewApp.interviewApp.entities.Curriculum;
 import lombok.Builder;
 import lombok.Data;
+
+import java.util.List;
 
 @Builder
 @Data
@@ -13,6 +16,7 @@ public class CurriculumDto {
     private String url;
     private boolean visibility;
     private Long userId;
+    private List<CompetenceDto> competences;
 
     public static CurriculumDto fromEntity(Curriculum curriculum) {
         return CurriculumDto.builder()
@@ -21,6 +25,7 @@ public class CurriculumDto {
                 .url(curriculum.getUrl())
                 .visibility(curriculum.isVisibility())
                 .userId(curriculum.getUser().getId())
+                .competences(curriculum.getCompetences().stream().map(CompetenceDto::fromEntity).toList())
                 .build();
     }
 
