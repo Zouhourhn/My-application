@@ -1,6 +1,5 @@
 package com.interviewApp.interviewApp.authentication;
 
-import com.interviewApp.interviewApp.dtos.UserDto;
 import com.interviewApp.interviewApp.entities.User;
 import com.interviewApp.interviewApp.repository.UserRepository;
 import com.interviewApp.interviewApp.security.JwtService;
@@ -20,7 +19,6 @@ public class AuthenticationService {
     private final UserRepository repository;
     private final JwtService jwtService;
     private final AuthenticationManager authenticationManager;
-//    private final ConfirmationService confirmationService;
 
     public String register(RegisterRequest request) {
         userService.save(request);

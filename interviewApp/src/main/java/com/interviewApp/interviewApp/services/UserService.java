@@ -94,7 +94,7 @@ public class UserService {
         userAccount.setFirstName(request.getFirstName());
         userAccount.setLastName(request.getLastName());
         userAccount.setEmail(request.getEmail());
-        userAccount.setRoles("ROLE_" + request.getRole());
+        userAccount.setRoles("ROLE_" + request.getRoles());
         userAccount.setEnabled(true);
         userAccount.setPassword(passwordEncoder.encode(request.getPassword()));
         userRepository.save(userAccount);
