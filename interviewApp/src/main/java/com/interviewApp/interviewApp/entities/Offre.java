@@ -2,8 +2,6 @@ package com.interviewApp.interviewApp.entities;
 
 import jakarta.persistence.*;
 import lombok.*;
-import org.hibernate.internal.build.AllowNonPortable;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -14,9 +12,10 @@ import java.util.List;
 @Setter
 @Builder
 public class Offre {
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String title;
     private String description;
 
@@ -32,8 +31,7 @@ public class Offre {
     )
     private List<Competence> competences = new ArrayList<>();
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "recruteur_id", nullable = false)
     private User recruteur;
-
 }

@@ -61,7 +61,7 @@ public class OffreController {
                 .data(offreServicee.delete(id))
                 .code(HttpStatus.OK.value())
                 .status(HttpStatus.OK)
-                .message("Offre retrieved successfully")
+                .message("Offre deleted successfully")
                 .build();
     }
 

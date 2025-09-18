@@ -18,7 +18,7 @@ export const navItems: NavItem[] = [
   },
   {
     displayName: 'Offers',
-    iconName: 'offers',
+    iconName: 'file',
     route: '/recruteur/offres',
     roles : ['RECRUTEUR']
   },

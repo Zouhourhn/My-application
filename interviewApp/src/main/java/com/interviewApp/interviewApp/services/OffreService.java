@@ -10,6 +10,7 @@ import com.interviewApp.interviewApp.exception.EntityNotFoundException;
 import com.interviewApp.interviewApp.repository.CategoryRepository;
 import com.interviewApp.interviewApp.repository.CompetenceRepository;
 import com.interviewApp.interviewApp.repository.OffreRepository;
+import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -80,9 +81,25 @@ public class OffreService {
         Offre offre = offreRepository.findById(id).get();
         offre.setTitle(request.getTitle());
         offre.setDescription(request.getDescription());
+        List<Competence> savedCompetences = new ArrayList<>();
+        if(!request.getCompetences().isEmpty()){
+            for(String competence : request.getCompetences()){
+                Competence c = competenceRepository.findByTile(competence);
+                if(c == null){
+                    Competence newCompetence = new Competence();
+                    newCompetence.setTitle(competence);
+                    Competence saved = competenceRepository.save(newCompetence);
+                    savedCompetences.add(saved);
+                }else{
+                    savedCompetences.add(c);
+                }
+            }
+        }
+        offre.setCompetences(savedCompetences);
         return OffreDto.fromEntity(offreRepository.save(offre));
     }
 
+    @Transactional
     public OffreDto delete(Long id) {
         Offre offre = offreRepository.findById(id).get();
         offreRepository.deleteById(id);

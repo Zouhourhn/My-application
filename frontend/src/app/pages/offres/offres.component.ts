@@ -6,6 +6,7 @@ import { switchMap, tap } from 'rxjs';
 import { EmptyDataComponent } from 'src/app/components/empty-data/empty-data.component';
 import { Offre } from 'src/app/core/models/offre.model';
 import { AuthService } from 'src/app/core/services/auth.service';
+import { MessageService } from 'src/app/core/services/message.service';
 import { OffreService } from 'src/app/core/services/offre.service';
 import { AddCcompetenceDialogComponent } from 'src/app/shared/dialogs/add-competence-dialog/add-competence-dialog.component';
 import { AddOffreDialogComponent } from 'src/app/shared/dialogs/add-offre-dialog/add-offre-dialog.component';
@@ -29,6 +30,7 @@ export class OffresComponent implements OnInit{
     private _auth : AuthService,
     private _offres : OffreService,
     public dialog: MatDialog,
+    private _message : MessageService
   ){}
 
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator = Object.create(null);
@@ -82,6 +84,7 @@ export class OffresComponent implements OnInit{
         if(result.event.answer == false) return;
         this._offres.delete(id).subscribe(
           res=>{
+            this._message.showSuccessMessage(res.message);
             this.offres = this.offres.filter(c => c.id != id);
             this.filteredOffres = this.offres;
             this.refreshMatTable(this.filteredOffres);
@@ -95,7 +98,6 @@ export class OffresComponent implements OnInit{
       const dialogRef = this.dialog.open(AddOffreDialogComponent, { data : obj, width : '700px' });
       dialogRef.afterClosed().subscribe((result) => {
         if(result && result.data){
-          console.log("received offre after add", result.data)
           if(obj == null){
             this.offres = [result.data, ...this.offres];
             this.filteredOffres = this.offres;

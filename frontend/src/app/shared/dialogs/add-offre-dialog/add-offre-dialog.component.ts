@@ -51,8 +51,9 @@ export class AddOffreDialogComponent {
     if(this.data != null){
       this.form.patchValue({ 
         title : this.data.title,
-        category : this.data.category,
-        description : this.data.description
+        category : this.data.category.id,
+        description : this.data.description,
+        competence : this.data.competence
       });
     }    
   }
