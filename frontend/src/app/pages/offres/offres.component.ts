@@ -5,6 +5,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { EMPTY, switchMap, tap } from 'rxjs';
 import { EmptyDataComponent } from 'src/app/components/empty-data/empty-data.component';
 import { Offre } from 'src/app/core/models/offre.model';
+import { ApplicationService } from 'src/app/core/services/application.service';
 import { AuthService } from 'src/app/core/services/auth.service';
 import { MessageService } from 'src/app/core/services/message.service';
 import { OffreService } from 'src/app/core/services/offre.service';
@@ -30,7 +31,8 @@ export class OffresComponent implements OnInit{
     private _auth : AuthService,
     private _offres : OffreService,
     public dialog: MatDialog,
-    private _message : MessageService
+    private _message : MessageService,
+    private _application : ApplicationService
   ){}
 
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator = Object.create(null);
@@ -39,7 +41,7 @@ export class OffresComponent implements OnInit{
   currentRole : string[] | any;
   offres : Offre[] = [];
   filteredOffres : Offre[] = [];
-  displayedColumns: string[] = ['title', 'category','competences','recruteur', 'candidats', 'actions'];
+  displayedColumns: string[] = ['title', 'category','competences','recruteur', 'applications', 'actions'];
   loading = true;
   currentUserId : string;
 
@@ -103,18 +105,25 @@ export class OffresComponent implements OnInit{
       })
   }
 
-  apply(offerId : string, action : string){
-    let request;
-    if(action == 'apply'){
-      request = this._offres.postuler(offerId, this.currentUserId)
-    }else{
-      request = this._offres.annulerPostule(offerId, this.currentUserId)
-    }
-    request.subscribe(
+  apply(offerId : string){
+    this._application.apply(offerId, this.currentUserId).subscribe(
         res=>{
           this._message.showSuccessMessage(res.message);
           const index = this.offres.findIndex(o => o.id === offerId);
-          this.offres[index] = res.data!;
+          this.offres[index].applications = [ ...this.offres[index].applications, res.data ]
+          this.offres = [ ...this.offres ]
+          this.filteredOffres = this.offres;
+          this.refreshMatTable(this.filteredOffres)
+        }
+      )
+  }
+
+  cancel(offerId : string){
+    this._application.cancel(offerId, this.currentUserId).subscribe(
+        res=>{
+          this._message.showSuccessMessage(res.message);
+          const index = this.offres.findIndex(o => o.id === offerId);
+          this.offres[index].applications = this.offres[index].applications.filter(a => a.id != res.data.id);
           this.offres = [ ...this.offres ]
           this.filteredOffres = this.offres;
           this.refreshMatTable(this.filteredOffres)
@@ -124,10 +133,15 @@ export class OffresComponent implements OnInit{
 
 
   canApply(offer : Offre){
-    if(offer.candidats.map(u => u.id).includes(this.currentUserId)){
-      return false;
+    if(offer.applications.length  == 0) {
+      return true;
+    }else{
+      const ids = offer.applications.map(a => a.user).map(u => u.id);
+      if(ids.includes(this.currentUserId)){
+        return false;
+      }
+      return true;
     }
-    return true;
   }
   
 

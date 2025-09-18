@@ -35,12 +35,4 @@ public class Offre {
     @ManyToOne
     @JoinColumn(name = "recruteur_id", nullable = false)
     private User recruteur;
-
-    @ManyToMany
-    @JoinTable(
-            name = "offre_candidat",
-            joinColumns = @JoinColumn(name = "offre_id"),
-            inverseJoinColumns = @JoinColumn(name = "user_id")
-    )
-    private List<User> candidats = new ArrayList<>();
 }

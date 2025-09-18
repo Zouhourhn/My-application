@@ -1,7 +1,6 @@
 package com.interviewApp.interviewApp.services;
 
-import com.interviewApp.interviewApp.dtos.AddOffreRequest;
-import com.interviewApp.interviewApp.dtos.OffreDto;
+import com.interviewApp.interviewApp.dtos.*;
 import com.interviewApp.interviewApp.entities.Category;
 import com.interviewApp.interviewApp.entities.Competence;
 import com.interviewApp.interviewApp.entities.Offre;
@@ -37,57 +36,59 @@ public class OffreService {
     private CompetenceRepository competenceRepository;
     @Autowired
     private UserService userService;
+    @Autowired
+    private ApplicationService applicationService;
 
-    public List<OffreDto> findAll() {
-        return offreRepository.findAll().stream().map(OffreDto::fromEntity).toList();
+    public List<OfferWithApplicationsDto> findAll() {
+        List<Offre> offreList = offreRepository.findAll();
+        List<OfferWithApplicationsDto> offerWithApplicationsDtoList = offreList.stream().map(
+                offre -> {
+                    OfferWithApplicationsDto dto = new OfferWithApplicationsDto();
+                    List<ApplicationDto> applications = applicationService.findByOffer(offre.getId());
+                    dto.setAvailable(offre.isAvailable());
+                    dto.setCategory(offre.getCategory());
+                    dto.setCompetences(offre.getCompetences().stream().map(CompetenceDto::fromEntity).toList());
+                    dto.setDescription(offre.getDescription());
+                    dto.setRecruteur(UserDto.fromEntity(offre.getRecruteur()));
+                    dto.setTitle(offre.getTitle());
+                    dto.setId(offre.getId());
+                    dto.setApplications(applications);
+                    return dto;
+                }
+        ).toList();
+        return offerWithApplicationsDtoList;
     }
 
-    public OffreDto findById(Long id) {
+    public OffreDto findDtoById(Long id) {
         Offre offre = offreRepository.findById(id).orElseThrow(()->new EntityNotFoundException("Offre with this id not found"));
         return OffreDto.fromEntity(offre);
+    }
+
+    public OfferWithApplicationsDto findOfferWithAppsById(Long id) {
+        Offre offre = offreRepository.findById(id).orElseThrow(()->new EntityNotFoundException("Offre with this id not found"));
+        List<ApplicationDto> applications = applicationService.findByOffer(offre.getId());
+        OfferWithApplicationsDto dto = new OfferWithApplicationsDto();
+        dto.setAvailable(offre.isAvailable());
+        dto.setCategory(offre.getCategory());
+        dto.setCompetences(offre.getCompetences().stream().map(CompetenceDto::fromEntity).toList());
+        dto.setRecruteur(UserDto.fromEntity(offre.getRecruteur()));
+        dto.setDescription(offre.getDescription());
+        dto.setRecruteur(UserDto.fromEntity(offre.getRecruteur()));
+        dto.setTitle(offre.getTitle());
+        dto.setId(offre.getId());
+        dto.setApplications(applications);
+        return dto;
+    }
+
+    public Offre findById(Long id) {
+        Offre offre = offreRepository.findById(id).orElseThrow(()->new EntityNotFoundException("Offre with this id not found"));
+        return offre;
     }
 
     public OffreDto enableOffer(Long id) {
         Offre offre = offreRepository.findById(id).orElseThrow(()->new EntityNotFoundException("Offre with this id not found"));
         offre.setAvailable(!offre.isAvailable());
         Offre saved = offreRepository.save(offre);
-        return OffreDto.fromEntity(saved);
-    }
-
-    @Transactional
-    public OffreDto apply(Long offreId, Long userId) {
-        Offre offre = offreRepository.findById(offreId)
-                .orElseThrow(() -> new EntityNotFoundException("Offre not found"));
-
-        User user = userService.findUserDtoById(userId);
-
-        // Add user to candidats list
-        List<User> candidats = offre.getCandidats();
-        for(User candidat : candidats) {
-            if(candidat.getId().equals(userId)){
-                throw new InvalidEntityException("You have already been applied to this offer");
-            }
-        }
-        offre.getCandidats().add(user);
-        Offre saved = offreRepository.save(offre);
-
-        // Save the relation (updates join table)
-        return OffreDto.fromEntity(saved);
-    }
-
-    @Transactional
-    public OffreDto cancelSubscription(Long offreId, Long userId) {
-        Offre offre = offreRepository.findById(offreId)
-                .orElseThrow(() -> new EntityNotFoundException("Offre not found"));
-
-        User user = userService.findUserDtoById(userId);
-
-        // Remove user from candidats list
-        offre.getCandidats().remove(user);
-
-        Offre saved = offreRepository.save(offre);
-
-        // Return updated DTO
         return OffreDto.fromEntity(saved);
     }
 

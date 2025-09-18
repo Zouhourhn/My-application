@@ -1,3 +1,4 @@
+import { Application } from "./application.model";
 import { Competences } from "./competence.model";
 import { User } from "./user.model";
 
@@ -8,6 +9,6 @@ export interface Offre{
     updatedAt : Date;
     recruteur : User;
     description : string;
-    candidats : User[];
+    applications : Application[];
     competences : Competences[]
 }

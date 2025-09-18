@@ -1,0 +1,81 @@
+package com.interviewApp.interviewApp.services;
+
+import com.interviewApp.interviewApp.dtos.ApplicationDto;
+import com.interviewApp.interviewApp.dtos.OfferWithApplicationsDto;
+import com.interviewApp.interviewApp.entities.Application;
+import com.interviewApp.interviewApp.entities.Offre;
+import com.interviewApp.interviewApp.entities.User;
+import com.interviewApp.interviewApp.exception.EntityNotFoundException;
+import com.interviewApp.interviewApp.exception.InvalidEntityException;
+import com.interviewApp.interviewApp.repository.ApplicationRepository;
+import com.interviewApp.interviewApp.repository.OffreRepository;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+@AllArgsConstructor
+@NoArgsConstructor
+@Getter
+@Setter
+public class ApplicationService {
+
+    @Autowired
+    private ApplicationRepository applicationRepository;
+    @Autowired
+    private UserService userService;
+    @Autowired
+    private OffreRepository offreRepository;
+
+    public Application findById(Long id) {
+        return  applicationRepository.findById(id).orElseThrow(()->new EntityNotFoundException("Application not found"));
+    }
+
+    public List<ApplicationDto> findAll() {
+        return applicationRepository.findAll().stream().map(ApplicationDto::fromEntity).toList();
+    }
+
+    public List<ApplicationDto> findByOffer(Long offerId) {
+        return applicationRepository.findByOffer(offerId).stream().map(ApplicationDto::fromEntity).toList();
+    }
+
+    public List<ApplicationDto> findByUser(Long userId) {
+        return applicationRepository.findByUser(userId).stream().map(ApplicationDto::fromEntity).toList();
+    }
+
+    public ApplicationDto create(Long offerId, Long userId){
+        List<Application> applications = applicationRepository.findByOfferAndUser(offerId, userId);
+        if(!applications.isEmpty()){
+            throw new InvalidEntityException("Your application is already saved");
+        }
+        Application application = new Application();
+        User user = userService.findUserDtoById(userId);
+        Offre offre = offreRepository.findById(offerId).orElseThrow(()->new EntityNotFoundException("Offre not found"));
+        application.setUser(user);
+        application.setOffre(offre);
+        application.setStatus("Pending");
+        applicationRepository.save(application);
+        return ApplicationDto.fromEntity(application);
+    }
+
+    public ApplicationDto deleteById(Long id) {
+        Application application = findById(id);
+        applicationRepository.delete(application);
+        return ApplicationDto.fromEntity(application);
+    }
+
+    public ApplicationDto cancelSubscription(Long userId, Long offerId) {
+        List<Application> applications = applicationRepository.findByOfferAndUser(offerId, userId);
+        if(applications.isEmpty()){
+            throw new EntityNotFoundException("Application not found");
+        }
+        Application application = applications.get(0);
+        applicationRepository.deleteById(application.getId());
+        return ApplicationDto.fromEntity(application);
+    }
+}

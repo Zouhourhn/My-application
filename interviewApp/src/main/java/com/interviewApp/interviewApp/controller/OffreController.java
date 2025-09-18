@@ -34,32 +34,6 @@ public class OffreController {
                 .build();
     }
 
-    @GetMapping("/{offerId}/user/{userId}/apply")
-    public ApiResponse apply(
-            @PathVariable Long userId,
-            @PathVariable Long offerId
-    ){
-        return ApiResponse.builder()
-                .data(offreServicee.apply(offerId, userId))
-                .code(HttpStatus.OK.value())
-                .message("Application sent successfully")
-                .status(HttpStatus.OK)
-                .build();
-    }
-
-    @DeleteMapping("/{offerId}/user/{userId}/apply")
-    public ApiResponse cancelSubscription(
-            @PathVariable Long userId,
-            @PathVariable Long offerId
-    ){
-        return ApiResponse.builder()
-                .data(offreServicee.cancelSubscription(offerId, userId))
-                .code(HttpStatus.OK.value())
-                .message("Application cancelled successfully")
-                .status(HttpStatus.OK)
-                .build();
-    }
-
     @PatchMapping("/{id}")
     public ApiResponse enableOffer(@PathVariable Long id){
         return ApiResponse.builder()
@@ -121,7 +95,7 @@ public class OffreController {
             @PathVariable Long id
     ){
         return ApiResponse.builder()
-                .data(offreServicee.findById(id))
+                .data(offreServicee.findOfferWithAppsById(id))
                 .code(HttpStatus.OK.value())
                 .status(HttpStatus.OK)
                 .message("Offre retrieved successfully")
