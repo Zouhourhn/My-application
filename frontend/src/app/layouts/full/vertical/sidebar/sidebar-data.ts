@@ -20,7 +20,7 @@ export const navItems: NavItem[] = [
     displayName: 'Offers',
     iconName: 'file',
     route: '/recruteur/offres',
-    roles : ['RECRUTEUR']
+    roles : ['RECRUTEUR',]
   },
   {
     displayName: 'Projects',
@@ -28,11 +28,18 @@ export const navItems: NavItem[] = [
     route: '/projects',
     roles : ['Admin'],
   },
-   {
+  //======= user tabs ========
+  {
     displayName: 'My Curriculums',
     iconName: 'flag',
     route: '/user/curriculum',
     roles : ['USER'],
+  },
+  {
+    displayName: 'Offers',
+    iconName: 'file',
+    route: '/user/offres',
+    roles : ['USER',]
   },
   {
     displayName: 'Users',

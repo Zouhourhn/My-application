@@ -4,7 +4,7 @@
     @if(loading){
         <app-loader></app-loader>
     }@else{
-        @if(currentUserRole.includes('ADMIN')){
+        @if(currentUserRole.includes('ADMIN') || currentUserRole.includes('USER')){
                 <div class="d-flex align-items-start m-t-24">
                     <button mat-mini-fab class="bg-light-primary shadow-none rounded icon-48">
                         <i-tabler name="user" class="icon-20 d-flex text-primary"></i-tabler>

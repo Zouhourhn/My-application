@@ -8,5 +8,6 @@ export interface Offre{
     updatedAt : Date;
     recruteur : User;
     description : string;
+    candidats : User[];
     competences : Competences[]
 }

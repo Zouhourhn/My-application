@@ -13,6 +13,13 @@ export const UserRoutes: Routes = [
     {
         path : "curriculum",
         loadComponent : ()=>import('../pages/curriculum/curriculum.component').then(m=>m.CurriculumComponent)
+    },
+    {
+        path : "offres",
+        loadComponent : ()=>import('../pages/offres/offres.component').then(m=>m.OffresComponent),
+        data : {
+            role : 'USER',
+        }
     }
     // {
     //     path : 'projects',

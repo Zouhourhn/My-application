@@ -3,6 +3,7 @@ package com.interviewApp.interviewApp.controller;
 import com.interviewApp.interviewApp.dtos.AddOffreRequest;
 import com.interviewApp.interviewApp.dtos.ApiResponse;
 import com.interviewApp.interviewApp.services.OffreService;
+import com.interviewApp.interviewApp.services.UserService;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -21,11 +22,48 @@ public class OffreController {
 
     @Autowired
     private OffreService offreServicee;
+    @Autowired
+    private UserService userService;
 
     @GetMapping("")
     public ApiResponse findAll(){
         return ApiResponse.builder()
                 .data(offreServicee.findAll())
+                .code(HttpStatus.OK.value())
+                .status(HttpStatus.OK)
+                .build();
+    }
+
+    @GetMapping("/{offerId}/user/{userId}/apply")
+    public ApiResponse apply(
+            @PathVariable Long userId,
+            @PathVariable Long offerId
+    ){
+        return ApiResponse.builder()
+                .data(offreServicee.apply(offerId, userId))
+                .code(HttpStatus.OK.value())
+                .message("Application sent successfully")
+                .status(HttpStatus.OK)
+                .build();
+    }
+
+    @DeleteMapping("/{offerId}/user/{userId}/apply")
+    public ApiResponse cancelSubscription(
+            @PathVariable Long userId,
+            @PathVariable Long offerId
+    ){
+        return ApiResponse.builder()
+                .data(offreServicee.cancelSubscription(offerId, userId))
+                .code(HttpStatus.OK.value())
+                .message("Application cancelled successfully")
+                .status(HttpStatus.OK)
+                .build();
+    }
+
+    @PatchMapping("/{id}")
+    public ApiResponse enableOffer(@PathVariable Long id){
+        return ApiResponse.builder()
+                .data(offreServicee.enableOffer(id))
                 .code(HttpStatus.OK.value())
                 .status(HttpStatus.OK)
                 .build();

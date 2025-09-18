@@ -2,7 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material/table';
-import { switchMap, tap } from 'rxjs';
+import { EMPTY, switchMap, tap } from 'rxjs';
 import { EmptyDataComponent } from 'src/app/components/empty-data/empty-data.component';
 import { Offre } from 'src/app/core/models/offre.model';
 import { AuthService } from 'src/app/core/services/auth.service';
@@ -39,8 +39,9 @@ export class OffresComponent implements OnInit{
   currentRole : string[] | any;
   offres : Offre[] = [];
   filteredOffres : Offre[] = [];
-  displayedColumns: string[] = ['title', 'category','competences','recruteur', 'actions'];
+  displayedColumns: string[] = ['title', 'category','competences','recruteur', 'candidats', 'actions'];
   loading = true;
+  currentUserId : string;
 
   dataSource : MatTableDataSource<Offre> = new MatTableDataSource<Offre>();
 
@@ -56,9 +57,18 @@ export class OffresComponent implements OnInit{
   fetchOffres(){
     this._auth.authenticatedUser$.pipe(
       tap(user => {
-        this.currentRole = user?.roles
+        this.currentRole = user?.roles;
+        this.currentUserId = user!.id;
       }),
-      switchMap(user => this._offres.findByRecruteur(user?.id!))
+      switchMap(user => {
+        if(this.currentRole.includes('RECRUTEUR')){
+          return this._offres.findByRecruteur(user?.id!)
+        }
+        if(this.currentRole.includes('USER')){
+          return this._offres.findAll()
+        }
+        return EMPTY;
+      })
     ).subscribe(res=>{
       this.loading = false;
       this.offres = res.data!;
@@ -91,6 +101,33 @@ export class OffresComponent implements OnInit{
           }
       )
       })
+  }
+
+  apply(offerId : string, action : string){
+    let request;
+    if(action == 'apply'){
+      request = this._offres.postuler(offerId, this.currentUserId)
+    }else{
+      request = this._offres.annulerPostule(offerId, this.currentUserId)
+    }
+    request.subscribe(
+        res=>{
+          this._message.showSuccessMessage(res.message);
+          const index = this.offres.findIndex(o => o.id === offerId);
+          this.offres[index] = res.data!;
+          this.offres = [ ...this.offres ]
+          this.filteredOffres = this.offres;
+          this.refreshMatTable(this.filteredOffres)
+        }
+      )
+  }
+
+
+  canApply(offer : Offre){
+    if(offer.candidats.map(u => u.id).includes(this.currentUserId)){
+      return false;
+    }
+    return true;
   }
   
 

@@ -18,6 +18,8 @@ public class OffreDto {
     private UserDto recruteur;
     private List<CompetenceDto> competences;
     private Category category;
+    private boolean available;
+    private List<UserDto> candidats;
 
     public static OffreDto fromEntity(Offre offre) {
         return OffreDto.builder()
@@ -27,6 +29,8 @@ public class OffreDto {
                 .competences(offre.getCompetences().stream().map(CompetenceDto::fromEntity).toList())
                 .category(offre.getCategory())
                 .recruteur(UserDto.fromEntity(offre.getRecruteur()))
+                .available(offre.isAvailable())
+                .candidats(offre.getCandidats().stream().map(UserDto::fromEntity).toList())
                 .build();
     }
 }

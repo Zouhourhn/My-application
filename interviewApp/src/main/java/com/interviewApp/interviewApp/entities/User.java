@@ -47,6 +47,9 @@ public class User implements UserDetails {
     @OneToMany(mappedBy = "recruteur", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Offre> offres = new ArrayList<>();
 
+    @ManyToMany(mappedBy = "candidats")
+    private List<Offre> postulatedOffres = new ArrayList<>();
+
     @Override
     public String getUsername() {
         return email;
