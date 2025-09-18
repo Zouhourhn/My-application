@@ -38,7 +38,7 @@ export class AddOffreDialogComponent {
   userImage : any;
   alignhide = true;
   categories : Category[] = [];
-  competences : string[] = [];
+  competences : string[] = ['JAVA', 'SPRING', 'SQL'];
 
   ngOnInit(): void {
     this.fetchCategories();
@@ -66,13 +66,18 @@ export class AddOffreDialogComponent {
   }
 
   handleKeyEnter(event : any){
-    this.competences = [...this.competences, event.target.value]
+    this.competences = [...this.competences, event.target.value.toUpperCase()];
+    this.form.get('competences')?.reset();
+    event.preventDefault();
   }
 
   get f(){
     return this.form.controls;
   }
 
+  deleteCompetence(item : string){
+    this.competences = this.competences.filter(c => c !== item)
+  }
 
   submit(){
     if(!this.form.valid) {
@@ -82,19 +87,17 @@ export class AddOffreDialogComponent {
 
     this._auth.authenticatedUser$.pipe(
       switchMap(user=>{
-        if(this.data == null){
-          const payload = {
-            title : this.form.value.title,
-            description : this.form.value.description,
-            competences : this.competences,
-            recruteurId : user!.id,
-            categoryId : this.form.value.category
-          }
-          console.log(payload)
-          // return;
-          return this._offre.create({...this.form.value, userId : user?.id })
+        const payload = {
+          title : this.form.value.title,
+          description : this.form.value.description,
+          recruteurId : user!.id,
+          categoryId : this.form.value.category,
+          competences : this.competences
         }
-        return this._offre.udpate(this.data.id, {...this.form.value, userId : user?.id })
+        if(this.data == null){
+          return this._offre.create(payload)
+        }
+        return this._offre.udpate(this.data.id, payload)
       })
     ).subscribe(
         res => {

@@ -29,7 +29,7 @@ export class OffreService {
         return this._http.delete<ApiResponse<Offre>>(`${this.baseUrl}/${id}`)
     }
 
-    udpate(id : string, updates : string){
+    udpate(id : string, updates : any){
         return this._http.put<ApiResponse<Offre>>(`${this.baseUrl}/${id}`, updates)
     }
 

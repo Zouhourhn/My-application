@@ -1,6 +1,6 @@
 package com.interviewApp.interviewApp;
 
-import com.interviewApp.interviewApp.services.UserService;
+import com.interviewApp.interviewApp.services.InitDbService;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -14,9 +14,9 @@ public class InterviewAppApplication {
 	}
 
     @Bean
-    public CommandLineRunner initAdmin(UserService userService) {
+    public CommandLineRunner initAdmin(InitDbService initDbService) {
         return args -> {
-            userService.initAccounts();
+            initDbService.initDb();
         };
     }
 

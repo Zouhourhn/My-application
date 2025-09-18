@@ -10,7 +10,7 @@ import { OffreService } from 'src/app/core/services/offre.service';
 import { AddCcompetenceDialogComponent } from 'src/app/shared/dialogs/add-competence-dialog/add-competence-dialog.component';
 import { AddOffreDialogComponent } from 'src/app/shared/dialogs/add-offre-dialog/add-offre-dialog.component';
 import { ConfirmDeleteDialogComponent } from 'src/app/shared/dialogs/confirm-delete-dialog/confirm-delete-dialog.component';
-import { CvDetailsDialogComponent } from 'src/app/shared/dialogs/cv-details-dialog/cv-details-dialog.component';
+import { OffreDetailsDialogComponent } from 'src/app/shared/dialogs/offre-details-dialog/offre-details-dialog.component';
 import { SharedModule } from 'src/app/shared/shared/shared.module';
 
 @Component({
@@ -37,7 +37,7 @@ export class OffresComponent implements OnInit{
   currentRole : string[] | any;
   offres : Offre[] = [];
   filteredOffres : Offre[] = [];
-  displayedColumns: string[] = ['title', 'url','visibility','competences', 'actions'];
+  displayedColumns: string[] = ['title', 'category','competences','recruteur', 'actions'];
   loading = true;
 
   dataSource : MatTableDataSource<Offre> = new MatTableDataSource<Offre>();
@@ -71,7 +71,7 @@ export class OffresComponent implements OnInit{
   }
 
   showDetails(id : string){
-    this.dialog.open(CvDetailsDialogComponent, { data : { id }, width : '500px' })
+    this.dialog.open(OffreDetailsDialogComponent, { data : { id }, width : '500px' })
   }
 
   delete(id : string){
@@ -95,6 +95,7 @@ export class OffresComponent implements OnInit{
       const dialogRef = this.dialog.open(AddOffreDialogComponent, { data : obj, width : '700px' });
       dialogRef.afterClosed().subscribe((result) => {
         if(result && result.data){
+          console.log("received offre after add", result.data)
           if(obj == null){
             this.offres = [result.data, ...this.offres];
             this.filteredOffres = this.offres;

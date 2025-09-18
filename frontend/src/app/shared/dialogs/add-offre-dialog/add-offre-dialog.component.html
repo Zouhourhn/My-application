@@ -47,6 +47,17 @@
             </mat-hint>
             }
         </mat-form-field>
+        @if(competences.length != 0){
+            <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">{{ 'Selected competences :' | translate }}</mat-label>
+            <div class="d-flex gap-8 m-b-8" style="flex-wrap: wrap;align-items: center;">
+                @for(item of competences; track item){
+                    <span class="bg-light-primary text-primary rounded f-w-600 p-6 p-y-2 f-s-12 m-r-4 d-flex align-items-center gap-8">
+                        {{ item }}
+                        <i-tabler name="square-rounded-minus" (click)="deleteCompetence(item)" class="hover"></i-tabler>
+                    </span>
+                }                            
+            </div>
+        }
         <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">{{ 'Competences' | translate }}</mat-label>
         <mat-form-field appearance="outline" class="w-100" color="primary">
             <input matInput formControlName="competences" (keydown.enter)="handleKeyEnter($event)"/>

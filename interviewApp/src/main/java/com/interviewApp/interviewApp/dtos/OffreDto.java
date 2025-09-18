@@ -26,6 +26,7 @@ public class OffreDto {
                 .description(offre.getDescription())
                 .competences(offre.getCompetences().stream().map(CompetenceDto::fromEntity).toList())
                 .category(offre.getCategory())
+                .recruteur(UserDto.fromEntity(offre.getRecruteur()))
                 .build();
     }
 }

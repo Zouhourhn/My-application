@@ -30,6 +30,17 @@ public class OffreController {
                 .status(HttpStatus.OK)
                 .build();
     }
+
+    @PostMapping("")
+    public ApiResponse create(@RequestBody AddOffreRequest request){
+        return ApiResponse.builder()
+                .code(HttpStatus.CREATED.value())
+                .status(HttpStatus.CREATED)
+                .data(offreServicee.create(request))
+                .message("Offre created successfully")
+                .build();
+    }
+
     @GetMapping("/recruteur/{recruteurId}")
     public ApiResponse findByRecruteur(
             @PathVariable Long recruteurId
@@ -38,6 +49,7 @@ public class OffreController {
                 .data(offreServicee.findByRecruteur(recruteurId))
                 .code(HttpStatus.OK.value())
                 .status(HttpStatus.OK)
+                .message("Offres retrieved successfully")
                 .build();
     }
 
@@ -49,6 +61,7 @@ public class OffreController {
                 .data(offreServicee.delete(id))
                 .code(HttpStatus.OK.value())
                 .status(HttpStatus.OK)
+                .message("Offre retrieved successfully")
                 .build();
     }
 
@@ -61,6 +74,19 @@ public class OffreController {
                 .data(offreServicee.update(id, request))
                 .code(HttpStatus.OK.value())
                 .status(HttpStatus.OK)
+                .message("Offre updated successfully")
+                .build();
+    }
+
+    @GetMapping("/{id}")
+    public ApiResponse findById(
+            @PathVariable Long id
+    ){
+        return ApiResponse.builder()
+                .data(offreServicee.findById(id))
+                .code(HttpStatus.OK.value())
+                .status(HttpStatus.OK)
+                .message("Offre retrieved successfully")
                 .build();
     }
 }

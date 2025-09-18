@@ -3,9 +3,12 @@ package com.interviewApp.interviewApp.services;
 import com.interviewApp.interviewApp.dtos.AddOffreRequest;
 import com.interviewApp.interviewApp.dtos.OffreDto;
 import com.interviewApp.interviewApp.entities.Category;
+import com.interviewApp.interviewApp.entities.Competence;
 import com.interviewApp.interviewApp.entities.Offre;
 import com.interviewApp.interviewApp.entities.User;
+import com.interviewApp.interviewApp.exception.EntityNotFoundException;
 import com.interviewApp.interviewApp.repository.CategoryRepository;
+import com.interviewApp.interviewApp.repository.CompetenceRepository;
 import com.interviewApp.interviewApp.repository.OffreRepository;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -14,6 +17,7 @@ import lombok.Setter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -28,11 +32,19 @@ public class OffreService {
     @Autowired
     private CategoryRepository categoryRepository;
     @Autowired
+    private CompetenceRepository competenceRepository;
+    @Autowired
     private UserService userService;
 
     public List<OffreDto> findAll() {
         return offreRepository.findAll().stream().map(OffreDto::fromEntity).toList();
     }
+
+    public OffreDto findById(Long id) {
+        Offre offre = offreRepository.findById(id).orElseThrow(()->new EntityNotFoundException("Offre with this id not found"));
+        return OffreDto.fromEntity(offre);
+    }
+
     public List<OffreDto> findByRecruteur(Long id) {
         return offreRepository.findByRecruteur(id).stream().map(OffreDto::fromEntity).toList();
     }
@@ -45,7 +57,23 @@ public class OffreService {
         offre.setTitle(request.getTitle());
         User recruteur = userService.findUserDtoById(request.getRecruteurId());
         offre.setRecruteur(recruteur);
-        return OffreDto.fromEntity(offreRepository.save(offre)) ;
+        List<Competence> savedCompetences = new ArrayList<>();
+        if(!request.getCompetences().isEmpty()){
+            for(String competence : request.getCompetences()){
+                Competence c = competenceRepository.findByTile(competence);
+                if(c == null){
+                    Competence newCompetence = new Competence();
+                    newCompetence.setTitle(competence);
+                    Competence saved = competenceRepository.save(newCompetence);
+                    savedCompetences.add(saved);
+                }else{
+                    savedCompetences.add(c);
+                }
+            }
+        }
+        offre.setCompetences(savedCompetences);
+        Offre savedOffre = offreRepository.save(offre);
+        return OffreDto.fromEntity(savedOffre) ;
     }
 
     public OffreDto update(Long id, AddOffreRequest request) {

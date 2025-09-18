@@ -17,5 +17,5 @@ public class AddOffreRequest {
     private String description;
     private Long recruteurId;
     private Long categoryId;
-    private List<Competence> competences;
+    private List<String> competences;
 }
