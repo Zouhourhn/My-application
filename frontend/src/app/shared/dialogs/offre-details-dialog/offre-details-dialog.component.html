@@ -60,5 +60,17 @@
             </div>
             }
         }
+        <div class="d-flex align-items-start m-t-24">
+                <button mat-mini-fab class="bg-light-primary shadow-none rounded icon-48">
+                    <i-tabler name="file-description" class="icon-20 d-flex text-primary"></i-tabler>
+                </button>
+                <div class="m-l-16 w-100">
+                    <span class="f-s-14">
+                        {{ 'Applicants' | translate }}
+                    </span>
+                    <h5 class="f-s-16 f-w-600 m-0 m-b-4">{{ offre?.candidats?.length }}</h5>
+                </div>
+            </div>
+        
     
 </mat-dialog-content>
