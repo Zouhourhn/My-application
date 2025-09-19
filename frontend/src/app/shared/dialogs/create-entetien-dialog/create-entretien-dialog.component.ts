@@ -36,16 +36,16 @@ export class CreateEntretienDialog {
   alignhide = true;
   application : Application;
   ngOnInit(): void {
-    console.log(this.data)
     this._application.findById(this.data.id).subscribe(
       res=>{
         this.application = res.data!;
-        console.log(this.application)
       }
     )
-    console.log("in dialog ", this.data)
     this.form = this._fb.group({
-      title : ['', Validators.required],
+      lieu : ['', Validators.required],
+      date : ['', Validators.required],
+      type: ['', Validators.required],
+      comment : ['']
     })
     if(this.data != null){
       this.form.patchValue({ 

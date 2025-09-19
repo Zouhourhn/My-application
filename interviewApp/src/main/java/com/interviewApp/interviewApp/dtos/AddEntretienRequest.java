@@ -13,6 +13,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 public class AddEntretienRequest {
     private LocalDateTime date;
+    private String comment;
     private String lieu;
     private String type;
     private Long applicationId;

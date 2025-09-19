@@ -18,6 +18,7 @@ public class EntretienDto {
     private LocalDateTime createdAt;
     private String lieu;
     private String type;
+    private String comment;
     private ApplicationDto application;
 
 
@@ -29,6 +30,7 @@ public class EntretienDto {
                 .lieu(entretien.getLieu())
                 .type(entretien.getType())
                 .createdAt(entretien.getCreatedAt())
+                .comment(entretien.getComment())
                 .build();
     }
 }

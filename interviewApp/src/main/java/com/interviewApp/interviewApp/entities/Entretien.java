@@ -19,6 +19,7 @@ public class Entretien {
     private LocalDateTime createdAt;
     private String lieu;
     private String type;
+    private String comment;
 
     @OneToOne
     @JoinColumn(name = "application_id", referencedColumnName = "id")

@@ -61,8 +61,8 @@ export class OfferApplicationsComponent implements OnInit{
 
   }
 
-  showDetails(id : string){
-    this.dialog.open(OffreDetailsDialogComponent, { data : { id }, width : '500px' })
+  showDetails(application : Application){
+    this.dialog.open(OffreDetailsDialogComponent, { data : { id : application.offre.id }, width : '500px' })
   }
   
 

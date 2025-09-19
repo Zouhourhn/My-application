@@ -77,7 +77,7 @@
                                 </div>
                             </button> -->
                             @if(currentRole == 'RECRUTEUR' || currentRole == 'ADMIN'){
-                            <button mat-menu-item (click)="showDetails(element.id)">
+                            <button mat-menu-item (click)="showDetails(element)">
                                 <div class="d-flex align-items-center gap-4">
                                     <i-tabler name="user"></i-tabler>
                                     <span class="f-s-14">{{ 'Offer details' | translate }}</span>
