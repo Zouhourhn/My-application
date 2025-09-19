@@ -9,7 +9,6 @@ import { switchMap } from 'rxjs';
 import { CategoryService } from 'src/app/core/services/category.service';
 import { Category } from 'src/app/core/models/category.model';
 import { OffreService } from 'src/app/core/services/offre.service';
-import { Competences } from 'src/app/core/models/competence.model';
 
 @Component({
   selector: 'app-add-offre-dialog',
@@ -49,12 +48,16 @@ export class AddOffreDialogComponent {
       competences : ['']
     })
     if(this.data != null){
-      this.form.patchValue({ 
-        title : this.data.title,
-        category : this.data.category.id,
-        description : this.data.description,
-        competence : this.data.competence
-      });
+      this._offre.findById(this.data.id).subscribe(
+        res=>{
+          this.form.patchValue({ 
+            title : res.data!.title,
+            category : res.data!.category.id,
+            description : res.data!.description,
+          });
+          this.competences = res.data!.competences.map(c => c.title)
+        }
+      )
     }    
   }
 
