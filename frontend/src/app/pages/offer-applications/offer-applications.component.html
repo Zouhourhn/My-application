@@ -77,10 +77,10 @@
                                 </div>
                             </button> -->
                             @if(currentRole == 'RECRUTEUR' || currentRole == 'ADMIN'){
-                            <button mat-menu-item (click)="showUserDetails(element.id)">
+                            <button mat-menu-item (click)="showDetails(element.id)">
                                 <div class="d-flex align-items-center gap-4">
                                     <i-tabler name="user"></i-tabler>
-                                    <span class="f-s-14">{{ 'User details' | translate }}</span>
+                                    <span class="f-s-14">{{ 'Offer details' | translate }}</span>
                                 </div>
                             </button>
                             <button mat-menu-item (click)="acceptApplication(element.id)">

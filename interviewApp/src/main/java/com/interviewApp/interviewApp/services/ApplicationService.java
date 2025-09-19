@@ -36,6 +36,11 @@ public class ApplicationService {
         return  applicationRepository.findById(id).orElseThrow(()->new EntityNotFoundException("Application not found"));
     }
 
+    public ApplicationDto findDtoById(Long id) {
+        Application application = applicationRepository.findById(id).orElseThrow(()->new EntityNotFoundException("Application not found"));
+        return  ApplicationDto.fromEntity(application);
+    }
+
     public List<ApplicationDto> findAll() {
         return applicationRepository.findAll().stream().map(ApplicationDto::fromEntity).toList();
     }

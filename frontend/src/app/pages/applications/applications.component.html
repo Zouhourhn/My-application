@@ -9,9 +9,9 @@
                 <button mat-button (click)="addOffre(null)" mat-flat-button color="primary">{{'Add offre' |
                 translate}}</button>
                 }
-                <button mat-button (click)="fetchOffres()" mat-flat-button color="primary" class="m-l-6">{{'Refresh' |
-                translate}}</button>
-        </div> -->
+            </div> -->
+            <button mat-button (click)="fetchApplications()" mat-flat-button color="primary" class="m-l-6">{{'Refresh' |
+            translate}}</button>
     </mat-card-header>
     <mat-card-content>
         @if(loading){
@@ -87,7 +87,7 @@
                         <button mat-menu-item (click)="approveApplication(element.id)">
                             <div class="d-flex align-items-center gap-4">
                             <i-tabler name="check"></i-tabler>
-                            <span class="f-s-14">{{ 'Arrouve' | translate }}</span>
+                            <span class="f-s-14">{{ 'Approuve' | translate }}</span>
                             </div>
                         </button>
                         <button mat-menu-item (click)="declineApplication(element.id)">

@@ -6,6 +6,8 @@ import { SharedModule } from '../../shared/shared.module';
 import { AuthService } from 'src/app/core/services/auth.service';
 import { switchMap } from 'rxjs';
 import { CompetenceService } from 'src/app/core/services/competence.service';
+import { ApplicationService } from 'src/app/core/services/application.service';
+import { Application } from 'src/app/core/models/application.model';
 
 @Component({
   selector: 'app-create-entretien-dialog',
@@ -23,6 +25,7 @@ export class CreateEntretienDialog {
     private _fb : FormBuilder,
     private _message : MessageService,
     private _auth : AuthService,
+    private _application : ApplicationService,
     public dialogRef: MatDialogRef<CreateEntretienDialog>,
     @Optional() @Inject(MAT_DIALOG_DATA) public data: any
   ){}
@@ -31,7 +34,15 @@ export class CreateEntretienDialog {
   selectedImagePreview : any;
   userImage : any;
   alignhide = true;
+  application : Application;
   ngOnInit(): void {
+    console.log(this.data)
+    this._application.findById(this.data.id).subscribe(
+      res=>{
+        this.application = res.data!;
+        console.log(this.application)
+      }
+    )
     console.log("in dialog ", this.data)
     this.form = this._fb.group({
       title : ['', Validators.required],

@@ -13,6 +13,7 @@ import { OffreService } from 'src/app/core/services/offre.service';
 import { AddCcompetenceDialogComponent } from 'src/app/shared/dialogs/add-competence-dialog/add-competence-dialog.component';
 import { AddOffreDialogComponent } from 'src/app/shared/dialogs/add-offre-dialog/add-offre-dialog.component';
 import { ConfirmDeleteDialogComponent } from 'src/app/shared/dialogs/confirm-delete-dialog/confirm-delete-dialog.component';
+import { CreateEntretienDialog } from 'src/app/shared/dialogs/create-entetien-dialog/create-entretien-dialog.component';
 import { OffreApplicationsDialogComponent } from 'src/app/shared/dialogs/offre-applications-dialog/offre-applications-dialog.component';
 import { OffreDetailsDialogComponent } from 'src/app/shared/dialogs/offre-details-dialog/offre-details-dialog.component';
 import { SharedModule } from 'src/app/shared/shared/shared.module';
@@ -107,7 +108,19 @@ export class ApplicationsComponent implements OnInit{
   }
 
   approveApplication(id : string){
-    
+    const dialogRef = this.dialog.open(CreateEntretienDialog, { data : { id }, width : '700px' });
+      dialogRef.afterClosed().subscribe((result) => {
+        //   if(!result || !result.event) return;
+        //   if(result.event.answer == false) return;
+        //   this._offres.delete(id).subscribe(
+        //     res=>{
+        //       this._message.showSuccessMessage(res.message);
+        //       this.offres = this.offres.filter(c => c.id != id);
+        //       this.filteredOffres = this.offres;
+        //       this.refreshMatTable(this.filteredOffres);
+        //     }
+        // )
+      })
   }
   declineApplication(id : string){
 

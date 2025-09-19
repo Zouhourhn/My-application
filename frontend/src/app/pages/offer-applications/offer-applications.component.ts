@@ -11,14 +11,13 @@ import { ApplicationService } from 'src/app/core/services/application.service';
 import { AuthService } from 'src/app/core/services/auth.service';
 import { MessageService } from 'src/app/core/services/message.service';
 import { OffreApplicationsDialogComponent } from 'src/app/shared/dialogs/offre-applications-dialog/offre-applications-dialog.component';
-import { OffreDetailsDialogComponent } from 'src/app/shared/dialogs/offre-details-dialog/offre-details-dialog.component';
 import { SharedModule } from 'src/app/shared/shared/shared.module';
-import { OfferApplicationDetailsComponent } from '../offer-application-details/offer-application-details.component';
-import { UserDetailsDialogComponent } from 'src/app/shared/dialogs/user-details-dialog/user-details-dialog.component';
 import { CvDetailsDialogComponent } from 'src/app/shared/dialogs/cv-details-dialog/cv-details-dialog.component';
+import { CreateEntretienDialog } from 'src/app/shared/dialogs/create-entetien-dialog/create-entretien-dialog.component';
+import { OffreDetailsDialogComponent } from 'src/app/shared/dialogs/offre-details-dialog/offre-details-dialog.component';
 
 @Component({
-  selector: 'app-ooffer-applications',
+  selector: 'app-offer-applications',
   standalone: true,
   imports: [
     SharedModule,
@@ -62,6 +61,11 @@ export class OfferApplicationsComponent implements OnInit{
 
   }
 
+  showDetails(id : string){
+    this.dialog.open(OffreDetailsDialogComponent, { data : { id }, width : '500px' })
+  }
+  
+
   
   fetchApplications(){
     this._route.params.pipe(
@@ -76,6 +80,21 @@ export class OfferApplicationsComponent implements OnInit{
   }
 
   acceptApplication(id : string){
+    const dialogRef = this.dialog.open(CreateEntretienDialog, { data : { id }, width : '700px' });
+      dialogRef.afterClosed().subscribe((result) => {
+        // if(result && result.data){
+        //   if(obj == null){
+        //     this.offres = [result.data, ...this.offres];
+        //     this.filteredOffres = this.offres;
+        //   }
+        //   if(obj != null){
+        //     const index = this.offres.findIndex(e => e.id === obj.id)
+        //     this.offres[index] = result.data;
+        //     this.filteredOffres = [...this.offres];
+        //   }
+        //   this.refreshMatTable(this.filteredOffres);
+        // }
+      });
     
   }
   declineApplication(id : string){
@@ -85,10 +104,6 @@ export class OfferApplicationsComponent implements OnInit{
   refreshMatTable(data : Application[]){
       this.dataSource = new MatTableDataSource<Application>(data);
       this.dataSource.paginator = this.paginator;
-  }
-
-  showDetails(id : string){
-    this.dialog.open(OffreApplicationsDialogComponent, { data : { id }, width : '500px' })
   }
 
   showUserDetails(id : string){

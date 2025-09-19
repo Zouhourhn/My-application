@@ -23,7 +23,7 @@ public class ApplicationController {
                 .status(HttpStatus.OK)
                 .message("Application fetched successfully")
                 .code(HttpStatus.OK.value())
-                .data(applicationService.findById(id))
+                .data(applicationService.findDtoById(id))
                 .build();
     }
 
