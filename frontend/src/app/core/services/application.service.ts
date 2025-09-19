@@ -41,6 +41,10 @@ export class ApplicationService {
         return this._http.delete<ApiResponse<Application>>(`${this.baseUrl}/${id}`)
     }
 
+    decline(id : string){
+        return this._http.delete<ApiResponse<Application>>(`${this.baseUrl}/${id}/decline`)
+    }
+
     apply(userId : string, offerId : string){
         return this._http.get<ApiResponse<any>>(`${this.baseUrl}/user/${userId}/offer/${offerId}`)
     }

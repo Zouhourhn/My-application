@@ -78,6 +78,10 @@ public class ApplicationService {
         return ApplicationDto.fromEntity(application);
     }
 
+    public Application save(Application application){
+        return applicationRepository.save(application);
+    }
+
     public ApplicationDto cancelSubscription(Long userId, Long offerId) {
         List<Application> applications = applicationRepository.findByOfferAndUser(offerId, userId);
         if(applications.isEmpty()){
@@ -85,6 +89,13 @@ public class ApplicationService {
         }
         Application application = applications.get(0);
         applicationRepository.deleteById(application.getId());
+        return ApplicationDto.fromEntity(application);
+    }
+
+    public ApplicationDto decline(Long id) {
+        Application application =  applicationRepository.findById(id).orElseThrow(()->new EntityNotFoundException("Application not found"));
+        application.setStatus("Declined");
+        applicationRepository.save(application);
         return ApplicationDto.fromEntity(application);
     }
 }

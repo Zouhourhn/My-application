@@ -1,9 +1,12 @@
 package com.interviewApp.interviewApp.services;
 
 import com.interviewApp.interviewApp.dtos.AddEntretienRequest;
+import com.interviewApp.interviewApp.dtos.ApplicationDto;
 import com.interviewApp.interviewApp.dtos.EntretienDto;
+import com.interviewApp.interviewApp.entities.Application;
 import com.interviewApp.interviewApp.entities.Entretien;
 import com.interviewApp.interviewApp.exception.EntityNotFoundException;
+import com.interviewApp.interviewApp.exception.InvalidEntityException;
 import com.interviewApp.interviewApp.repository.EntretienRepository;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -22,6 +25,8 @@ import java.util.List;
 public class EntretienService {
     @Autowired
     private EntretienRepository entretienRepository;
+    @Autowired
+    private ApplicationService applicationService;
 
     public List<EntretienDto> findAll(){
         return entretienRepository.findAll().stream().map(EntretienDto::fromEntity).toList();
@@ -48,15 +53,26 @@ public class EntretienService {
         entretien.setLieu(request.getLieu());
         entretien.setType(request.getType());
         entretien.setDate(request.getDate());
+        entretien.setComment(request.getComment());
         Entretien savedEntretien = entretienRepository.save(entretien);
         return EntretienDto.fromEntity(savedEntretien);
     }
-    public EntretienDto create(AddEntretienRequest request){
+    public ApplicationDto create(AddEntretienRequest request){
+        Application application = applicationService.findById(request.getApplicationId());
+        //accept the application
+        application.setStatus("Accepted");
+        Application updated = applicationService.save(application);
+        List<Entretien> exist = entretienRepository.findByApplicationAndUser(application.getId(), application.getUser().getId());
+        if(!exist.isEmpty()){
+            throw new InvalidEntityException(("A Interview already exist for this application"));
+        }
         Entretien  entretien = new Entretien();
         entretien.setLieu(request.getLieu());
         entretien.setType(request.getType());
         entretien.setDate(request.getDate());
+        entretien.setComment(request.getComment());
+        entretien.setApplication(updated);
         Entretien savedEntretien = entretienRepository.save(entretien);
-        return EntretienDto.fromEntity(savedEntretien);
+        return ApplicationDto.fromEntity(updated);
     }
 }

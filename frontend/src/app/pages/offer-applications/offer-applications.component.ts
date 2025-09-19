@@ -15,6 +15,7 @@ import { SharedModule } from 'src/app/shared/shared/shared.module';
 import { CvDetailsDialogComponent } from 'src/app/shared/dialogs/cv-details-dialog/cv-details-dialog.component';
 import { CreateEntretienDialog } from 'src/app/shared/dialogs/create-entetien-dialog/create-entretien-dialog.component';
 import { OffreDetailsDialogComponent } from 'src/app/shared/dialogs/offre-details-dialog/offre-details-dialog.component';
+import { ConfirmDeleteDialogComponent } from 'src/app/shared/dialogs/confirm-delete-dialog/confirm-delete-dialog.component';
 
 @Component({
   selector: 'app-offer-applications',
@@ -82,23 +83,40 @@ export class OfferApplicationsComponent implements OnInit{
   acceptApplication(id : string){
     const dialogRef = this.dialog.open(CreateEntretienDialog, { data : { id }, width : '700px' });
       dialogRef.afterClosed().subscribe((result) => {
-        // if(result && result.data){
-        //   if(obj == null){
-        //     this.offres = [result.data, ...this.offres];
-        //     this.filteredOffres = this.offres;
-        //   }
-        //   if(obj != null){
-        //     const index = this.offres.findIndex(e => e.id === obj.id)
-        //     this.offres[index] = result.data;
-        //     this.filteredOffres = [...this.offres];
-        //   }
-        //   this.refreshMatTable(this.filteredOffres);
-        // }
-      });
-    
+        if(result && result.data){
+          // if(obj == null){
+          //   this.offres = [result.data, ...this.offres];
+          //   this.filteredOffres = this.offres;
+          // }
+          const index = this.applications.findIndex(a=>a.id == result.applicationId);
+          this.applications[index] = result.data;
+          this.applications = [...this.applications];
+          this.filteredApplications = this.applications;
+          this.refreshMatTable(this.filteredApplications);
+          // if(obj != null){
+          //   const index = this.offres.findIndex(e => e.id === obj.id)
+          //   this.offres[index] = result.data;
+          //   this.filteredOffres = [...this.offres];
+          // }
+        }
+      });    
   }
   declineApplication(id : string){
-
+  const dialogRef = this.dialog.open(ConfirmDeleteDialogComponent, { data : id });
+        dialogRef.afterClosed().subscribe((result) => {
+          //handle delete here
+          if(!result || !result.event) return;
+          if(result.event.answer == false) return;
+          this._application.decline(id).subscribe(
+            res=>{
+                const index = this.applications.findIndex(a=>a.id == res.data!.id);
+                this.applications[index] = result.data;
+                this.applications = [...this.applications];
+                this.filteredApplications = this.applications;
+                this.refreshMatTable(this.filteredApplications);
+            }
+        )
+        })
   }
 
   refreshMatTable(data : Application[]){

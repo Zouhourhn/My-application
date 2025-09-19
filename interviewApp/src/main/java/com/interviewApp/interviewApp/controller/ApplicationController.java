@@ -27,6 +27,16 @@ public class ApplicationController {
                 .build();
     }
 
+    @DeleteMapping("/{id}/decline")
+    public ApiResponse decline(@PathVariable Long id) {
+        return ApiResponse.builder()
+                .status(HttpStatus.OK)
+                .message("Application declined successfully")
+                .code(HttpStatus.OK.value())
+                .data(applicationService.decline(id))
+                .build();
+    }
+
     @GetMapping("/recruteur/{recruteurId}")
     public ApiResponse findByRecruteur(@PathVariable Long recruteurId) {
         return ApiResponse.builder()
@@ -41,7 +51,7 @@ public class ApplicationController {
     public ApiResponse create(@PathVariable Long userId, @PathVariable Long offerId) {
         return ApiResponse.builder()
                 .status(HttpStatus.OK)
-                .message("Application fetched successfully")
+                .message("Application submitted successfully")
                 .code(HttpStatus.OK.value())
                 .data(applicationService.create(userId, offerId))
                 .build();
@@ -51,7 +61,7 @@ public class ApplicationController {
     public ApiResponse cancelSubscription(@PathVariable Long userId, @PathVariable Long offerId) {
         return ApiResponse.builder()
                 .status(HttpStatus.OK)
-                .message("Application fetched successfully")
+                .message("Application cancelled successfully")
                 .code(HttpStatus.OK.value())
                 .data(applicationService.cancelSubscription(userId, offerId))
                 .build();

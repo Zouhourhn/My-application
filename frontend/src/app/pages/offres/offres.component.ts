@@ -122,7 +122,7 @@ export class OffresComponent implements OnInit{
   }
 
   cancel(offerId : string){
-    this._application.cancel(offerId, this.currentUserId).subscribe(
+    this._application.cancel(this.currentUserId, offerId).subscribe(
         res=>{
           this._message.showSuccessMessage(res.message);
           const index = this.offres.findIndex(o => o.id === offerId);

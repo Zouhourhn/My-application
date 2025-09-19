@@ -8,6 +8,7 @@ import { switchMap } from 'rxjs';
 import { CompetenceService } from 'src/app/core/services/competence.service';
 import { ApplicationService } from 'src/app/core/services/application.service';
 import { Application } from 'src/app/core/models/application.model';
+import { EntretienService } from 'src/app/core/services/entretien.service';
 
 @Component({
   selector: 'app-create-entretien-dialog',
@@ -26,6 +27,7 @@ export class CreateEntretienDialog {
     private _message : MessageService,
     private _auth : AuthService,
     private _application : ApplicationService,
+    private _entretien : EntretienService,
     public dialogRef: MatDialogRef<CreateEntretienDialog>,
     @Optional() @Inject(MAT_DIALOG_DATA) public data: any
   ){}
@@ -49,7 +51,10 @@ export class CreateEntretienDialog {
     })
     if(this.data != null){
       this.form.patchValue({ 
-        title : this.data.title,
+        lieu : this.data.lieu,
+        date : this.data.date,
+        type : this.data.type,
+        comment : this.data.comment
       });
     }    
   }
@@ -64,17 +69,20 @@ export class CreateEntretienDialog {
       this._message.showErrorMessage('Please provide all fields');
       return;
     }
+    const payload = {
+      ...this.form.value,
+      applicationId : this.data.id
+    }
     this._auth.authenticatedUser$.pipe(
       switchMap(user=>{
         if(this.data.obj == null){
-          return this._competence.create(this.form.value['title'], this.data.cvId)
+          return this._entretien.create(payload)
         }
-        return this._competence.udpate(this.data.obj.id, this.form.value)
+        return this._entretien.udpate(this.data.id, payload)
       })
     ).subscribe(
         res => {
-          console.log("after creating competence", res.data)
-          this.dialogRef.close({ data : res.data, cvId : this.data.cvId })
+          this.dialogRef.close({ data : res.data, applicationId : this.data.id })
           this._message.showSuccessMessage(res.message);
         }
       );     
