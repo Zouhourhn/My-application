@@ -31,6 +31,7 @@ public class EntretienDto {
                 .type(entretien.getType())
                 .createdAt(entretien.getCreatedAt())
                 .comment(entretien.getComment())
+                .date(entretien.getDate())
                 .build();
     }
 }

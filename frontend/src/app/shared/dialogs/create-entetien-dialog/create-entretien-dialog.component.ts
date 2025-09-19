@@ -36,26 +36,35 @@ export class CreateEntretienDialog {
   selectedImagePreview : any;
   userImage : any;
   alignhide = true;
+  isUpdate : boolean;
   application : Application;
+  loading = false;
   ngOnInit(): void {
-    this._application.findById(this.data.id).subscribe(
-      res=>{
-        this.application = res.data!;
-      }
-    )
+    if(!this.data.entretien){
+      this._application.findById(this.data.id).subscribe(
+        res=>{
+          this.application = res.data!;
+        }
+      )
+    }
     this.form = this._fb.group({
       lieu : ['', Validators.required],
       date : ['', Validators.required],
       type: ['', Validators.required],
       comment : ['']
     })
-    if(this.data != null){
-      this.form.patchValue({ 
-        lieu : this.data.lieu,
-        date : this.data.date,
-        type : this.data.type,
-        comment : this.data.comment
-      });
+    if(this.data.entretien != null){
+      this.isUpdate = true;
+      this._entretien.findById(this.data.id).subscribe(
+        res=>{
+          this.form.patchValue({ 
+            lieu : res.data?.lieu,
+            date : res.data?.date,
+            type : res.data?.type,
+            comment : res.data?.comment,
+          });
+        }
+      )
     }    
   }
 
@@ -75,14 +84,14 @@ export class CreateEntretienDialog {
     }
     this._auth.authenticatedUser$.pipe(
       switchMap(user=>{
-        if(this.data.obj == null){
+        if(this.data.entretien == null){
           return this._entretien.create(payload)
         }
         return this._entretien.udpate(this.data.id, payload)
       })
     ).subscribe(
         res => {
-          this.dialogRef.close({ data : res.data, applicationId : this.data.id })
+          this.dialogRef.close({ data : res.data })
           this._message.showSuccessMessage(res.message);
         }
       );     

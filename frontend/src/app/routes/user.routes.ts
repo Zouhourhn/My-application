@@ -37,6 +37,23 @@ export const UserRoutes: Routes = [
         ]
     },
     {
+        path : "entretiens",
+        data : {
+            role : 'USER',
+        },
+        children : [
+            {
+                path : '',
+                redirectTo : '',
+                pathMatch : 'full'
+            },
+            {
+                path : '',
+                loadComponent : ()=>import('../pages/entretiens/entretiens.component').then(m=>m.EntretiensComponent),
+            },
+        ]
+    },
+    {
         path : "applications",
         data : {
             role : 'USER',

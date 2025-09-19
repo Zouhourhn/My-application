@@ -1,7 +1,11 @@
-<h5 mat-dialog-title class="mat-subtitle-1">{{ (data.obj == null ? 'Create entretien' : 'Update entretien') | translate
+<h5 mat-dialog-title class="mat-subtitle-1">{{ (data.entretien == null ? 'Create entretien' : 'Update entretien') | translate
     }}</h5>
 
 <mat-dialog-content style="max-width: 700px">
+    @if(loading){
+        <app-loader></app-loader>
+    }@else{
+        @if(!isUpdate){
     <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">{{ 'Application details' | translate }}</mat-label>
     <div class="d-flex align-items-center m-t-24">
         <button mat-mini-fab class="bg-light-primary shadow-none rounded icon-48">
@@ -36,6 +40,7 @@
             <h5 class="f-s-16 f-w-600 m-0 m-b-4">{{ application?.createdAt | date : 'dd/MM/yyyy' }}</h5>
         </div>
     </div>
+    }
     <form class="m-t-30" [formGroup]="form" (ngSubmit)="submit()">
         <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">{{ 'Comment' | translate }}</mat-label>
         <mat-form-field appearance="outline" class="w-100" color="primary">
@@ -82,21 +87,22 @@
         <mat-form-field appearance="outline" class="w-100">
             <mat-select formControlName="type">
                 @for(e of ['RH', 'Technique', 'Psychologique']; track e){
-                    <mat-option [value]="e">{{ e }}</mat-option>
+                <mat-option [value]="e">{{ e }}</mat-option>
                 }
             </mat-select>
             @if(f['type'].touched && f['type'].invalid){
-                <mat-hint class="m-b-16 error-msg">
-                    @if(f['type'].errors && f['type'].errors['required']){
-                    <div class="text-error">
-                        {{ 'At lease 1 type must be selected' | translate }}
-                    </div>
-                    }
-                </mat-hint>
+            <mat-hint class="m-b-16 error-msg">
+                @if(f['type'].errors && f['type'].errors['required']){
+                <div class="text-error">
+                    {{ 'At lease 1 type must be selected' | translate }}
+                </div>
+                }
+            </mat-hint>
             }
         </mat-form-field>
         <button mat-flat-button color="primary" class="w-100" [disabled]="!form.valid">
             {{ 'Submit' | translate }}
         </button>
     </form>
+    }
 </mat-dialog-content>

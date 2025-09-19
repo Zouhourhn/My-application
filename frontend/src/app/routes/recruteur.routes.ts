@@ -33,6 +33,23 @@ export const RecruteurRoutes: Routes = [
         ]
     },
     {
+        path : "entretiens",
+        data : {
+            role : 'RECRUTEUR',
+        },
+        children : [
+            {
+                path : '',
+                redirectTo : '',
+                pathMatch : 'full'
+            },
+            {
+                path : '',
+                loadComponent : ()=>import('../pages/entretiens/entretiens.component').then(m=>m.EntretiensComponent),
+            },
+        ]
+    },
+    {
             path : "applications",
             data : {
                 role : 'RECRUTEUR',

@@ -35,6 +35,12 @@ export const navItems: NavItem[] = [
     route: '/projects',
     roles : ['Admin'],
   },
+  {
+    displayName: 'Entretiens',
+    iconName: 'users',
+    route: '/recruteur/entretiens',
+    roles : ['RECRUTEUR'],
+  },
   //======= user tabs ========
   {
     displayName: 'My Curriculums',
@@ -54,6 +60,13 @@ export const navItems: NavItem[] = [
     route: '/user/applications',
     roles : ['USER',]
   },
+  {
+    displayName: 'Entretiens',
+    iconName: 'users',
+    route: '/user/entretiens',
+    roles : ['USER'],
+  },
+  //==============================
   {
     displayName: 'Users',
     iconName: 'users',

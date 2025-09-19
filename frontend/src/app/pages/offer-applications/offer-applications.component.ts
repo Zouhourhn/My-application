@@ -84,20 +84,12 @@ export class OfferApplicationsComponent implements OnInit{
     const dialogRef = this.dialog.open(CreateEntretienDialog, { data : { id }, width : '700px' });
       dialogRef.afterClosed().subscribe((result) => {
         if(result && result.data){
-          // if(obj == null){
-          //   this.offres = [result.data, ...this.offres];
-          //   this.filteredOffres = this.offres;
-          // }
+          console.log(result.data)
           const index = this.applications.findIndex(a=>a.id == result.applicationId);
           this.applications[index] = result.data;
           this.applications = [...this.applications];
           this.filteredApplications = this.applications;
           this.refreshMatTable(this.filteredApplications);
-          // if(obj != null){
-          //   const index = this.offres.findIndex(e => e.id === obj.id)
-          //   this.offres[index] = result.data;
-          //   this.filteredOffres = [...this.offres];
-          // }
         }
       });    
   }

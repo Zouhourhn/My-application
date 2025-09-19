@@ -1,0 +1,94 @@
+@if(loading){
+<app-loader></app-loader>
+}@else{
+<mat-card class="shadow-none b-radius-30 theme-card">
+    <mat-card-header class="d-flex justify-content-between">
+        <mat-card-title>{{ 'My entretiens' | translate}}</mat-card-title>
+        <div class="d-flex justify-content-between align-items-center">
+            <button mat-button (click)="fetchEntretiens()" mat-flat-button color="primary" class="m-l-6">{{'Refresh' |
+                translate}}</button>
+        </div>
+    </mat-card-header>
+    <mat-card-content>
+        @if(loading){
+        <app-loader></app-loader>
+        }@else{
+        @if(filteredEntretiens.length == 0){
+        <app-empty-data></app-empty-data>
+        }@else{
+        <div class="table-responsive">
+            <table mat-table [dataSource]="dataSource" class="w-100 f-w-500 no-wrap">
+                <ng-container matColumnDef="offre">
+                    <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">{{ 'Offre title' | translate }}</th>
+                    <td mat-cell *matCellDef="let element" style="cursor: pointer;">
+                        <div class="d-flex flex-column gap-8">
+                            <span matTooltip="{{ element?.application?.offre?.title }}" style="text-wrap: wrap;">
+                                {{ element?.application?.offre?.title }}
+                            </span>
+                        </div>
+                    </td>
+                </ng-container>
+                <ng-container matColumnDef="user">
+                    <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">{{ 'User' | translate }}</th>
+                    <td mat-cell *matCellDef="let element" style="cursor: pointer;">
+                        <div class="d-flex flex-column gap-8">
+                            <span matTooltip="{{ element?.application?.offre?.title }}" style="text-wrap: wrap;">
+                                {{ element?.application?.user.firstName }} {{ element?.application?.user.firstName }}
+                            </span>
+                        </div>
+                    </td>
+                </ng-container>
+                <ng-container matColumnDef="date">
+                    <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">{{ 'date' | translate }}</th>
+                    <td mat-cell *matCellDef="let element" class="f-s-14">
+                        {{ element.date | date : 'dd/MM/yyyy' }}
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="lieu">
+                    <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">{{ 'Lieu' | translate }}</th>
+                    <td mat-cell *matCellDef="let element" class="f-s-14">
+                        {{ element?.lieu }}
+                    </td>
+                </ng-container>
+                <ng-container matColumnDef="comment">
+                    <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">{{ 'Comment' | translate }}</th>
+                    <td mat-cell *matCellDef="let element" class="f-s-14">
+                        {{ element?.comment }}
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="actions">
+                    <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+                        {{ 'Actions' | translate }}
+                    </th>
+                    <td mat-cell *matCellDef="let element" class="action-link" style="position: relative;">
+                        <button mat-icon-button [matMenuTriggerFor]="menu">
+                            <mat-icon>
+                                <i-tabler name="dots" class="icon-20"></i-tabler>
+                            </mat-icon>
+                        </button>
+                        <mat-menu #menu="matMenu" class="cardWithShadow" xPosition="before">
+                        @if(currentRole == 'RECRUTEUR' && currentUserId == element.application.offre.recruteur.id ){
+                            <button mat-menu-item (click)="update(element.id, element)">
+                                <div class="d-flex align-items-center gap-4">
+                                    <i-tabler name="pencil"></i-tabler>
+                                    <span class="f-s-14">{{ 'Update' | translate }}</span>
+                                </div>
+                            </button>
+                        }
+                        </mat-menu>
+                    </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+            </table>
+        </div>
+        }
+        }
+        <mat-paginator [pageSizeOptions]="[10, 20]" showFirstLastButtons>
+        </mat-paginator>
+    </mat-card-content>
+</mat-card>
+}
