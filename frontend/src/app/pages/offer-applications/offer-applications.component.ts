@@ -110,7 +110,7 @@ export class OfferApplicationsComponent implements OnInit{
           this._application.decline(id).subscribe(
             res=>{
                 const index = this.applications.findIndex(a=>a.id == res.data!.id);
-                this.applications[index] = result.data;
+                this.applications[index] = res.data!;
                 this.applications = [...this.applications];
                 this.filteredApplications = this.applications;
                 this.refreshMatTable(this.filteredApplications);

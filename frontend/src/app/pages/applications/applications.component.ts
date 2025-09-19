@@ -86,8 +86,8 @@ export class ApplicationsComponent implements OnInit{
       this.dataSource.paginator = this.paginator;
   }
 
-  showDetails(id : string){
-    this.dialog.open(OffreDetailsDialogComponent, { data : { id }, width : '500px' })
+  showDetails(application : Application){
+    this.dialog.open(OffreDetailsDialogComponent, { data : { id : application.offre.id }, width : '500px' })
   }
 
   delete(id : string){
