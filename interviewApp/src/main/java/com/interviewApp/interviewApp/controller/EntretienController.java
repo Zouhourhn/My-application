@@ -41,7 +41,7 @@ public class EntretienController {
                 .build();
     }
 
-    @GetMapping("/recruteur/{userId}")
+    @GetMapping("/recruteur/{recruteurId}")
     public ApiResponse findByRecruteur(@PathVariable Long recruteurId){
         return ApiResponse.builder()
                 .message("Entretien retrieved successfully")

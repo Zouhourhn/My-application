@@ -2,7 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material/table';
-import { map, switchMap } from 'rxjs';
+import { EMPTY, map, switchMap } from 'rxjs';
 import { EmptyDataComponent } from 'src/app/components/empty-data/empty-data.component';
 import { Entretien } from 'src/app/core/models/entretien.model';
 import { AuthService } from 'src/app/core/services/auth.service';
@@ -52,7 +52,11 @@ export class EntretiensComponent implements OnInit {
           this.currentUserId = user!.id;
           return user?.id;
         }),
-        switchMap(id => this._entretien.findByUser(id!))
+        switchMap(id => {
+          if(this.currentRole == 'RECRUTEUR') return this._entretien.findByRecruteur(id!)
+          if(this.currentRole == 'USER') return this._entretien.findByUser(id!)
+            return EMPTY;
+        })
       ).subscribe(
         res=>{
           this.loading = false;
