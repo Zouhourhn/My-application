@@ -2,6 +2,8 @@ package com.interviewApp.interviewApp.entities;
 
 import jakarta.persistence.*;
 import lombok.*;
+
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -19,6 +21,7 @@ public class Offre {
     private String title;
     private String description;
     private boolean available;
+    private LocalDateTime createdAt;
 
     @ManyToOne
     @JoinColumn(name = "category_id")
@@ -35,4 +38,9 @@ public class Offre {
     @ManyToOne
     @JoinColumn(name = "recruteur_id", nullable = false)
     private User recruteur;
+
+    @PrePersist
+    public void prePersist() {
+        createdAt = LocalDateTime.now();
+    }
 }

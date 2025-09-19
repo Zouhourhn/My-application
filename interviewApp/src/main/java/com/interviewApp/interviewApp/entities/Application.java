@@ -31,6 +31,8 @@ public class Application {
     @JoinColumn(name = "offre_id", nullable = false)
     private Offre offre;
 
+    @OneToOne(mappedBy = "application", cascade = CascadeType.ALL)
+    private Entretien entretien;
 
     @PrePersist
     public void prePersist() {

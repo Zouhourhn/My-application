@@ -1,4 +1,5 @@
 export class Category {
     id : string;
-    title : string
+    title : string;
+    createdAt : Date
 }

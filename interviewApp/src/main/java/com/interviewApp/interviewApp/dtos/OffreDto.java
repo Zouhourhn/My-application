@@ -4,6 +4,7 @@ import com.interviewApp.interviewApp.entities.Category;
 import com.interviewApp.interviewApp.entities.Offre;
 import lombok.*;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Getter
@@ -19,6 +20,7 @@ public class OffreDto {
     private List<CompetenceDto> competences;
     private Category category;
     private boolean available;
+    private LocalDateTime  createdAt;
 
     public static OffreDto fromEntity(Offre offre) {
         return OffreDto.builder()
@@ -29,6 +31,7 @@ public class OffreDto {
                 .category(offre.getCategory())
                 .recruteur(UserDto.fromEntity(offre.getRecruteur()))
                 .available(offre.isAvailable())
+                .createdAt(offre.getCreatedAt())
                 .build();
     }
 }

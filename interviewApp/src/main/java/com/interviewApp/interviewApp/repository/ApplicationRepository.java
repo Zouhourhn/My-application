@@ -18,4 +18,7 @@ public interface ApplicationRepository extends JpaRepository<Application, Long> 
 
     @Query("select a from Application a where a.offre.id = :offerId and a.user.id= :userId")
     List<Application> findByOfferAndUser(@Param("offerId") Long offerId, @Param("userId") Long userId);
+
+    @Query("select a from Application a where a.offre.recruteur.id = :recruteurId")
+    List<Application> findByRecruteur(Long recruteurId);
 }

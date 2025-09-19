@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { OfferApplicationDetailsComponent } from '../pages/offer-application-details/offer-application-details.component';
 
 export const UserRoutes: Routes = [
     {
@@ -16,10 +17,45 @@ export const UserRoutes: Routes = [
     },
     {
         path : "offres",
-        loadComponent : ()=>import('../pages/offres/offres.component').then(m=>m.OffresComponent),
         data : {
             role : 'USER',
-        }
+        },
+        children : [
+            {
+                path : '',
+                redirectTo : '',
+                pathMatch : 'full'
+            },
+            {
+                path : '',
+                loadComponent : ()=>import('../pages/offres/offres.component').then(m=>m.OffresComponent),
+            },
+            {
+                path : ':id/applications',
+                loadComponent : ()=>import('../pages/offres/offres.component').then(m=>m.OffresComponent),
+            }
+        ]
+    },
+    {
+        path : "applications",
+        data : {
+            role : 'USER',
+        },
+        children : [
+            {
+                path : '',
+                redirectTo : '',
+                pathMatch : 'full'
+            },
+            {
+                path : '',
+                loadComponent : ()=>import('../pages/applications/applications.component').then(m => m.ApplicationsComponent),
+            },
+            {
+                path : ':id',
+                loadComponent : ()=>import('../pages/offer-application-details/offer-application-details.component').then(m => OfferApplicationDetailsComponent),
+            }
+        ]
     }
     // {
     //     path : 'projects',

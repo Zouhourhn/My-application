@@ -3,6 +3,7 @@ package com.interviewApp.interviewApp.entities;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -24,5 +25,12 @@ public class Competence {
 
     @ManyToMany(mappedBy = "competences")
     private List<Offre> offres = new ArrayList<>();
+
+    private LocalDateTime createdAt;
+
+    @PrePersist
+    public void prePersist() {
+        createdAt = LocalDateTime.now();
+    }
 
 }

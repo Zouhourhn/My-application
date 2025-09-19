@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Builder
 @Data
@@ -18,6 +19,7 @@ public class UserDto {
     private String roles;
     private String grade;
     private String company;
+    private LocalDateTime createdAt;
 
 
 
@@ -30,6 +32,7 @@ public class UserDto {
                 .roles(User.getRoles().replace("ROLE_", ""))
                 .grade(User.getGrade())
                 .company(User.getCompany())
+                .createdAt(User.getCreatedAt())
                 .build();
     }
 
@@ -43,6 +46,7 @@ public class UserDto {
         user.setRoles(user.getRoles());
         user.setGrade(user.getGrade());
         user.setCompany(user.getCompany());
+        user.setCreatedAt(userDto.getCreatedAt());
         return user;
     }
 }

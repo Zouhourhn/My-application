@@ -6,5 +6,6 @@ export interface Curriculum {
     visibility : boolean;
     url : string;
     userId : string;
-    competences : Competences[]
+    competences : Competences[];
+    createdAt : Date
 }

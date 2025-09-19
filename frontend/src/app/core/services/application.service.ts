@@ -22,11 +22,15 @@ export class ApplicationService {
 
     
     findByUser(userId : string){
-        return this._http.get<ApiResponse<Application>>(`${this.baseUrl}/user/${userId}`)
+        return this._http.get<ApiResponse<Application[]>>(`${this.baseUrl}/user/${userId}`)
     }
     
+    findByRecruteur(recruteurId : string){
+        return this._http.get<ApiResponse<Application[]>>(`${this.baseUrl}/recruteur/${recruteurId}`)
+    }
+
     findByOffer(offerId : string){
-        return this._http.get<ApiResponse<Application>>(`${this.baseUrl}/offer/${offerId}`)
+        return this._http.get<ApiResponse<Application[]>>(`${this.baseUrl}/offer/${offerId}`)
     }
     
     findAll(){

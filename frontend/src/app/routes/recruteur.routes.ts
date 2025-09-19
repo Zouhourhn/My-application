@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { OfferApplicationDetailsComponent } from '../pages/offer-application-details/offer-application-details.component';
 
 export const RecruteurRoutes: Routes = [
     {
@@ -11,9 +12,47 @@ export const RecruteurRoutes: Routes = [
         loadComponent : ()=>import('../pages/recruteur-dashboard/recruteur-dashboard.component').then(m => m.RecruteurDashboardComponent)
     },
     {
-        path : 'offres',
-        loadComponent : ()=>import('../pages/offres/offres.component').then(m => m.OffresComponent)
+        path : "offres",
+        data : {
+            role : 'RECRUTEUR',
+        },
+        children : [
+            {
+                path : '',
+                redirectTo : '',
+                pathMatch : 'full'
+            },
+            {
+                path : '',
+                loadComponent : ()=>import('../pages/offres/offres.component').then(m=>m.OffresComponent),
+            },
+            {
+                path : ':id/applications',
+                loadComponent : ()=>import('../pages/offer-applications/offer-applications.component').then(m=>m.OfferApplicationsComponent),
+            }
+        ]
     },
+    {
+            path : "applications",
+            data : {
+                role : 'RECRUTEUR',
+            },
+            children : [
+                {
+                    path : '',
+                    redirectTo : '',
+                    pathMatch : 'full'
+                },
+                {
+                    path : '',
+                    loadComponent : ()=>import('../pages/applications/applications.component').then(m => m.ApplicationsComponent),
+                },
+                {
+                    path : ':id',
+                    loadComponent : ()=>import('../pages/offer-application-details/offer-application-details.component').then(m => OfferApplicationDetailsComponent),
+                }
+            ]
+        }
     // {
     //     path : 'projects',
     //     // loadComponent : ()=>import('../pages/projects/projects.component').then(m => m.ProjectsComponent),

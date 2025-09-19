@@ -40,6 +40,10 @@ public class ApplicationService {
         return applicationRepository.findAll().stream().map(ApplicationDto::fromEntity).toList();
     }
 
+    public List<ApplicationDto> findByRecruteur(Long recruteurId) {
+        return applicationRepository.findByRecruteur(recruteurId).stream().map(ApplicationDto::fromEntity).toList();
+    }
+
     public List<ApplicationDto> findByOffer(Long offerId) {
         return applicationRepository.findByOffer(offerId).stream().map(ApplicationDto::fromEntity).toList();
     }

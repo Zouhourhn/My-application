@@ -15,6 +15,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @AllArgsConstructor
 @NoArgsConstructor
@@ -46,10 +48,13 @@ public class InitDbService {
     public void initCategories(){
         System.out.println("init categories...");
         categoryRepository.deleteAll();
-        categoryRepository.save(new Category(null, "DevOps"));
-        categoryRepository.save(new Category(null, "Developpement"));
-        categoryRepository.save(new Category(null, "Cloud"));
-        categoryRepository.save(new Category(null, "Testing"));
+        List<String> categoryNames = List.of("DevOps", "Developpement", "Cloud", "Testing");
+
+        for (String name : categoryNames) {
+            Category category = new Category();
+            category.setTitle(name);
+            categoryRepository.save(category);
+        }
     }
     public void initAdminAccount(){
         if(userRepository.findByEmail("admin@mail.com") == null){

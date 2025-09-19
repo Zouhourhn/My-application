@@ -4,17 +4,22 @@ import com.interviewApp.interviewApp.entities.Competence;
 import lombok.Builder;
 import lombok.Data;
 
+import java.time.LocalDateTime;
+import java.util.List;
+
 @Builder
 @Data
 public class CompetenceDto {
 
     private Long id;
     private String title;
+    private LocalDateTime createdAt;
 
     public static CompetenceDto fromEntity(Competence competence) {
         return CompetenceDto.builder()
                 .id(competence.getId())
                 .title(competence.getTitle())
+                .createdAt(competence.getCreatedAt())
                 .build();
     }
 

@@ -2,6 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material/table';
+import { Router } from '@angular/router';
 import { EMPTY, switchMap, tap } from 'rxjs';
 import { EmptyDataComponent } from 'src/app/components/empty-data/empty-data.component';
 import { Offre } from 'src/app/core/models/offre.model';
@@ -12,6 +13,7 @@ import { OffreService } from 'src/app/core/services/offre.service';
 import { AddCcompetenceDialogComponent } from 'src/app/shared/dialogs/add-competence-dialog/add-competence-dialog.component';
 import { AddOffreDialogComponent } from 'src/app/shared/dialogs/add-offre-dialog/add-offre-dialog.component';
 import { ConfirmDeleteDialogComponent } from 'src/app/shared/dialogs/confirm-delete-dialog/confirm-delete-dialog.component';
+import { OffreApplicationsDialogComponent } from 'src/app/shared/dialogs/offre-applications-dialog/offre-applications-dialog.component';
 import { OffreDetailsDialogComponent } from 'src/app/shared/dialogs/offre-details-dialog/offre-details-dialog.component';
 import { SharedModule } from 'src/app/shared/shared/shared.module';
 
@@ -32,7 +34,8 @@ export class OffresComponent implements OnInit{
     private _offres : OffreService,
     public dialog: MatDialog,
     private _message : MessageService,
-    private _application : ApplicationService
+    private _application : ApplicationService,
+    private _router : Router
   ){}
 
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator = Object.create(null);
@@ -85,7 +88,7 @@ export class OffresComponent implements OnInit{
   }
 
   showDetails(id : string){
-    this.dialog.open(OffreDetailsDialogComponent, { data : { id }, width : '500px' })
+    this.dialog.open(OffreDetailsDialogComponent, { data : { id }, width : '500px' })    
   }
 
   delete(id : string){
@@ -129,6 +132,25 @@ export class OffresComponent implements OnInit{
           this.refreshMatTable(this.filteredOffres)
         }
       )
+  }
+
+  seeApplications(offreId : string){
+    // const dialogRef = this.dialog.open(OffreApplicationsDialogComponent, { data : { id : offreId }, width : '700px' });
+  this._router.navigate([this.currentRole[0].toLowerCase(), 'offres', offreId, 'applications'])
+    // dialogRef.afterClosed().subscribe((result) => {
+      //   if(result && result.data){
+      //     if(obj == null){
+      //       this.offres = [result.data, ...this.offres];
+      //       this.filteredOffres = this.offres;
+      //     }
+      //     if(obj != null){
+      //       const index = this.offres.findIndex(e => e.id === obj.id)
+      //       this.offres[index] = result.data;
+      //       this.filteredOffres = [...this.offres];
+      //     }
+      //     this.refreshMatTable(this.filteredOffres);
+      //   }
+      // });
   }
 
 

@@ -61,8 +61,8 @@ export class CurriculumComponent implements OnInit{
       switchMap(user => this._curriculum.findByUser(user?.id!))
     ).subscribe(res=>{
       this.loading = false;
-      this.cvs = res.data;
-      this.filteredCvs = res.data;
+      this.cvs = res.data!;
+      this.filteredCvs = res.data!;
       this.refreshMatTable(this.filteredCvs);
     })
   }

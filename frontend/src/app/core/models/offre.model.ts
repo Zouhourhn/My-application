@@ -12,5 +12,5 @@ export interface Offre{
     description : string;
     applications : Application[];
     competences : Competences[];
-    category : Category
+    category : Category;
 }

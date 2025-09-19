@@ -19,6 +19,7 @@ public class ApplicationDto {
     private String comment;
 
 
+
     public static ApplicationDto fromEntity(Application application){
         return ApplicationDto.builder()
                 .id(application.getId())

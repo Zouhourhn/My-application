@@ -27,6 +27,16 @@ public class ApplicationController {
                 .build();
     }
 
+    @GetMapping("/recruteur/{recruteurId}")
+    public ApiResponse findByRecruteur(@PathVariable Long recruteurId) {
+        return ApiResponse.builder()
+                .status(HttpStatus.OK)
+                .message("Application fetched successfully")
+                .code(HttpStatus.OK.value())
+                .data(applicationService.findByRecruteur(recruteurId))
+                .build();
+    }
+
     @GetMapping("/user/{userId}/offer/{offerId}")
     public ApiResponse create(@PathVariable Long userId, @PathVariable Long offerId) {
         return ApiResponse.builder()
@@ -57,7 +67,7 @@ public class ApplicationController {
                 .build();
     }
 
-    @GetMapping("/user/{id}")
+    @GetMapping("/user/{userId}")
     public ApiResponse finByUser(@PathVariable Long userId) {
         return ApiResponse.builder()
                 .status(HttpStatus.OK)
@@ -67,7 +77,7 @@ public class ApplicationController {
                 .build();
     }
 
-    @GetMapping("/offer/{id}")
+    @GetMapping("/offer/{offerId}")
     public ApiResponse findByOffer(@PathVariable Long offerId) {
         return ApiResponse.builder()
                 .status(HttpStatus.OK)

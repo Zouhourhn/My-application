@@ -20,8 +20,9 @@ export class CurriculumService {
         return this._http.get<ApiResponse<Curriculum>>(`${this.baseUrl}/${id}`)
     }
 
+    //returns a list of cvs
     findByUser(userId : string){
-        return this._http.get<ApiResponse<any>>(`${this.baseUrl}/user/${userId}`)
+        return this._http.get<ApiResponse<Curriculum[]>>(`${this.baseUrl}/user/${userId}`)
     }
 
     delete(id : string){

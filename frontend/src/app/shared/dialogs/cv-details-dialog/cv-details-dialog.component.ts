@@ -27,9 +27,9 @@ export class CvDetailsDialogComponent implements OnInit{
 
   ngOnInit(): void {
     if(!this.data) return;
-    this._cv.findById(this.data.id).subscribe(
+    this._cv.findByUser(this.data.id).subscribe(
       res => {
-        this.cv = res.data!;
+        this.cv = res.data![0];
         this.loading = false;
       }
     )

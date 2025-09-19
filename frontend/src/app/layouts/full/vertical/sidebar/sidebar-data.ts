@@ -16,10 +16,17 @@ export const navItems: NavItem[] = [
     route: '/user/dashboard',
     roles : ['USER']
   },
+  // ======== recruteur ========
   {
     displayName: 'Offers',
     iconName: 'file',
     route: '/recruteur/offres',
+    roles : ['RECRUTEUR',]
+  },
+  {
+    displayName: 'Applications',
+    iconName: 'file',
+    route: '/recruteur/applications',
     roles : ['RECRUTEUR',]
   },
   {
@@ -39,6 +46,12 @@ export const navItems: NavItem[] = [
     displayName: 'Offers',
     iconName: 'file',
     route: '/user/offres',
+    roles : ['USER',]
+  },
+  {
+    displayName: 'My applications',
+    iconName: 'file',
+    route: '/user/applications',
     roles : ['USER',]
   },
   {

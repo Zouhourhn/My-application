@@ -1,0 +1,47 @@
+<h5 mat-dialog-title class="mat-subtitle-1">{{ 'Offre Details' | translate }}</h5>
+
+<mat-dialog-content>
+    @if(loading){
+    <app-loader></app-loader>
+    }@else{
+    @for(application of applications; track application){
+    <div class="d-flex align-items-center justify-content-between m-t-24 b-b-1">
+        <div class="d-flex align-items-start m-t-24 b-b-1">
+            <button mat-mini-fab class="bg-light-primary shadow-none rounded icon-48">
+                <i-tabler name="user" class="icon-20 d-flex text-primary"></i-tabler>
+            </button>
+            <div class="m-l-16 w-100 f-w-600 m-b-8">
+                <span class="f-s-14">
+                    {{ 'User' | translate }}
+                </span>
+                <h5 class="f-s-14 f-w-600 m-0 m-b-4">Name : {{ application?.user?.firstName }}</h5>
+                <h5 class="f-s-14 f-w-600 m-0 m-b-4">Email : {{ application?.user?.email }}</h5>
+                <h5 class="f-s-14 f-w-600 m-0 m-b-4">Date : {{ application?.createdAt | date : 'short' }}</h5>
+            </div>
+        </div>
+        <button mat-icon-button [matMenuTriggerFor]="menu">
+            <mat-icon>
+                <i-tabler name="dots" class="icon-20"></i-tabler>
+            </mat-icon>
+        </button>
+        <mat-menu #menu="matMenu" class="cardWithShadow" xPosition="before">
+            <button mat-menu-item (click)="acceptApplication(application.id)">
+                <div class="d-flex align-items-center gap-4">
+                    <i-tabler name="check"></i-tabler>
+                    <span class="f-s-14">{{ 'Accpet application' | translate }}</span>
+                </div>
+            </button>
+            <button mat-menu-item (click)="declineApplication(application.id)">
+                <div class="d-flex align-items-center gap-4">
+                    <i-tabler name="x"></i-tabler>
+                    <span class="f-s-14">{{ 'Decline application' | translate }}</span>
+                </div>
+            </button>
+        </mat-menu>
+    </div>
+
+    }
+    }
+
+
+</mat-dialog-content>

@@ -27,7 +27,7 @@ public class CompetenceController {
                 .status(HttpStatus.OK)
                 .code(HttpStatus.OK.value())
                 .message("Competence created successfully")
-                .data("")
+                .data(competenceService.create(request))
                 .build();
     }
 

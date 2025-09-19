@@ -52,6 +52,7 @@ public class OffreService {
                     dto.setRecruteur(UserDto.fromEntity(offre.getRecruteur()));
                     dto.setTitle(offre.getTitle());
                     dto.setId(offre.getId());
+                    dto.setCreatedAt(offre.getCreatedAt());
                     dto.setApplications(applications);
                     return dto;
                 }
@@ -76,6 +77,7 @@ public class OffreService {
         dto.setRecruteur(UserDto.fromEntity(offre.getRecruteur()));
         dto.setTitle(offre.getTitle());
         dto.setId(offre.getId());
+        dto.setCreatedAt(offre.getCreatedAt());
         dto.setApplications(applications);
         return dto;
     }
@@ -92,8 +94,25 @@ public class OffreService {
         return OffreDto.fromEntity(saved);
     }
 
-    public List<OffreDto> findByRecruteur(Long id) {
-        return offreRepository.findByRecruteur(id).stream().map(OffreDto::fromEntity).toList();
+    public List<OfferWithApplicationsDto> findByRecruteur(Long id) {
+        List<Offre> offreList = offreRepository.findByRecruteur(id);
+        List<OfferWithApplicationsDto> offerWithApplicationsDtoList = offreList.stream().map(
+                offre -> {
+                    OfferWithApplicationsDto dto = new OfferWithApplicationsDto();
+                    List<ApplicationDto> applications = applicationService.findByOffer(offre.getId());
+                    dto.setAvailable(offre.isAvailable());
+                    dto.setCategory(offre.getCategory());
+                    dto.setCompetences(offre.getCompetences().stream().map(CompetenceDto::fromEntity).toList());
+                    dto.setDescription(offre.getDescription());
+                    dto.setRecruteur(UserDto.fromEntity(offre.getRecruteur()));
+                    dto.setTitle(offre.getTitle());
+                    dto.setId(offre.getId());
+                    dto.setCreatedAt(offre.getCreatedAt());
+                    dto.setApplications(applications);
+                    return dto;
+                }
+        ).toList();
+        return offerWithApplicationsDtoList;
     }
 
     public OffreDto create(AddOffreRequest request) {

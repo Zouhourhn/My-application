@@ -5,6 +5,7 @@ import com.interviewApp.interviewApp.entities.Curriculum;
 import lombok.Builder;
 import lombok.Data;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Builder
@@ -17,6 +18,7 @@ public class CurriculumDto {
     private boolean visibility;
     private Long userId;
     private List<CompetenceDto> competences;
+    private LocalDateTime createdAt;
 
     public static CurriculumDto fromEntity(Curriculum curriculum) {
         return CurriculumDto.builder()
@@ -26,6 +28,7 @@ public class CurriculumDto {
                 .visibility(curriculum.isVisibility())
                 .userId(curriculum.getUser().getId())
                 .competences(curriculum.getCompetences().stream().map(CompetenceDto::fromEntity).toList())
+                .createdAt(LocalDateTime.now())
                 .build();
     }
 

@@ -16,5 +16,6 @@ export interface Task {
     ratingWeight? : number;
     note? : number;
     ref? : String;
-    companions? : User[]
+    companions? : User[];
+    createdAt : Date
 }
