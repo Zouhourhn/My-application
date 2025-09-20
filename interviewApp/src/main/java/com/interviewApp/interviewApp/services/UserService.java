@@ -19,6 +19,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.context.request.RequestAttributes;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -70,8 +71,11 @@ public class UserService {
         return UserDto.fromEntity(user);
     }
 
-    public List<UserDto> findAllUsers(){
-        return userRepository.findAll().stream().map(UserDto::fromEntity).toList();
+    public List<UserDto> findAllUsers(String roles){
+        if(roles == null){
+            return userRepository.findAll().stream().map(UserDto::fromEntity).toList();
+        }
+        return userRepository.findAllByRole("ROLE_" + roles).stream().map(UserDto::fromEntity).toList();
     }
 
     public String save(RegisterRequest request) {

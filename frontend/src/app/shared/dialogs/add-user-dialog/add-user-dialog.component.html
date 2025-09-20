@@ -15,14 +15,27 @@
         </div>
         }
 
-        <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">{{ 'Full Name' | translate }}</mat-label>
+        <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">{{ 'First Name' | translate }}</mat-label>
         <mat-form-field appearance="outline" class="w-100" color="primary">
-            <input matInput formControlName="fullName" />
-            @if(f['fullName'].touched && f['fullName'].invalid){
+            <input matInput formControlName="firstName" />
+            @if(f['firstName'].touched && f['firstName'].invalid){
             <mat-hint class="m-b-16 error-msg">
-                @if(f['fullName'].errors && f['fullName'].errors['required']){
+                @if(f['firstName'].errors && f['firstName'].errors['required']){
                 <div class="text-error">
-                    {{ 'Full Name is required' | translate }}
+                    {{ 'First Name is required' | translate }}
+                </div>
+                }
+            </mat-hint>
+            }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-100" color="primary">
+            <input matInput formControlName="lastName" />
+            @if(f['lastName'].touched && f['lastName'].invalid){
+            <mat-hint class="m-b-16 error-msg">
+                @if(f['lastName'].errors && f['lastName'].errors['required']){
+                <div class="text-error">
+                    {{ 'last Name is required' | translate }}
                 </div>
                 }
             </mat-hint>

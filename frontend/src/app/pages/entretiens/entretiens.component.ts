@@ -2,7 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material/table';
-import { EMPTY, map, switchMap } from 'rxjs';
+import { EMPTY, map, switchMap, tap } from 'rxjs';
 import { EmptyDataComponent } from 'src/app/components/empty-data/empty-data.component';
 import { Entretien } from 'src/app/core/models/entretien.model';
 import { AuthService } from 'src/app/core/services/auth.service';
@@ -37,6 +37,7 @@ export class EntretiensComponent implements OnInit {
     filteredEntretiens : Entretien[] = [];
     displayedColumns: string[] = ['offre', 'user',  'date','comment','lieu', 'actions'];
     loading = true;
+    title = "Entretiens";
   
     dataSource : MatTableDataSource<Entretien> = new MatTableDataSource<Entretien>();
   
@@ -50,11 +51,15 @@ export class EntretiensComponent implements OnInit {
         map(user=>{
           this.currentRole = user?.roles[0];
           this.currentUserId = user!.id;
+          if(this.currentRole != 'ADMIN'){
+            this.title = "My entretiens";
+          }
           return user?.id;
         }),
         switchMap(id => {
           if(this.currentRole == 'RECRUTEUR') return this._entretien.findByRecruteur(id!)
           if(this.currentRole == 'USER') return this._entretien.findByUser(id!)
+          if(this.currentRole == 'ADMIN') return this._entretien.findAll();
             return EMPTY;
         })
       ).subscribe(

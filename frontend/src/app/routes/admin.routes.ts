@@ -15,9 +15,40 @@ export const AdminRoutes: Routes = [
         loadComponent : ()=>import('../pages/users/users.component').then(m => m.UsersComponent),
         data : {
             role : 'ADMIN',
-            searchedRole : 'users',
+            searchedRole : 'USER',
             title : 'All Users'
         }
+    },
+    {
+        path : 'recruteurs',
+        loadComponent : ()=>import('../pages/users/users.component').then(m => m.UsersComponent),
+        data : {
+            role : 'ADMIN',
+            searchedRole : 'RECRUTEUR',
+            title : 'All recruteurs'
+        }
+    },
+    {
+        path : 'admins',
+        loadComponent : ()=>import('../pages/users/users.component').then(m => m.UsersComponent),
+        data : {
+            role : 'ADMIN',
+            searchedRole : 'ADMIN',
+            title : 'All admins'
+        }
+    },
+
+    {
+        path : 'entretiens',
+        loadComponent : ()=>import('../pages/entretiens/entretiens.component').then(m => m.EntretiensComponent)
+    },
+    {
+        path : 'applications',
+        loadComponent : ()=>import('../pages/applications/applications.component').then(m => m.ApplicationsComponent)
+    },
+    {
+        path : 'offers',
+        loadComponent : ()=>import('../pages/offres/offres.component').then(m => m.OffresComponent)
     },
     // {
     //     path : 'gantt',

@@ -3,13 +3,7 @@
 }@else{
     <mat-card class="shadow-none b-radius-30 theme-card">
     <mat-card-header class="d-flex justify-content-between">
-        <mat-card-title>{{ 'My applications' | translate}}</mat-card-title>
-        <!-- <div class="d-flex justify-content-between align-items-center">
-            @if(currentRole[0]=='RECRUTEUR'){
-                <button mat-button (click)="addOffre(null)" mat-flat-button color="primary">{{'Add offre' |
-                translate}}</button>
-                }
-            </div> -->
+        <mat-card-title>{{ title | translate}}</mat-card-title>
             <button mat-button (click)="fetchApplications()" mat-flat-button color="primary" class="m-l-6">{{'Refresh' |
             translate}}</button>
     </mat-card-header>

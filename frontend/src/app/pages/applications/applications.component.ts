@@ -46,6 +46,7 @@ export class ApplicationsComponent implements OnInit{
   displayedColumns: string[] = ['user', 'date','status','recruteur', 'actions'];
   loading = true;
   currentUserId : string;
+  title = "Applications";
 
   dataSource : MatTableDataSource<Application> = new MatTableDataSource<Application>();
 
@@ -63,6 +64,7 @@ export class ApplicationsComponent implements OnInit{
       tap(user => {
         this.currentRole = user?.roles;
         this.currentUserId = user!.id;
+        if(this.currentRole == 'USER') this.title = 'My Applications';
       }),
       switchMap(user => {
         if(this.currentRole.includes('RECRUTEUR')){
@@ -70,6 +72,9 @@ export class ApplicationsComponent implements OnInit{
         }
         if(this.currentRole.includes('USER')){
           return this._application.findByUser(this.currentUserId)
+        }
+        if(this.currentRole.includes('ADMIN')){
+          return this._application.findAll()
         }
         return EMPTY;
       })

@@ -18,7 +18,7 @@ export class EntretienService {
 
 
     findAll(){
-        return this._http.get<ApiResponse<Entretien>>(`${this.baseUrl}`)
+        return this._http.get<ApiResponse<Entretien[]>>(`${this.baseUrl}`)
     }
 
     

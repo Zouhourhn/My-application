@@ -98,7 +98,7 @@ export class UsersComponent implements OnInit, AfterViewInit{
         //   return this._users.findAll({ enabled : data['enabled']})
         // }
         if(this.role){
-          return this._users.fetchUsers({ role : [data['searchedRole']] })
+          return this._users.fetchUsers({ roles : data['searchedRole'] })
         }
         return EMPTY;
       })

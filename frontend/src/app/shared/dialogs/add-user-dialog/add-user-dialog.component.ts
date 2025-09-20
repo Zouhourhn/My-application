@@ -33,7 +33,8 @@ export class AddUserDialogComponent {
   ngOnInit(): void {
 
     this.form = this._fb.group({
-      fullName : ['', Validators.required],
+      firstName : ['', Validators.required],
+      lastName : ['', Validators.required],
       email : ['', Validators.required],
       phone : ['', Validators.required],
       password : ['', this.data.action == 'Add' ?[Validators.required, Validators.minLength(6)] : null],
@@ -46,16 +47,21 @@ export class AddUserDialogComponent {
     })
     if(this.data.action == 'update'){
       this.selectedImagePreview = `${environment.userImagesUrl}/${this.data.image}`;
-      this.form.patchValue({ 
-        fullName : this.data.fullName,
-        email : this.data.email, 
+      this._user.findById(this.data.id).subscribe(
+        res=>{
+        this.form.patchValue({ 
+        firstName : res.data!.firstName,
+        lastName : res.data!.lastName,
+        // email : this.data.email, 
         phone : this.data.phone, 
-        roles : this.data.roles,
-        DateOfBirth : this.data.DateOfBirth,
-        hiringDate : this.data.hiringDate,
+        // roles : this.data.roles,
+        // DateOfBirth : this.data.DateOfBirth,
+        // hiringDate : this.data.hiringDate,
         address : this.data.address,
-        company : this.data.company
+        presentation : res.data!.presentation
       });
+      }
+      )
     }    
   }
 

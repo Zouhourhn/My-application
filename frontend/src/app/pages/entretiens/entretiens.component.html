@@ -3,7 +3,7 @@
 }@else{
 <mat-card class="shadow-none b-radius-30 theme-card">
     <mat-card-header class="d-flex justify-content-between">
-        <mat-card-title>{{ 'My entretiens' | translate}}</mat-card-title>
+        <mat-card-title>{{ title | translate}}</mat-card-title>
         <div class="d-flex justify-content-between align-items-center">
             <button mat-button (click)="fetchEntretiens()" mat-flat-button color="primary" class="m-l-6">{{'Refresh' |
                 translate}}</button>
@@ -69,14 +69,14 @@
                             </mat-icon>
                         </button>
                         <mat-menu #menu="matMenu" class="cardWithShadow" xPosition="before">
-                        @if(currentRole == 'RECRUTEUR' && currentUserId == element.application.offre.recruteur.id ){
+                            @if(currentRole == 'RECRUTEUR' && currentUserId == element.application.offre.recruteur.id ){
                             <button mat-menu-item (click)="update(element.id, element)">
                                 <div class="d-flex align-items-center gap-4">
                                     <i-tabler name="pencil"></i-tabler>
                                     <span class="f-s-14">{{ 'Update' | translate }}</span>
                                 </div>
                             </button>
-                        }
+                            }
                         </mat-menu>
                     </td>
                 </ng-container>

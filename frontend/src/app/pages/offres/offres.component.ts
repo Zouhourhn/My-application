@@ -72,6 +72,9 @@ export class OffresComponent implements OnInit{
         if(this.currentRole.includes('USER')){
           return this._offres.findAll()
         }
+        if(this.currentRole.includes('ADMIN')){
+          return this._offres.findAll()
+        }
         return EMPTY;
       })
     ).subscribe(res=>{

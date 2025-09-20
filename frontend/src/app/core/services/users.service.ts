@@ -227,10 +227,10 @@ export class UserService {
   }    
 
   //========================== new methods
-    fetchUsers(filter : { role : any }){
+    fetchUsers(filter : { roles : string }){
       let url = `${this.baseUrl}?`;
       if(filter){
-        if (filter.role) url += `role=${filter.role}&`;
+        if (filter.roles) url += `roles=${filter.roles}&`;
       }
       return this._http.get<ApiResponse<User[]>>(`${url}`);
     }

@@ -67,8 +67,8 @@ public class ApplicationController {
                 .build();
     }
 
-    @GetMapping("")
-    public ApiResponse findAll(@PathVariable Long id) {
+    @GetMapping
+    public ApiResponse findAll() {
         return ApiResponse.builder()
                 .status(HttpStatus.OK)
                 .message("Applications fetched successfully")

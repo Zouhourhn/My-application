@@ -2,9 +2,6 @@ package com.interviewApp.interviewApp.controller;
 
 import com.interviewApp.interviewApp.dtos.ApiResponse;
 import com.interviewApp.interviewApp.dtos.UpdateProfileRequest;
-import com.interviewApp.interviewApp.dtos.UserDto;
-import com.interviewApp.interviewApp.entities.User;
-import com.interviewApp.interviewApp.repository.UserRepository;
 import com.interviewApp.interviewApp.services.UserService;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -13,8 +10,6 @@ import lombok.Setter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @Setter
@@ -28,12 +23,14 @@ public class UserController {
     private UserService userService;
 
     @GetMapping
-    public ApiResponse  findAll() {
+    public ApiResponse  findAll(
+            @RequestParam String roles
+    ) {
         return ApiResponse.builder()
                 .status(HttpStatus.OK)
                 .message("Users fetched successfully")
                 .code(HttpStatus.OK.value())
-                .data(userService.findAllUsers())
+                .data(userService.findAllUsers(roles))
                 .build();
     }
 
