@@ -40,13 +40,13 @@ export class AddUserDialogComponent {
       password : ['', this.data.action == 'Add' ?[Validators.required, Validators.minLength(6)] : null],
       confirmPassword : ['', this.data.action == 'Add' ? [Validators.required, Validators.minLength(6)] : null],
       roles : ['', [Validators.required, Validators.minLength(1)]],
-      DateOfBirth : ['', Validators.required],
-      hiringDate : ['', Validators.required],
+      // DateOfBirth : ['', Validators.required],
+      // hiringDate : ['', Validators.required],
       address : [''],
-      company : [''],
+      presentation : [''],
     })
     if(this.data.action == 'update'){
-      this.selectedImagePreview = `${environment.userImagesUrl}/${this.data.image}`;
+      // this.selectedImagePreview = `${environment.userImagesUrl}/${this.data.image}`;
       this._user.findById(this.data.id).subscribe(
         res=>{
         this.form.patchValue({ 
@@ -75,16 +75,16 @@ export class AddUserDialogComponent {
       this._message.showErrorMessage('Please provide all fields');
       return;
     }
-    const formData = new FormData;
-    Object.keys(this.form.value).forEach(key => {
-      formData.append(key, this.form.value[key]);
-    });
-    if(this.userImage){
-      formData.append('image', this.userImage);
-    }
+    // const formData = new FormData;
+    // Object.keys(this.form.value).forEach(key => {
+    //   formData.append(key, this.form.value[key]);
+    // });
+    // if(this.userImage){
+    //   formData.append('image', this.userImage);
+    // }
 
     if(this.data.action === 'Add'){
-      this._user.addUser(formData).subscribe(
+      this._user.addUser(this.form.value).subscribe(
         res => {
           this.dialogRef.close({ data : res.data, action :'add' })
           this._message.showSuccessMessage(res.message);
@@ -92,11 +92,13 @@ export class AddUserDialogComponent {
       )
     }else{
       const updates = { 
-        fullName : this.form.value.fullName, 
+        firstName : this.form.value.firstName, 
+        lastName : this.form.value.lastName, 
         phone : this.form.value.phone,
         address : this.form.value.address,
-        company : this.form.value.company,
-        DateOfBirth : this.form.value.DateOfBirth
+        emil : this.form.value.email,
+        presentation : this.form.value.company,
+        // DateOfBirth : this.form.value.DateOfBirth
       };
       this._user.updateUser(this.data._id, updates).subscribe(
         res => {

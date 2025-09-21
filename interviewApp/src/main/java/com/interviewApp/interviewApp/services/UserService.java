@@ -1,6 +1,7 @@
 package com.interviewApp.interviewApp.services;
 
 import com.interviewApp.interviewApp.authentication.RegisterRequest;
+import com.interviewApp.interviewApp.dtos.AddUserRequest;
 import com.interviewApp.interviewApp.dtos.UpdateProfileRequest;
 import com.interviewApp.interviewApp.dtos.UserDto;
 import com.interviewApp.interviewApp.entities.Category;
@@ -107,5 +108,25 @@ public class UserService {
         userAccount.setPassword(passwordEncoder.encode(request.getPassword()));
         userRepository.save(userAccount);
         return userAccount;
+    }
+
+    public List<User> findAllDisabledUsers(String roles) {
+        return userRepository.findAllDisabled(roles);
+    }
+
+    public UserDto create(AddUserRequest request) {
+        User user = new User();
+        user.setFirstName(request.getFirstName());
+        user.setLastName(request.getLastName());
+        user.setEmail(request.getEmail());
+        user.setPassword(passwordEncoder.encode(request.getPassword()));
+        Profile profile = new Profile();
+        profile.setAddress(request.getAddress());
+        profile.setPhone(request.getPhone());
+        profile.setPresentation(request.getPresentation());
+        user.setProfile(profile);
+        user.setRoles("ROLE_" + request.getRoles());
+        userRepository.save(user);
+        return UserDto.fromEntity(user);
     }
 }

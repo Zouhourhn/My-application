@@ -1,5 +1,6 @@
 package com.interviewApp.interviewApp.controller;
 
+import com.interviewApp.interviewApp.dtos.AddUserRequest;
 import com.interviewApp.interviewApp.dtos.ApiResponse;
 import com.interviewApp.interviewApp.dtos.UpdateProfileRequest;
 import com.interviewApp.interviewApp.services.UserService;
@@ -34,6 +35,29 @@ public class UserController {
                 .build();
     }
 
+    @PostMapping
+    public ApiResponse addUser(
+            @RequestBody AddUserRequest request
+    ){
+        return ApiResponse.builder()
+                .status(HttpStatus.OK)
+                .message("Account created successfully")
+                .code(HttpStatus.OK.value())
+                .data(userService.create(request))
+                .build();
+    }
+    @GetMapping("/disabled")
+    public ApiResponse  findAllDisabled(
+            @RequestParam String roles
+    ) {
+        return ApiResponse.builder()
+                .status(HttpStatus.OK)
+                .message("Users fetched successfully")
+                .code(HttpStatus.OK.value())
+                .data(userService.findAllDisabledUsers(roles))
+                .build();
+    }
+
     @GetMapping("/{id}")
     public ApiResponse findById(@PathVariable Long id) {
         return ApiResponse.builder()
@@ -44,7 +68,7 @@ public class UserController {
                 .build();
     }
 
-    @PatchMapping("/{id}")
+    @GetMapping("/{id}/enable")
     public ApiResponse enabeUser(@PathVariable Long id) {
         return ApiResponse.builder()
                 .code(HttpStatus.OK.value())

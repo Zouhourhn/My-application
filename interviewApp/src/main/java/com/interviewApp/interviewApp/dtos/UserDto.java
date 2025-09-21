@@ -20,6 +20,7 @@ public class UserDto {
     private String grade;
     private String company;
     private LocalDateTime createdAt;
+    private boolean enabled;
 
 
 
@@ -33,6 +34,7 @@ public class UserDto {
                 .grade(User.getGrade())
                 .company(User.getCompany())
                 .createdAt(User.getCreatedAt())
+                .enabled(User.isEnabled())
                 .build();
     }
 
@@ -47,6 +49,7 @@ public class UserDto {
         user.setGrade(user.getGrade());
         user.setCompany(user.getCompany());
         user.setCreatedAt(userDto.getCreatedAt());
+        user.setEnabled(userDto.isEnabled());
         return user;
     }
 }

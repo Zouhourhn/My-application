@@ -11,6 +11,8 @@
             </mat-form-field>
             <button mat-button (click)="addUser('Add', {})" mat-flat-button color="primary">{{'Add User' |
                 translate}}</button>
+            <button mat-button (click)="fetchDisabled()" mat-flat-button color="primary">{{'Disabled users' |
+                translate}}</button>
             <button mat-button (click)="fetchUsers()" mat-flat-button color="primary" class="m-l-6">{{'Refresh' |
                 translate}}</button>
         </div>
@@ -53,12 +55,12 @@
                         </ng-container>
         
                         <!-- Weight Column -->
-                        <ng-container matColumnDef="hiringDate">
+                        <ng-container matColumnDef="createdAt">
                             <mat-header-cell *matHeaderCellDef class="f-w-600 mat-subtitle-1 f-s-14">
-                                {{ 'Hiring Date' | translate }}
+                                {{ 'Creation date' | translate }}
                             </mat-header-cell>
                             <mat-cell class="p-16" *matCellDef="let element">
-                                {{ element.hiringDate | date : 'dd/MM/yyyy'}}
+                                {{ element.createdAt | date : 'dd/MM/yyyy'}}
                             </mat-cell>
                         </ng-container>
         
@@ -71,6 +73,20 @@
                                     
                                     <span class="bg-light-{{ element.roles == 'ADMIN' ? 'primary' : 'error' }} text-{{ element.roles == 'ADMIN' ? 'primary' : 'error' }} rounded f-w-600 p-6 p-y-2 f-s-12">
                                         {{ element.roles }}
+                                    </span>
+                                    
+                                </div>
+                            </mat-cell>
+                        </ng-container>
+                        <ng-container matColumnDef="enabled">
+                            <mat-header-cell *matHeaderCellDef class="f-w-600 mat-subtitle-1 f-s-14">
+                                {{ 'Status' | translate }}
+                            </mat-header-cell>
+                            <mat-cell class="p-16" *matCellDef="let element">
+                                <div class="d-flex gap-8" style="flex-wrap: wrap;">
+                                    
+                                    <span class="bg-light-{{ element.enabled ? 'success' : 'error' }} text-{{ element.enabled ? 'success' : 'error' }} rounded f-w-600 p-6 p-y-2 f-s-12">
+                                        {{ element.enabled ? 'Enabled' : 'Disabled' }}
                                     </span>
                                     
                                 </div>
@@ -103,20 +119,12 @@
                                             <span class="f-s-14">{{ 'Update' | translate }}</span>
                                         </div>
                                     </button>
-                                    <button mat-menu-item (click)="delete(element.id)">
+                                    <button mat-menu-item (click)="enableUser(element.id)">
                                         <div class="d-flex align-items-center gap-4">
-                                            <i-tabler name="trash"></i-tabler>
+                                            <i-tabler name="user-off"></i-tabler>
                                             <span class="f-s-14">{{ 'Disable' | translate }}</span>
                                         </div>
                                     </button>
-                                    @if(showEnableButton){
-                                    <button mat-menu-item (click)="enableUser(element.id)">
-                                        <div class="d-flex align-items-center gap-4">
-                                            <i-tabler name="check"></i-tabler>
-                                            <span class="f-s-14">{{ 'Enable' | translate }}</span>
-                                        </div>
-                                    </button>
-                                    }
                                     @if(role == "Admin"){
                                     <button mat-menu-item (click)="changeRole(element)">
                                         <div class="d-flex align-items-center gap-4">

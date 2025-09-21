@@ -48,15 +48,7 @@ export class UserService {
   }
 
   addUser(data : any) {
-    return this._http.post<ApiResponse<User>>(`${this.baseUrl}`, data).pipe(
-      map(res=>({
-        ...res,
-        data : {
-          ...res.data,
-          image : `${environment.userImagesUrl}/${res.data!.image}`
-        }
-      }))
-    );
+    return this._http.post<ApiResponse<User>>(`${this.baseUrl}`, data);
   }
 
   fetchUsersOverview(){
@@ -123,27 +115,27 @@ export class UserService {
     return this._http.patch<{ message : string }>(`${this.baseUrl}/changePwd`, data);
   }
   enableUser(id : string){
-    return this._http.patch<ApiResponse<User>>(`${this.baseUrl}/${id}/enable`, {}).pipe(
-      map(res=>({
-        message : res.message,
-        data : {
-          ...res.data,
-          image : `${environment.userImagesUrl}/${res.data!.image}`
-        } as User
-      }))
-    );
+    return this._http.get<ApiResponse<User>>(`${this.baseUrl}/${id}/enable`);
   }
   getallUsers(){
-    return this._http.get<ApiResponse<User[]>>(`${this.baseUrl}/getall`).pipe(
-      map(res => res.data!.map((user : any) => ({ ...user, image: `${environment.userImagesUrl}/${user.image}` })))
-    );
+    return this._http.get<ApiResponse<User[]>>(`${this.baseUrl}/getall`);
   }
-  findAll(filter? : { id? : string, roles? : string[], enabled? : boolean }){
+  fetchDisabled(filter? : { id? : string, roles? : string }){
+    let url = `${this.baseUrl}/disabled?`;
+    if(filter){
+      if (filter.id) url += `id=${filter.id}&`;
+      if (filter.roles) url += `roles=${filter.roles}&`;
+    }
+    return this._http.get<ApiResponse<User[]>>(`${url}`)
+  }
+  disableUser(id : string){
+    return this._http.get<ApiResponse<User>>(`${this.baseUrl}/${id}//enable`)
+  }
+  findAll(filter? : { id? : string, roles? : string[] }){
     let url = `${this.baseUrl}?`;
     if(filter){
       if (filter.id) url += `id=${filter.id}&`;
       if (filter.roles) url += `roles=${filter.roles.join('-')}&`;
-      if (filter.enabled) url += `enabled=${filter.enabled}&`;
     }
 
     return this._http.get<ApiResponse<{ users :  User[], total : number}>>(`${url}`).pipe(
@@ -227,7 +219,7 @@ export class UserService {
   }    
 
   //========================== new methods
-    fetchUsers(filter : { roles : string }){
+    fetchUsers(filter : { roles : string}){
       let url = `${this.baseUrl}?`;
       if(filter){
         if (filter.roles) url += `roles=${filter.roles}&`;

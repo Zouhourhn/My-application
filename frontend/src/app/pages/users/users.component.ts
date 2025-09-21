@@ -38,7 +38,7 @@ export class UsersComponent implements OnInit, AfterViewInit{
   ){}
 
   imagesUrl = environment.userImagesUrl;
-  displayedColumns: string[] = ['name','email', 'hiringDate', 'roles', 'actions'];
+  displayedColumns: string[] = ['name','email','enabled', 'createdAt', 'roles', 'actions'];
   users : User[] = [];
   filteredUsers : User[] = [];
   dataSource : MatTableDataSource<User> = new MatTableDataSource<User>();
@@ -77,7 +77,7 @@ export class UsersComponent implements OnInit, AfterViewInit{
           this.filteredUsers = this.users;
         }
         if(result.action == 'update'){
-          const index = this.users.findIndex(e => e.id === obj._id)
+          const index = this.users.findIndex(e => e.id === obj.id)
           this.users[index] = result.data;
           this.filteredUsers = [...this.users];
         }
@@ -86,17 +86,34 @@ export class UsersComponent implements OnInit, AfterViewInit{
     });
   }
 
+  fetchDisabled(){
+    console.log("invoked in users")
+    this.loading = true;
+    this._route.data.pipe(
+      take(1),
+      switchMap(data => {
+        this.role = data['role']
+        if(this.role){
+          return this._users.fetchDisabled({ roles : data['searchedRole'] })
+        }
+        return EMPTY;
+      })
+    ).subscribe(
+      res => {
+        this.tableTitle = 'Disabled users';
+        this.users = res.data!;
+        this.filteredUsers = this.users;
+        this.refreshMatTable(this.filteredUsers);
+        this.loading = false;
+      }
+    )    
+  }
   fetchUsers(){
     this.loading = true;
     this._route.data.pipe(
       take(1),
       switchMap(data => {
         this.role = data['role']
-        // if(data['enabled'] && data['page'] === 'signuprequests' ){
-        //   this.showDetailsButton = false;
-        //   this.showEnableButton = true;
-        //   return this._users.findAll({ enabled : data['enabled']})
-        // }
         if(this.role){
           return this._users.fetchUsers({ roles : data['searchedRole'] })
         }
@@ -104,6 +121,7 @@ export class UsersComponent implements OnInit, AfterViewInit{
       })
     ).subscribe(
       res => {
+        this.tableTitle = "All users"
         this.users = res.data!;
         this.filteredUsers = this.users;
         this.refreshMatTable(this.filteredUsers);
@@ -112,6 +130,17 @@ export class UsersComponent implements OnInit, AfterViewInit{
     )    
   }
 
+  disableUser(id : string){[
+    this._users.disableUser(id).subscribe(
+      res=>{
+        const index = this.users.findIndex(u => u.id == id);
+        this.users[index] = res.data!;
+        this.users = [...this.users];
+        this.filteredUsers = this.users;
+        this.refreshMatTable(this.filteredUsers);
+      }
+    )
+  ]}
   delete(id : string){
     const dialogRef = this.dialog.open(ConfirmDeleteDialogComponent, { data : id });
       dialogRef.afterClosed().subscribe((result) => {

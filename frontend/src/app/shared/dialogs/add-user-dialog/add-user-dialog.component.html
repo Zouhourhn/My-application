@@ -3,7 +3,7 @@
 <mat-dialog-content style="max-width: 700px">
     <form class="m-t-30" [formGroup]="form" (ngSubmit)="submit()">
         <!-- image upload -->
-        @if(data.action == 'Add'){
+        <!-- @if(data.action == 'Add'){
         <div class="d-flex align-items-center m-b-16">
             @if(selectedImagePreview){
             <img class="mat-card-avatar" [src]="selectedImagePreview" class="rounded-circle" width="70"
@@ -13,7 +13,7 @@
                 <input type="file" (change)="selectFile($event)" />
             </button>
         </div>
-        }
+        } -->
 
         <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">{{ 'First Name' | translate }}</mat-label>
         <mat-form-field appearance="outline" class="w-100" color="primary">
@@ -29,6 +29,7 @@
             }
         </mat-form-field>
 
+        <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">{{ 'Last Name' | translate }}</mat-label>
         <mat-form-field appearance="outline" class="w-100" color="primary">
             <input matInput formControlName="lastName" />
             @if(f['lastName'].touched && f['lastName'].invalid){
@@ -75,8 +76,8 @@
             <div class="col-sm-12 col-md-6">
                 <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">{{ 'Roles' | translate }}</mat-label>
                 <mat-form-field appearance="outline" class="w-100">
-                    <mat-select formControlName="roles" multiple>
-                        @for(role of ['Admin', 'Engineer', 'Team Leader', 'Client']; track role){
+                    <mat-select formControlName="roles">
+                        @for(role of ['RECRUTEUR', 'ADMIN', 'USER']; track role){
                         <mat-option [value]="role">{{ role }}</mat-option>
                         }
                     </mat-select>
@@ -95,7 +96,7 @@
 
         <div class="row">
             <!-- birthday -->
-            <div class="col-md-6 col-sm-12">
+            <!-- <div class="col-md-6 col-sm-12">
                 <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">{{ 'Birth Date' | translate
                     }}</mat-label>
                 <mat-form-field appearance="outline" class="w-100">
@@ -112,9 +113,9 @@
                     </mat-hint>
                     }
                 </mat-form-field>
-            </div>
+            </div> -->
             <!-- hiring date -->
-            <div class="col-md-6 col-sm-12">
+            <!-- <div class="col-md-6 col-sm-12">
                 <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">{{ 'Hiring Date' | translate
                     }}</mat-label>
                 <mat-form-field appearance="outline" class="w-100">
@@ -122,7 +123,7 @@
                     <mat-datepicker-toggle matIconSuffix [for]="birthpicker2"></mat-datepicker-toggle>
                     <mat-datepicker #birthpicker2></mat-datepicker>
                 </mat-form-field>
-            </div>
+            </div> -->
         </div>
 
         <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">{{ 'Address' | translate }}</mat-label>
@@ -180,21 +181,35 @@
         </div>
         }
 
-        @if(f['roles'].value.includes('Client')){
-            <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">{{ 'Company' | translate }}</mat-label>
+        <!-- @if(f['roles'].value.includes('Client')){
+            <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">{{ 'Presentation' | translate }}</mat-label>
             <mat-form-field appearance="outline" class="w-100" color="primary">
-                <input matInput formControlName="company" />
-                @if(f['company'].touched && f['company'].invalid){
+                <input matInput formControlName="presentation" />
+                @if(f['presentation'].touched && f['presentation'].invalid){
                 <mat-hint class="m-b-16 error-msg">
-                    @if(f['company'].errors && f['company'].errors['required']){
+                    @if(f['presentation'].errors && f['presentation'].errors['required']){
                     <div class="text-error">
-                        {{ 'Company is required' | translate }}
+                        {{ 'Presentation is required' | translate }}
                     </div>
                     }
                 </mat-hint>
                 }
             </mat-form-field>
-        }
+        } -->
+
+        <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">{{ 'Presentation' | translate }}</mat-label>
+        <mat-form-field appearance="outline" class="w-100" color="primary">
+            <input matInput formControlName="presentation" />
+            @if(f['presentation'].touched && f['presentation'].invalid){
+            <mat-hint class="m-b-16 error-msg">
+                @if(f['presentation'].errors && f['presentation'].errors['required']){
+                <div class="text-error">
+                    {{ 'Presentation is required' | translate }}
+                </div>
+                }
+            </mat-hint>
+            }
+        </mat-form-field>
 
         <button mat-flat-button color="primary" class="w-100" [disabled]="!form.valid">
             {{ 'Submit' | translate }}

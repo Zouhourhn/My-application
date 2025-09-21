@@ -19,5 +19,6 @@ export interface User {
     presentation? : string,
     company : string;
     grade : string;
-    createdAt : Date
+    createdAt : Date;
+    enabled : boolean
 }
