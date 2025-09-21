@@ -1,25 +1,25 @@
 package com.interviewApp.interviewApp.socket;
 
 import org.springframework.context.annotation.Configuration;
-import org.springframework.web.socket.config.annotation.EnableWebSocket;
-import org.springframework.web.socket.config.annotation.WebSocketConfigurer;
-import org.springframework.web.socket.config.annotation.WebSocketHandlerRegistry;
+import org.springframework.messaging.simp.config.MessageBrokerRegistry;
+import org.springframework.web.socket.config.annotation.*;
 
 // web socket connections is handled
 // by this class
 @Configuration
-@EnableWebSocket
-public class WebSocketConfig
-        implements WebSocketConfigurer {
+@EnableWebSocketMessageBroker
+public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
-    // Overriding a method which register the socket
-    // handlers into a Registry
     @Override
-    public void registerWebSocketHandlers(
-            WebSocketHandlerRegistry webSocketHandlerRegistry)
-    {
-        webSocketHandlerRegistry
-                .addHandler(new SocketConnectionHandler(),"/hello")
-                .setAllowedOrigins("*");
+    public void registerStompEndpoints(StompEndpointRegistry registry) {
+        registry.addEndpoint("/ws")              // endpoint path
+                .setAllowedOriginPatterns("*")  // allow cross-origin, restrict in prod
+                .withSockJS();                  // fallback for browsers without WebSocket
+    }
+
+    @Override
+    public void configureMessageBroker(MessageBrokerRegistry registry) {
+        registry.setApplicationDestinationPrefixes("/app"); // client → server
+        registry.enableSimpleBroker("/topic");             // server → client
     }
 }

@@ -1,12 +1,15 @@
 package com.interviewApp.interviewApp.socket;
 
+import org.springframework.messaging.handler.annotation.MessageMapping;
+import org.springframework.messaging.handler.annotation.SendTo;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller
 public class MessageSocketController {
 
-    @GetMapping("/hello")
+    // Messages sent from client to /app/hello
+    @MessageMapping("/hello")
+    @SendTo("/topic/greetings")
     public String index() {
         return "hello from socket";
     }

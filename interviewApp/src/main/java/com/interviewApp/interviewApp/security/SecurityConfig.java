@@ -37,6 +37,7 @@ public class SecurityConfig {
         http.csrf(csrf -> csrf.disable());
         http.authorizeHttpRequests(authz -> {
                     authz.requestMatchers("/api/v1/auth/**",
+                                    "/ws/**",
                                     "/api/v1/category/**").permitAll()
                             .anyRequest().authenticated();
                 }
