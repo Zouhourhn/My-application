@@ -97,6 +97,44 @@ public class InitDbService {
             System.out.println("User email : user@mail.com");
             System.out.println("User password : password");
         }
+        if(userRepository.findByEmail("ala@mail.com") == null){
+            User user = new User();
+            user.setFirstName("ala");
+            user.setLastName("ala");
+            user.setEmail("ala@mail.com");
+            user.setPassword(passwordEncoder.encode("password"));
+            user.setRoles("ROLE_USER");
+            user.setEnabled(true);
+            Profile profile = new Profile();
+            profile.setPresentation("User");
+            profile.setImage("User");
+            profile.setPhone("9999999");
+            profile.setAddress("User address");
+            user.setProfile(profile);
+            userRepository.save(user);
+            System.out.println("User Account initialized successfully ...");
+            System.out.println("User email : uala@mail.com");
+            System.out.println("User password : password");
+        }
+        if(userRepository.findByEmail("john@mail.com") == null){
+            User user = new User();
+            user.setFirstName("jonh");
+            user.setLastName("doe");
+            user.setEmail("john@mail.com");
+            user.setPassword(passwordEncoder.encode("password"));
+            user.setRoles("ROLE_USER");
+            user.setEnabled(true);
+            Profile profile = new Profile();
+            profile.setPresentation("User");
+            profile.setImage("User");
+            profile.setPhone("9999999");
+            profile.setAddress("User address");
+            user.setProfile(profile);
+            userRepository.save(user);
+            System.out.println("User Account initialized successfully ...");
+            System.out.println("User email : john@mail.com");
+            System.out.println("User password : password");
+        }
     }
     public void initRecruteurAccount(){
         if(userRepository.findByEmail("recruteur@mail.com") == null){

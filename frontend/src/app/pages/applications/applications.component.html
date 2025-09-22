@@ -69,14 +69,14 @@
                         <span class="f-s-14">{{ 'Details' | translate }}</span>
                         </div>
                     </button>
-                    <!-- @if(currentRole[0] == 'RECRUTEUR'){
-                    <button mat-menu-item (click)="addOffre(element)">
+                    @if(currentRole[0] == 'RECRUTEUR' || currentRole[0] == 'USER'){
+                    <button mat-menu-item (click)="goToChat(element)">
                         <div class="d-flex align-items-center gap-4">
-                        <i-tabler name="pencil"></i-tabler>
-                        <span class="f-s-14">{{ 'Update' | translate }}</span>
+                        <i-tabler name="message"></i-tabler>
+                        <span class="f-s-14">{{ 'Chat' | translate }}</span>
                         </div>
                     </button>
-                    } -->
+                    }
                     @if(currentRole[0] == 'RECRUTEUR'){
                         <button mat-menu-item (click)="approveApplication(element.id)">
                             <div class="d-flex align-items-center gap-4">

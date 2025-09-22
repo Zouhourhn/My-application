@@ -9,6 +9,7 @@ import { LeaderGuard } from './core/guards/leader.guard';
 import { ClientGuard } from './core/guards/client.guard';
 import { UserGuard } from './core/guards/user.guard';
 import { RecruteurGuard } from './core/guards/recruteur.guard';
+import { AppChatComponent } from './pages/chat/chat.component';
 
 export const routes: Routes = [
   {
@@ -96,6 +97,17 @@ export const routes: Routes = [
               ),
           },
         ],
+      },
+      {
+        path: 'chat',
+        component: AppChatComponent,
+        data: {
+          title: 'Chat',
+          urls: [
+            { title: 'Dashboard', url: '/dashboards/dashboard1' },
+            { title: 'Chat' },
+          ],
+        },
       },
       {
         path: 'leader',

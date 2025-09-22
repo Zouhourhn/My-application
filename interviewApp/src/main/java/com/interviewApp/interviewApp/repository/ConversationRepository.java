@@ -14,4 +14,13 @@ public interface ConversationRepository extends JpaRepository<Conversation,Long>
 
     @Query("SELECT c FROM Conversation c JOIN c.participants u WHERE u.id = :userId")
     List<Conversation> findAllByUserId(@Param("userId") Long userId);
+
+    @Query(""" 
+    SELECT c
+    FROM Conversation c
+    WHERE :user1Id IN (SELECT u.id FROM c.participants u)
+      AND :user2Id IN (SELECT u.id FROM c.participants u)
+    """)
+    List<Conversation> findByUsers(@Param("user1Id") Long user1Id,
+                                   @Param("user2Id") Long user2Id);
 }

@@ -8,6 +8,7 @@ import lombok.*;
 @Getter
 @Setter
 public class NewMessageRequest {
-    private Long sender;
+    private Long senderId;
+    private Long conversationId;
     private String content;
 }

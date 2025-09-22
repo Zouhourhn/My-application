@@ -19,6 +19,7 @@ public class MessageDto {
 
     public static MessageDto fromEntity(Message message) {
         return MessageDto.builder()
+                .id(message.getId())
                 .sender(UserDto.fromEntity(message.getSender()))
                 .content(message.getContent())
                 .createdAt(message.getCreatedAt())

@@ -26,7 +26,7 @@ public class MessageService {
     public MessageDto save(NewMessageRequest request) {
         Message message = new Message();
         message.setContent(request.getContent());
-        User user = userRepository.findById(request.getSender()).orElseThrow(()->new EntityNotFoundException("User not found"));
+        User user = userRepository.findById(request.getSenderId()).orElseThrow(()->new EntityNotFoundException("User not found"));
         message.setSender(user);
         messageRepository.save(message);
         return MessageDto.fromEntity(message);
@@ -40,5 +40,9 @@ public class MessageService {
 
     public List<MessageDto> findByConversation(Long conversationId) {
         return messageRepository.findByConversationIdOrderByTimestampAsc(conversationId).stream().map(MessageDto::fromEntity).toList();
+    }
+
+    public List<Message> findByConversationEntity(Long conversationId) {
+        return messageRepository.findByConversationIdOrderByTimestampAsc(conversationId);
     }
 }

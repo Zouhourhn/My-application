@@ -72,6 +72,12 @@ export const navItems: NavItem[] = [
     route: '/recruteur/entretiens',
     roles : ['RECRUTEUR'],
   },
+  {
+    displayName: 'Chat',
+    iconName: 'message',
+    route: '/chat',
+    roles : ['ALL'],
+  },
   //======= user tabs ========
   {
     displayName: 'Dashboard',

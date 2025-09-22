@@ -1,6 +1,7 @@
 package com.interviewApp.interviewApp.controller;
 
 import com.interviewApp.interviewApp.dtos.ApiResponse;
+import com.interviewApp.interviewApp.dtos.NewMessageRequest;
 import com.interviewApp.interviewApp.entities.ConversationDto;
 import com.interviewApp.interviewApp.repository.ConversationRepository;
 import com.interviewApp.interviewApp.services.ConversationService;
@@ -29,10 +30,30 @@ public class ConversationController {
                 .build();
     }
 
+    @PostMapping("/messages/new")
+    public ApiResponse findById(@RequestBody NewMessageRequest request) {
+        return ApiResponse.builder()
+                .data(conversationService.sendMessage(request))
+                .status(HttpStatus.OK)
+                .code(HttpStatus.OK.value())
+                .message("Message sent successfully")
+                .build();
+    }
+
     @GetMapping("/user/{userId}")
     public ApiResponse findByUser(@PathVariable Long userId) {
         return ApiResponse.builder()
                 .data(conversationService.findByUser(userId))
+                .status(HttpStatus.OK)
+                .code(HttpStatus.OK.value())
+                .message("Conversation retrieved successfully")
+                .build();
+    }
+
+    @GetMapping("/users/{user1Id}/{user2Id}")
+    public ApiResponse findByUsers(@PathVariable Long user1Id, @PathVariable Long user2Id) {
+        return ApiResponse.builder()
+                .data(conversationService.findByUsers(user1Id, user2Id))
                 .status(HttpStatus.OK)
                 .code(HttpStatus.OK.value())
                 .message("Conversation retrieved successfully")

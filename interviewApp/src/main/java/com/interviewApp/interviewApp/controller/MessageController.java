@@ -34,4 +34,14 @@ public class MessageController {
                 .message("Message deleted successfully")
                 .build();
     }
+
+    @DeleteMapping("/conversation/{conversationId}")
+    public ApiResponse findByConversation(@PathVariable Long conversationId){
+        return ApiResponse.builder()
+                .data(messageService.findByConversation(conversationId))
+                .status(HttpStatus.OK)
+                .code(HttpStatus.OK.value())
+                .message("Message retrieved successfully")
+                .build();
+    }
 }

@@ -2,6 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material/table';
+import { Router } from '@angular/router';
 import { EMPTY, switchMap, tap } from 'rxjs';
 import { EmptyDataComponent } from 'src/app/components/empty-data/empty-data.component';
 import { Application } from 'src/app/core/models/application.model';
@@ -35,6 +36,7 @@ export class ApplicationsComponent implements OnInit{
     private _application : ApplicationService,
     public dialog: MatDialog,
     private _message : MessageService,
+    private _router : Router
   ){}
 
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator = Object.create(null);
@@ -83,6 +85,12 @@ export class ApplicationsComponent implements OnInit{
       this.applications = res.data!;
       this.filteredApplications = res.data!;
       this.refreshMatTable(this.filteredApplications);
+    })
+  }
+
+  goToChat(application : Application){
+    this._router.navigate(['chat'], {
+      queryParams: { user: application.user.id } 
     })
   }
 

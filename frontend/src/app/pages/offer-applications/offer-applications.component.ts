@@ -2,7 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material/table';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { EMPTY, map, switchMap, tap } from 'rxjs';
 import { EmptyDataComponent } from 'src/app/components/empty-data/empty-data.component';
 import { Application } from 'src/app/core/models/application.model';
@@ -34,13 +34,14 @@ export class OfferApplicationsComponent implements OnInit{
     private _application : ApplicationService,
     public dialog: MatDialog,
     private _message : MessageService,
-    private _route : ActivatedRoute
+    private _route : ActivatedRoute,
+    private _router : Router
   ){}
 
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator = Object.create(null);
 
   showEditButton : boolean;
-  currentRole : string[] | any;
+  currentRole : string | any;
   applications : Application[] = [];
   filteredApplications : Application[] = [];
   displayedColumns: string[] = ['user', 'date','status','recruteur', 'actions'];
@@ -52,7 +53,8 @@ export class OfferApplicationsComponent implements OnInit{
   ngOnInit(): void {
     this._auth.authenticatedUser$.pipe(
       tap(user =>{
-        this.currentRole = user?.roles[0]
+        this.currentRole = user?.roles[0];
+        console.log(this.currentRole)
       })
     ).subscribe();
     this.fetchApplications();
@@ -111,6 +113,11 @@ export class OfferApplicationsComponent implements OnInit{
         })
   }
 
+  goToChat(application : Application){
+      this._router.navigate(['chat'], {
+        queryParams: { user: application.user.id } 
+      })
+    }
   refreshMatTable(data : Application[]){
       this.dataSource = new MatTableDataSource<Application>(data);
       this.dataSource.paginator = this.paginator;
