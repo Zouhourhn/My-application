@@ -109,5 +109,11 @@ export const navItems: NavItem[] = [
     route: '/user/entretiens',
     roles : ['USER'],
   },
+  {
+    displayName: 'Reclamations',
+    iconName: 'alert-square-rounded',
+    route: '/reclamations',
+    roles : ['ALL'],
+  },
   
 ]

@@ -58,6 +58,9 @@ public class User implements UserDetails {
     @ManyToMany(mappedBy = "participants")
     private List<Conversation> conversations;
 
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Reclamation> reclamations;
+
     @Override
     public String getUsername() {
         return email;

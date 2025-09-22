@@ -54,7 +54,6 @@ export class OfferApplicationsComponent implements OnInit{
     this._auth.authenticatedUser$.pipe(
       tap(user =>{
         this.currentRole = user?.roles[0];
-        console.log(this.currentRole)
       })
     ).subscribe();
     this.fetchApplications();
@@ -86,8 +85,7 @@ export class OfferApplicationsComponent implements OnInit{
     const dialogRef = this.dialog.open(CreateEntretienDialog, { data : { id }, width : '700px' });
       dialogRef.afterClosed().subscribe((result) => {
         if(result && result.data){
-          console.log(result.data)
-          const index = this.applications.findIndex(a=>a.id == result.applicationId);
+          const index = this.applications.findIndex(a=>a.id == result.data.id);
           this.applications[index] = result.data;
           this.applications = [...this.applications];
           this.filteredApplications = this.applications;

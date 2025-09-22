@@ -42,7 +42,7 @@ export class ApplicationsComponent implements OnInit{
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator = Object.create(null);
 
   showEditButton : boolean;
-  currentRole : string[] | any;
+  currentRole : string | any;
   applications : Application[] = [];
   filteredApplications : Application[] = [];
   displayedColumns: string[] = ['user', 'date','status','recruteur', 'actions'];
@@ -64,7 +64,7 @@ export class ApplicationsComponent implements OnInit{
   fetchApplications(){
     this._auth.authenticatedUser$.pipe(
       tap(user => {
-        this.currentRole = user?.roles;
+        this.currentRole = user?.roles[0];
         this.currentUserId = user!.id;
         if(this.currentRole == 'USER') this.title = 'My Applications';
       }),
@@ -123,16 +123,14 @@ export class ApplicationsComponent implements OnInit{
   approveApplication(id : string){
     const dialogRef = this.dialog.open(CreateEntretienDialog, { data : { id }, width : '700px' });
       dialogRef.afterClosed().subscribe((result) => {
-        //   if(!result || !result.event) return;
-        //   if(result.event.answer == false) return;
-        //   this._offres.delete(id).subscribe(
-        //     res=>{
-        //       this._message.showSuccessMessage(res.message);
-        //       this.offres = this.offres.filter(c => c.id != id);
-        //       this.filteredOffres = this.offres;
-        //       this.refreshMatTable(this.filteredOffres);
-        //     }
-        // )
+        if(result && result.data){
+            console.log(result.data)
+            const index = this.applications.findIndex(a=>a.id == result.applicationId);
+            this.applications[index] = result.data;
+            this.applications = [...this.applications];
+            this.filteredApplications = this.applications;
+            this.refreshMatTable(this.filteredApplications);
+        }
       })
   }
   declineApplication(id : string){

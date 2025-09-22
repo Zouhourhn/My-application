@@ -10,6 +10,7 @@ import { ClientGuard } from './core/guards/client.guard';
 import { UserGuard } from './core/guards/user.guard';
 import { RecruteurGuard } from './core/guards/recruteur.guard';
 import { AppChatComponent } from './pages/chat/chat.component';
+import { ReclamsComponent } from './pages/reclams/reclams.component';
 
 export const routes: Routes = [
   {
@@ -108,6 +109,10 @@ export const routes: Routes = [
             { title: 'Chat' },
           ],
         },
+      },
+      {
+        path: 'reclamations',
+        component: ReclamsComponent,
       },
       {
         path: 'leader',
