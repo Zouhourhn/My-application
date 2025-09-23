@@ -125,6 +125,15 @@ export class AppChatComponent implements OnInit{
     })
   }
 
+  getLastMessageOfConversation(c : Conversation){
+    if(c.messages && c.messages.length > 0){
+      return [...c.messages]
+        .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime())[0]
+        .createdAt;
+    }
+    return null
+  }
+
   getConversationPartner(c : Conversation){
     const u = c.participants.filter(p => p.id != this.currentUserId)[0];
     return u.firstName + " " + u.lastName;

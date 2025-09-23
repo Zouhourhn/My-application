@@ -32,18 +32,27 @@ public class ReclamationService {
     public ReclamationDto create(AddReclamationRequest request){
         Reclamation reclamation = new Reclamation();
         reclamation.setContent(request.getContent());
+        reclamation.setType(request.getType());
+        reclamation.setStatus("Pending");
+        reclamation.setTitle(request.getTitle());
         reclamation.setUser(userService.findUserDtoById(request.getUserId()));
         return ReclamationDto.fromEntity(reclamationRepository.save(reclamation));
     }
 
     public ReclamationDto delete(Long id){
         Reclamation reclamation = reclamationRepository.findById(id).orElseThrow(()->new InvalidEntityException("Reclamation not found"));
+        reclamationRepository.delete(reclamation);
         return ReclamationDto.fromEntity(reclamation);
     }
 
+    public ReclamationDto findById(Long id){
+        Reclamation reclamation = reclamationRepository.findById(id).orElseThrow(()->new InvalidEntityException("Reclamation not found"));
+        return ReclamationDto.fromEntity(reclamation);
+    }
     public ReclamationDto update(Long id, AddReclamationRequest request){
         Reclamation reclamation = reclamationRepository.findById(id).orElseThrow(()->new InvalidEntityException("Reclamation not found"));
         reclamation.setContent(request.getContent());
+        reclamation.setTitle(request.getTitle());
         reclamation.setType(request.getType());
         return ReclamationDto.fromEntity(reclamationRepository.save(reclamation));
     }

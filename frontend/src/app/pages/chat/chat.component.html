@@ -10,7 +10,9 @@
       (close)="sidePanelOpened = false">
       <ng-scrollbar class="position-relative" style="height: 100%">
         <div class="d-flex align-items-center p-24">
-          <img src="assets/images/profile/user-1.jpg" class="rounded-circle" width="54" />
+          @if(selectedUser){
+            <img src="assets/images/profile/user-1.jpg" class="rounded-circle" width="54" />
+          }
 
           <div class="m-l-16">
             <h4 class="mat-subtitle-1 f-s-16 f-w-600">{{ selectedUser?.firstName }} {{ selectedUser?.lastName }}</h4>
@@ -53,9 +55,9 @@
               <img src="/assets/images/profile/user-1.jpg" alt="" width="42" class="rounded-circle" />
               <div class="m-l-16">
                 <h3 class="f-w-600 mat-subtitle-1 f-s-16 lh-sm">
-                  {{ c.title }}
+                  {{ getConversationPartner(c) }}
                 </h3>
-                <p class="f-s-14 m-t-4 m-b-0">{{ getConversationPartner(c) }}</p>
+                <p class="f-s-14 m-t-4 m-b-0">{{ getLastMessageOfConversation(c) | date : 'dd/MM/yyyy HH:mm' }}</p>
               </div>
             </div>
           </mat-list-item>
@@ -104,7 +106,7 @@
                 }}</span>
             </div>
             <p class="chat-date text-muted mat-h5 f-s-12 m-t-5 m-b-0">
-              {{ c.createdAt | date : "dd/MM/yyyy" }}
+              {{ c.createdAt | date : "dd/MM/yyyy HH:mm" }}
             </p>
           </div>
         </div>
@@ -116,7 +118,7 @@
               {{ c.content }}
             </div>
             <p class="chat-date text-muted mat-h5 m-0">
-              {{ c.createdAt | date }}
+              {{ c.createdAt | date : "dd/MM/yyyy HH:mm" }}
             </p>
           </div>
         </div>

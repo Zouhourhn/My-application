@@ -6,5 +6,6 @@ export interface Reclam {
     type : string;
     status : string;
     createdAt : Date;
-    content : string
+    content : string,
+    title : string
 }

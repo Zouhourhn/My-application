@@ -72,12 +72,6 @@ export const navItems: NavItem[] = [
     route: '/recruteur/entretiens',
     roles : ['RECRUTEUR'],
   },
-  {
-    displayName: 'Chat',
-    iconName: 'message',
-    route: '/chat',
-    roles : ['ALL'],
-  },
   //======= user tabs ========
   {
     displayName: 'Dashboard',
@@ -113,6 +107,12 @@ export const navItems: NavItem[] = [
     displayName: 'Reclamations',
     iconName: 'alert-square-rounded',
     route: '/reclamations',
+    roles : ['ALL'],
+  },
+  {
+    displayName: 'Chat',
+    iconName: 'message',
+    route: '/chat',
     roles : ['ALL'],
   },
   

@@ -12,6 +12,7 @@ import java.time.LocalDateTime;
 public class ReclamationDto {
     private Long id;
     private String content;
+    private String title;
     private UserDto user;
     private LocalDateTime createdAt;
     private String type;
@@ -26,6 +27,7 @@ public class ReclamationDto {
                 .createdAt(reclamation.getCreatedAt())
                 .type(reclamation.getType())
                 .status(reclamation.getStatus())
+                .title(reclamation.getTitle())
                 .build();
     }
 }

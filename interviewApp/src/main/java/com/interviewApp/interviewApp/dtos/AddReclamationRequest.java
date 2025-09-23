@@ -12,5 +12,6 @@ import lombok.Setter;
 public class AddReclamationRequest {
     private Long userId;
     private String content;
+    private String title;
     private String type;
 }

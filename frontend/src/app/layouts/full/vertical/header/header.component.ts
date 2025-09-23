@@ -19,13 +19,15 @@ import { NgScrollbarModule } from 'ngx-scrollbar';
 import { AuthService } from 'src/app/core/services/auth.service';
 import { environment } from 'src/environments/environment.development';
 import { AuthResponse } from 'src/app/core/models/auth-response.model';
-import { EMPTY, Observable, switchMap, take } from 'rxjs';
+import { EMPTY, map, Observable, switchMap, take } from 'rxjs';
 import { UserService } from 'src/app/core/services/users.service';
 import { SocketService } from 'src/app/core/services/socket.service';
 import { NotificationsData, NotificationService } from 'src/app/core/services/notification.service';
 import { Notification } from 'src/app/core/models/notification.model';
 import { SharedModule } from 'src/app/shared/shared/shared.module';
 import { MessageService } from 'src/app/core/services/message.service';
+import { ConversationService } from 'src/app/core/services/conversation.service';
+import { Conversation } from 'src/app/core/models/conversation.model';
 
 interface notifications {
   id: number;
@@ -99,6 +101,7 @@ export class HeaderComponent implements OnInit{
     private _auth: AuthService,
     private _user: UserService,
     private _router: Router,
+    private _conversation : ConversationService,
     // private _socketService : SocketService,
     private _notificationService : NotificationService,
     private _messageService : MessageService,
@@ -119,6 +122,7 @@ export class HeaderComponent implements OnInit{
   serverNotifications : NotificationsData;
   notifications$ = this._notificationService.notifications$;
   loading$ = this._notificationService.loading$;
+  conversations : Conversation[] = [];
 
   authenticatedUser$ = this._auth.authenticatedUser$;
   currentUser : AuthResponse | null = null;
@@ -140,7 +144,7 @@ export class HeaderComponent implements OnInit{
     this.authenticatedUser$.subscribe(
       user => {
         if(user){
-          this.currentUser = user
+          this.currentUser = user;
         }
       }
     );
@@ -161,6 +165,7 @@ export class HeaderComponent implements OnInit{
   // fetchNotifications(){
   //   this._notificationService.getNotifications();
   // }
+
 
   readAllNotifications(){
     this._auth.authenticatedUser$.pipe(

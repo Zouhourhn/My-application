@@ -29,6 +29,16 @@ public class ReclamationController {
                 .build();
     }
 
+    @GetMapping("/{id}")
+    public ApiResponse findById(@PathVariable Long id){
+        return ApiResponse.builder()
+                .status(HttpStatus.OK)
+                .message("Reclamation fetched successfully")
+                .code(HttpStatus.OK.value())
+                .data(reclamationService.findById(id))
+                .build();
+    }
+
     @GetMapping("/user/{userId}")
     public ApiResponse findByUser(@PathVariable Long userId){
         return ApiResponse.builder()
@@ -43,7 +53,7 @@ public class ReclamationController {
     public ApiResponse delete(@PathVariable Long id){
         return ApiResponse.builder()
                 .status(HttpStatus.OK)
-                .message("Reclamations deleted successfully")
+                .message("Reclamation deleted successfully")
                 .code(HttpStatus.OK.value())
                 .data(reclamationService.delete(id))
                 .build();
@@ -58,11 +68,21 @@ public class ReclamationController {
                 .build();
     }
 
-    @PutMapping("/{id}/resolve")
+    @PostMapping
+    public ApiResponse create(@RequestBody AddReclamationRequest request){
+        return ApiResponse.builder()
+                .status(HttpStatus.OK)
+                .message("Reclamation sent successfully")
+                .code(HttpStatus.OK.value())
+                .data(reclamationService.create(request))
+                .build();
+    }
+
+    @PatchMapping("/{id}/resolve")
     public ApiResponse update(@PathVariable Long id, @RequestBody String status){
         return ApiResponse.builder()
                 .status(HttpStatus.OK)
-                .message("Reclamations updated successfully")
+                .message("Reclamation status updated successfully")
                 .code(HttpStatus.OK.value())
                 .data(reclamationService.resolve(id, status))
                 .build();

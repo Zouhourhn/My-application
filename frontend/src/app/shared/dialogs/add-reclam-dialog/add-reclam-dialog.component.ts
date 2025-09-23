@@ -6,7 +6,6 @@ import { SharedModule } from '../../shared/shared.module';
 import { CurriculumService } from 'src/app/core/services/curriculum.service';
 import { AuthService } from 'src/app/core/services/auth.service';
 import { switchMap, tap } from 'rxjs';
-import { CategoryService } from 'src/app/core/services/category.service';
 import { Category } from 'src/app/core/models/category.model';
 import { OffreService } from 'src/app/core/services/offre.service';
 import { ReclamService } from 'src/app/core/services/reclam.service';
@@ -27,7 +26,6 @@ export class AddReclamDialogComponent {
     private _fb : FormBuilder,
     private _message : MessageService,
     private _auth : AuthService,
-    private _category : CategoryService,
     private _reclam: ReclamService,
     public dialogRef: MatDialogRef<AddReclamDialogComponent>,
     @Optional() @Inject(MAT_DIALOG_DATA) public data: any
@@ -37,7 +35,6 @@ export class AddReclamDialogComponent {
   selectedImagePreview : any;
   userImage : any;
   alignhide = true;
-  categories : Category[] = [];
   competences : string[] = ['JAVA', 'SPRING', 'SQL'];
   currentUserId : string;
   currentRole : string;
@@ -50,43 +47,22 @@ export class AddReclamDialogComponent {
       })
     ).    
     subscribe();
-    this.fetchCategories();
     this.form = this._fb.group({
       content : ['', Validators.required],
       type : ['', Validators.required],
+      title : ['', Validators.required],
     })
-    if(this.currentRole == 'ADMIN'){
-      this.form = this._fb.group({
-      content : ['', Validators.required],
-      type : ['', Validators.required],
-      status : ['', Validators.required],
-    })
-    }
     if(this.data != null){
       this._reclam.findById(this.data.id).subscribe(
         res=>{
           this.form.patchValue({ 
             content : res.data!.content,
             type : res.data!.type,
+            title : res.data!.title
           });
-          if(this.currentRole == 'ADMIN'){
-            this.form.patchValue({ 
-            content : res.data!.content,
-            type : res.data!.type,
-            status : res.data!.status,
-          });
-          }
         }
       )
     }    
-  }
-
-  fetchCategories(){
-    this._category.findAll().subscribe(
-      res=>{
-        this.categories = res.data!;
-      }
-    )
   }
 
   get f(){
@@ -102,7 +78,8 @@ export class AddReclamDialogComponent {
     this._auth.authenticatedUser$.pipe(
       switchMap(user=>{
         const payload = {
-          content : this.form.value.title,
+          content : this.form.value.content,
+          title : this.form.value.title,
           userId : this.currentUserId,
           type : this.form.value.type,
           status : this.form.value.status,

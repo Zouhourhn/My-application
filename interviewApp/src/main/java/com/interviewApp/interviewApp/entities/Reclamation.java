@@ -16,6 +16,7 @@ public class Reclamation {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String content;
+    private String title;
     @ManyToOne(fetch = FetchType.LAZY)   // Many reclamations → one user
     @JoinColumn(name = "user_id")
     private User user;

@@ -108,13 +108,13 @@
   <!-- --------------------------------------------------------------- -->
   <!-- Notification Dropdown -->
   <!-- --------------------------------------------------------------- -->
-  <button mat-icon-button [matMenuTriggerFor]="notificationmenu" aria-label="Notifications">
+  <!-- <button mat-icon-button [matMenuTriggerFor]="notificationmenu" aria-label="Notifications">
     @if(serverNotifications?.unread){
       <i-tabler class="d-flex" name="bell" [matBadge]="serverNotifications?.unread" matBadgeColor="warn"></i-tabler>
     }@else{
-      <i-tabler class="d-flex" name="bell" matBadgeColor="primary"></i-tabler>
     }
-  </button>
+    <i-tabler class="d-flex" name="bell" matBadgeColor="primary"></i-tabler>
+  </button> -->
   <mat-menu #notificationmenu="matMenu" class="topbar-dd cardWithShadow notif-box">
     <div class="d-flex align-items-center p-x-32 p-y-16">
       <h6 class="f-s-16 f-w-600 m-0 mat-subtitle-1">{{ 'Notifications' | translate }}</h6>
