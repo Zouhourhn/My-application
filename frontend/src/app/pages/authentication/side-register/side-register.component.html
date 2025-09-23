@@ -48,7 +48,7 @@
 
             <form class="m-t-30" [formGroup]="form" (ngSubmit)="submit()">
               <!-- image upload -->
-              <!-- <div class="d-flex align-items-center m-b-16">
+              <div class="d-flex align-items-center m-b-16">
                 @if(selectedImagePreview){
                 <img class="mat-card-avatar" [src]="selectedImagePreview" class="rounded-circle" width="70"
                   style="aspect-ratio: 1/1;object-fit: cover;" />
@@ -57,7 +57,7 @@
                   class="{{selectedImagePreview ? 'm-l-16' : ''}} input-file-button">
                   <input type="file" (change)="selectFile($event)" />
                 </button>
-              </div> -->
+              </div>
               <div class="row">
                 <div class="col-md-6">
                   <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">{{ 'First Name' | translate }}</mat-label>

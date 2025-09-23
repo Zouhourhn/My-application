@@ -1,5 +1,6 @@
 package com.interviewApp.interviewApp.services;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.interviewApp.interviewApp.authentication.RegisterRequest;
 import com.interviewApp.interviewApp.dtos.AddUserRequest;
 import com.interviewApp.interviewApp.dtos.UpdateProfileRequest;
@@ -19,7 +20,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.context.request.RequestAttributes;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -29,6 +35,8 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 public class UserService {
+
+    private static final String UPLOAD_DIR = "uploads/";
 
     @Autowired
     private UserRepository userRepository;
@@ -79,11 +87,11 @@ public class UserService {
         return userRepository.findAllByRole("ROLE_" + roles).stream().map(UserDto::fromEntity).toList();
     }
 
-    public String save(RegisterRequest request) {
-        if (userRepository.findByEmail(request.getEmail()) != null) {
-            throw new InvalidEntityException("This email is already in use");
-        }
-        User user = saveNewUser(request);
+    public String save(String jsonUser, MultipartFile image) {
+//        if (userRepository.findByEmail(request.getEmail()) != null) {
+//            throw new InvalidEntityException("This email is already in use");
+//        }
+        UserDto user = create(jsonUser, image);
 
 //        Confirmation confirmation = confirmationService.create(user.getId());
 //        emailService.sendActivationMail(user.getFirstName(), user.getEmail(), confirmation.getToken());
@@ -114,19 +122,40 @@ public class UserService {
         return userRepository.findAllDisabled(roles);
     }
 
-    public UserDto create(AddUserRequest request) {
-        User user = new User();
-        user.setFirstName(request.getFirstName());
-        user.setLastName(request.getLastName());
-        user.setEmail(request.getEmail());
-        user.setPassword(passwordEncoder.encode(request.getPassword()));
-        Profile profile = new Profile();
-        profile.setAddress(request.getAddress());
-        profile.setPhone(request.getPhone());
-        profile.setPresentation(request.getPresentation());
-        user.setProfile(profile);
-        user.setRoles("ROLE_" + request.getRoles());
-        userRepository.save(user);
-        return UserDto.fromEntity(user);
+    public UserDto create(String userJson, MultipartFile image) {
+        try {
+            // Convert JSON string into AddUserRequest object
+            ObjectMapper mapper = new ObjectMapper();
+            AddUserRequest mappedUser = mapper.readValue(userJson, AddUserRequest.class);
+
+            // Ensure upload directory exists
+            File uploadDir = new File(UPLOAD_DIR);
+            if (!uploadDir.exists()) {
+                uploadDir.mkdirs();
+            }
+
+            // Save image file locally
+            String fileName = System.currentTimeMillis() + "_" + image.getOriginalFilename();
+            Path path = Paths.get(UPLOAD_DIR + fileName);
+            Files.write(path, image.getBytes());
+
+            User user = new User();
+            user.setFirstName(mappedUser.getFirstName());
+            user.setLastName(mappedUser.getLastName());
+            user.setEmail(mappedUser.getEmail());
+            user.setPassword(passwordEncoder.encode(mappedUser.getPassword()));
+            Profile profile = new Profile();
+            profile.setAddress(mappedUser.getAddress());
+            profile.setPhone(mappedUser.getPhone());
+            profile.setPresentation(mappedUser.getPresentation());
+            user.setProfile(profile);
+            user.setRoles("ROLE_" + mappedUser.getRoles());
+            user.setImage(fileName);
+            userRepository.save(user);
+            return UserDto.fromEntity(user);
+        }catch(Exception e) {
+        throw new InvalidEntityException(e.getMessage());
+        }
+
     }
 }

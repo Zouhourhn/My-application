@@ -17,4 +17,6 @@ public class AddUserRequest {
     private String grade;
     private String phone;
     private String address;
+    private String company;
+    private String image;
 }

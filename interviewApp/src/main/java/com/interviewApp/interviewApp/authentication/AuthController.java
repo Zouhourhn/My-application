@@ -5,6 +5,7 @@ import com.interviewApp.interviewApp.services.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.time.LocalDateTime;
 
@@ -17,13 +18,13 @@ public class AuthController {
     private final UserService userService;
 
     @PostMapping("/register")
-    public ApiResponse register(@RequestBody RegisterRequest request) {
+    public ApiResponse register(@RequestPart("user") String jsonUser, @RequestPart("image") MultipartFile image) {
         return ApiResponse.builder()
                 .timestamp(LocalDateTime.now())
                 .message("signup successfully")
                 .code(HttpStatus.CREATED.value())
                 .status(HttpStatus.CREATED)
-                .data(authenticationService.register(request))
+                .data(authenticationService.register(jsonUser, image))
                 .build();
     }
 

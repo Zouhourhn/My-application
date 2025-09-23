@@ -72,10 +72,24 @@ export class AppSideRegisterComponent implements OnInit{
     e.preventDefault();
   }
   submit() {
-    this._authService.signup(this.form.value).subscribe(
+    if(!this.userImage) {
+      this._messageService.showErrorMessage("Please select an image");
+      return;
+    }
+    const formData = new FormData;
+    const userPayload = {
+      ...this.form.value
+    };
+    delete userPayload.confirmPassword;
+    formData.append("user", JSON.stringify(userPayload));
+      if(this.userImage){
+        formData.append('image', this.userImage);
+      }
+    this._authService.signup(formData).subscribe(
       res=>{
         this._messageService.showSuccessMessage(res.message);
         this.form.reset();
+        this.userImage = null;
       }
     )
   }

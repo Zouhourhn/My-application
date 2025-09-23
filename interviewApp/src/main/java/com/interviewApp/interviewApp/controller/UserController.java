@@ -11,6 +11,7 @@ import lombok.Setter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @Setter
@@ -37,13 +38,14 @@ public class UserController {
 
     @PostMapping
     public ApiResponse addUser(
-            @RequestBody AddUserRequest request
+            @RequestPart("user") String userJson,
+            @RequestPart("image") MultipartFile image
     ){
         return ApiResponse.builder()
                 .status(HttpStatus.OK)
                 .message("Account created successfully")
                 .code(HttpStatus.OK.value())
-                .data(userService.create(request))
+                .data(userService.create(userJson, image))
                 .build();
     }
     @GetMapping("/disabled")

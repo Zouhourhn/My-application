@@ -34,6 +34,7 @@ public class User implements UserDetails {
     private String roles;
     private String grade;
     private String company;
+    private String image;
     private boolean enabled = true;
     private LocalDateTime createdAt;
 
