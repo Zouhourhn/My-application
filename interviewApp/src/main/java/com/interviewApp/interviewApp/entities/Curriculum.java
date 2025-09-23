@@ -18,10 +18,10 @@ public class Curriculum {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String url;
     private String title;
     private boolean visibility;
     private LocalDateTime createdAt;
+    private String file;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = true)

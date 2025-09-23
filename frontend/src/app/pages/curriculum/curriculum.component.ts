@@ -39,7 +39,7 @@ export class CurriculumComponent implements OnInit{
   currentRole : string[] | any;
   cvs : Curriculum[] = [];
   filteredCvs : Curriculum[] = [];
-  displayedColumns: string[] = ['title', 'url','visibility','competences', 'actions'];
+  displayedColumns: string[] = ['title','visibility','competences', 'actions'];
   loading = true;
 
   dataSource : MatTableDataSource<Curriculum> = new MatTableDataSource<Curriculum>();

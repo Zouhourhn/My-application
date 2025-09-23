@@ -14,21 +14,21 @@ public class CurriculumDto {
 
     private Long id;
     private String title;
-    private String url;
     private boolean visibility;
     private Long userId;
     private List<CompetenceDto> competences;
     private LocalDateTime createdAt;
+    private String file;
 
     public static CurriculumDto fromEntity(Curriculum curriculum) {
         return CurriculumDto.builder()
                 .id(curriculum.getId())
                 .title(curriculum.getTitle())
-                .url(curriculum.getUrl())
                 .visibility(curriculum.isVisibility())
                 .userId(curriculum.getUser().getId())
                 .competences(curriculum.getCompetences().stream().map(CompetenceDto::fromEntity).toList())
                 .createdAt(LocalDateTime.now())
+                .file(curriculum.getFile())
                 .build();
     }
 

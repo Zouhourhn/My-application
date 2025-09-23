@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("/api/v1/cvs")
@@ -18,15 +19,15 @@ public class CurriculumController {
     @Autowired
     private CurriculumService curriculumService;
 
-    @PostMapping("")
+    @PostMapping
     public ApiResponse createCv(
-            @RequestBody AddCurriculumRequest request
+            @RequestPart("cv") String cvJson, @RequestPart("file") MultipartFile file
     ){
         return ApiResponse.builder()
                 .status(HttpStatus.OK)
                 .code(HttpStatus.OK.value())
                 .message("Curriculum created successfully")
-                .data(curriculumService.create(request))
+                .data(curriculumService.create(cvJson, file))
                 .build();
     }
 

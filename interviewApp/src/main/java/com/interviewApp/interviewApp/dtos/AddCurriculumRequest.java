@@ -11,7 +11,6 @@ import lombok.Setter;
 @NoArgsConstructor
 public class AddCurriculumRequest {
     private String title;
-    private String url;
     private boolean visibility;
     private Long userId;
 }

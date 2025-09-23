@@ -87,37 +87,6 @@ public class UserService {
         return userRepository.findAllByRole("ROLE_" + roles).stream().map(UserDto::fromEntity).toList();
     }
 
-    public String save(String jsonUser, MultipartFile image) {
-//        if (userRepository.findByEmail(request.getEmail()) != null) {
-//            throw new InvalidEntityException("This email is already in use");
-//        }
-        UserDto user = create(jsonUser, image);
-
-//        Confirmation confirmation = confirmationService.create(user.getId());
-//        emailService.sendActivationMail(user.getFirstName(), user.getEmail(), confirmation.getToken());
-        return "Account created successfully, please check your email for activation link";
-    }
-
-    private User saveNewUser(RegisterRequest request) {
-        User userAccount = new User();
-        Profile profile = new Profile();
-
-        profile.setPresentation(request.getPresentation());
-        profile.setImage("SOMETHING");
-        profile.setPhone(request.getPhone());
-        profile.setAddress(request.getAddress());
-
-        userAccount.setProfile(profile);
-        userAccount.setFirstName(request.getFirstName());
-        userAccount.setLastName(request.getLastName());
-        userAccount.setEmail(request.getEmail());
-        userAccount.setRoles("ROLE_" + request.getRoles());
-        userAccount.setEnabled(true);
-        userAccount.setPassword(passwordEncoder.encode(request.getPassword()));
-        userRepository.save(userAccount);
-        return userAccount;
-    }
-
     public List<User> findAllDisabledUsers(String roles) {
         return userRepository.findAllDisabled(roles);
     }
@@ -127,6 +96,11 @@ public class UserService {
             // Convert JSON string into AddUserRequest object
             ObjectMapper mapper = new ObjectMapper();
             AddUserRequest mappedUser = mapper.readValue(userJson, AddUserRequest.class);
+
+            User existUser = findByEmail(mappedUser.getEmail());
+            if(existUser != null){
+                throw new InvalidEntityException("User with this email already exists");
+            }
 
             // Ensure upload directory exists
             File uploadDir = new File(UPLOAD_DIR);
@@ -151,6 +125,7 @@ public class UserService {
             user.setProfile(profile);
             user.setRoles("ROLE_" + mappedUser.getRoles());
             user.setImage(fileName);
+            user.setCompany(mappedUser.getCompany());
             userRepository.save(user);
             return UserDto.fromEntity(user);
         }catch(Exception e) {

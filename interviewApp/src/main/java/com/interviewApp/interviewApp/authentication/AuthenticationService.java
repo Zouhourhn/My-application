@@ -22,7 +22,7 @@ public class AuthenticationService {
     private final AuthenticationManager authenticationManager;
 
     public String register(String jsonUser, MultipartFile image) {
-        userService.save(jsonUser, image);
+        userService.create(jsonUser, image);
         return "Account created successfully";
     }
 

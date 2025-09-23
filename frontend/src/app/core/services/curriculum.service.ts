@@ -33,7 +33,7 @@ export class CurriculumService {
         return this._http.put<ApiResponse<any>>(`${this.baseUrl}/${id}`, updates)
     }
 
-    create(data : { title : string, url : string, visibility : boolean, userId : string }){
+    create(data : FormData){
         return this._http.post<ApiResponse<any>>(`${this.baseUrl}`, data)
     }
 

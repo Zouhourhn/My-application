@@ -31,24 +31,29 @@ export class AddCvDialogComponent {
 
   form : FormGroup;
   selectedImagePreview : any;
-  userImage : any;
   alignhide = true;
+  file : File;
 
   ngOnInit(): void {
 
     this.form = this._fb.group({
-      url : ['', Validators.required],
       title : ['', Validators.required],
       visibility : [''],
     })
     if(this.data != null){
       this.form.patchValue({ 
-        url : this.data.url,
         title : this.data.title,
         visibility : this.data.visibility,
       });
     }    
   }
+
+  onFileSelected(event: any) {
+    if(event.target.files.length != 0){
+      this.file = event.target.files[0];
+      console.log(this.file)
+    }
+}
 
   get f(){
     return this.form.controls;
@@ -60,11 +65,13 @@ export class AddCvDialogComponent {
       this._message.showErrorMessage('Please provide all fields');
       return;
     }
-
     this._auth.authenticatedUser$.pipe(
       switchMap(user=>{
         if(this.data == null){
-          return this._cv.create({...this.form.value, userId : user?.id })
+          const formData = new FormData();
+          formData.append("file", this.file);
+          formData.append("cv", JSON.stringify({ ...this.form.value, userId : user!.id}));
+          return this._cv.create(formData)
         }
         return this._cv.udpate(this.data.id, {...this.form.value, userId : user?.id })
       })
@@ -76,29 +83,4 @@ export class AddCvDialogComponent {
       );     
     
   }
-
-  handlePasswordHide(e : any){
-    this.alignhide = !this.alignhide;
-    e.preventDefault();
-  }
-
-  selectFile(event: any): void {
-    event.preventDefault();
-    const input = event.target as HTMLInputElement;
-    if (!input.files || input.files.length === 0) {
-      return;
-    }
-    const mimeType = event.target.files[0].type;
-    if (mimeType.match(/image\/*/) == null) {
-      //support only images
-      return;
-    }
-    this.userImage = input.files[0];
-    //preview image
-    const reader = new FileReader();
-    reader.readAsDataURL(event.target.files[0]);
-    reader.onload = (_event) => {
-      this.selectedImagePreview = reader.result;
-    };
-  } 
 }
