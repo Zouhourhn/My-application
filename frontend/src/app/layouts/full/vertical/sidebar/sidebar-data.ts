@@ -30,6 +30,12 @@ export const navItems: NavItem[] = [
     roles : ['ADMIN']
   },
   {
+    displayName: 'Disabled users',
+    iconName: 'user-off',
+    route: '/admin/users/disabled',
+    roles : ['ADMIN']
+  },
+  {
     displayName: 'Entretiens',
     iconName: 'messages',
     route: '/admin/entretiens',

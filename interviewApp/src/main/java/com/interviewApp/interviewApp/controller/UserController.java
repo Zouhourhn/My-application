@@ -50,14 +50,12 @@ public class UserController {
                 .build();
     }
     @GetMapping("/disabled")
-    public ApiResponse  findAllDisabled(
-            @RequestParam String roles
-    ) {
+    public ApiResponse  findAllDisabled() {
         return ApiResponse.builder()
                 .status(HttpStatus.OK)
-                .message("Users fetched successfully")
+                .message("Disabled users fetched successfully")
                 .code(HttpStatus.OK.value())
-                .data(userService.findAllDisabledUsers(roles))
+                .data(userService.findAllDisabledUsers())
                 .build();
     }
 

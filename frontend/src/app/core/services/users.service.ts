@@ -106,12 +106,8 @@ export class UserService {
   getallUsers(){
     return this._http.get<ApiResponse<User[]>>(`${this.baseUrl}/getall`);
   }
-  fetchDisabled(filter? : { id? : string, roles? : string }){
+  fetchDisabled(){
     let url = `${this.baseUrl}/disabled?`;
-    if(filter){
-      if (filter.id) url += `id=${filter.id}&`;
-      if (filter.roles) url += `roles=${filter.roles}&`;
-    }
     return this._http.get<ApiResponse<User[]>>(`${url}`)
   }
   disableUser(id : string){

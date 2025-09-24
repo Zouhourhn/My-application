@@ -1,12 +1,10 @@
 package com.interviewApp.interviewApp.services;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.interviewApp.interviewApp.authentication.RegisterRequest;
 import com.interviewApp.interviewApp.dtos.AddUserRequest;
 import com.interviewApp.interviewApp.dtos.UpdatePasswordRequest;
 import com.interviewApp.interviewApp.dtos.UpdateProfileRequest;
 import com.interviewApp.interviewApp.dtos.UserDto;
-import com.interviewApp.interviewApp.entities.Category;
 import com.interviewApp.interviewApp.entities.Profile;
 import com.interviewApp.interviewApp.entities.User;
 import com.interviewApp.interviewApp.exception.EntityNotFoundException;
@@ -20,14 +18,12 @@ import lombok.Setter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import org.springframework.web.context.request.RequestAttributes;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -83,8 +79,8 @@ public class UserService {
     public UserDto enableUser(Long id){
         User user = userRepository.findById(id).orElseThrow(()->new EntityNotFoundException("User with this id not found"));
         user.setEnabled(!user.isEnabled());
-        userRepository.save(user);
-        return UserDto.fromEntity(user);
+        User updated =  userRepository.save(user);
+        return UserDto.fromEntity(updated);
     }
 
     public List<UserDto> findAllUsers(String roles){
@@ -108,8 +104,8 @@ public class UserService {
         return "Password updated successfully";
     }
 
-    public List<User> findAllDisabledUsers(String roles) {
-        return userRepository.findAllDisabled(roles);
+    public List<UserDto> findAllDisabledUsers() {
+        return userRepository.findAllDisabled().stream().map(UserDto::fromEntity).toList();
     }
 
     public UserDto create(String userJson, MultipartFile image) {

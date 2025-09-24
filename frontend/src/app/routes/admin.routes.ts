@@ -20,6 +20,15 @@ export const AdminRoutes: Routes = [
         }
     },
     {
+        path : 'users/disabled',
+        loadComponent : ()=>import('../pages/users/users.component').then(m => m.UsersComponent),
+        data : {
+            role : 'ADMIN',
+            searchedRole : 'DISABLED',
+            title : 'Disabled users'
+        }
+    },
+    {
         path : 'recruteurs',
         loadComponent : ()=>import('../pages/users/users.component').then(m => m.UsersComponent),
         data : {

@@ -21,6 +21,7 @@ public class UserDto {
     private String company;
     private LocalDateTime createdAt;
     private boolean enabled;
+    private String image;
 
 
 
@@ -35,6 +36,7 @@ public class UserDto {
                 .company(User.getCompany())
                 .createdAt(User.getCreatedAt())
                 .enabled(User.isEnabled())
+                .image(User.getProfile().getImage())
                 .build();
     }
 

@@ -85,35 +85,15 @@ export class UsersComponent implements OnInit, AfterViewInit{
       }
     });
   }
-
-  fetchDisabled(){
-    console.log("invoked in users")
-    this.loading = true;
-    this._route.data.pipe(
-      take(1),
-      switchMap(data => {
-        this.role = data['role']
-        if(this.role){
-          return this._users.fetchDisabled({ roles : data['searchedRole'] })
-        }
-        return EMPTY;
-      })
-    ).subscribe(
-      res => {
-        this.tableTitle = 'Disabled users';
-        this.users = res.data!;
-        this.filteredUsers = this.users;
-        this.refreshMatTable(this.filteredUsers);
-        this.loading = false;
-      }
-    )    
-  }
   fetchUsers(){
     this.loading = true;
     this._route.data.pipe(
       take(1),
       switchMap(data => {
-        this.role = data['role']
+        this.role = data['role'];
+        if(data['searchedRole']  == 'DISABLED'){
+          return this._users.fetchDisabled()
+        }
         if(this.role){
           return this._users.fetchUsers({ roles : data['searchedRole'] })
         }
