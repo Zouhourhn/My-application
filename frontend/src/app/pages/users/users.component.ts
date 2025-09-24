@@ -110,34 +110,25 @@ export class UsersComponent implements OnInit, AfterViewInit{
     )    
   }
 
-  disableUser(id : string){[
-    this._users.disableUser(id).subscribe(
-      res=>{
-        const index = this.users.findIndex(u => u.id == id);
-        this.users[index] = res.data!;
-        this.users = [...this.users];
-        this.filteredUsers = this.users;
-        this.refreshMatTable(this.filteredUsers);
-      }
-    )
-  ]}
-  delete(id : string){
+  disableUser(id : string){
+
     const dialogRef = this.dialog.open(ConfirmDeleteDialogComponent, { data : id });
       dialogRef.afterClosed().subscribe((result) => {
         //handle delete here
         if(!result || !result.event) return;
         if(result.event.answer == false) return;
-        this._users.deleteUser(result.event.data).subscribe(
-          res => {
-            this._message.showSuccessMessage(res.message);
-            this.users = this.users.filter(c => c.id !== res.data!.id);
+        this._users.disableUser(id).subscribe(
+          res=>{
+            const index = this.users.findIndex(u => u.id == id);
+            this.users[index] = res.data!;
+            this.users = [...this.users];
             this.filteredUsers = this.users;
             this.refreshMatTable(this.filteredUsers);
           }
         )
       })
   }
-
+  
   changeRole(user : User){
     const dialogRef = this.dialog.open(ChangeUserRoleDialogComponent, { data : { id : user.id, role: user.roles  }, width : '500px' });
     dialogRef.afterClosed().subscribe((result) => {
