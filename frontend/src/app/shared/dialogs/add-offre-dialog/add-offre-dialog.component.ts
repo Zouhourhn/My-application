@@ -37,7 +37,7 @@ export class AddOffreDialogComponent {
   userImage : any;
   alignhide = true;
   categories : Category[] = [];
-  competences : string[] = ['JAVA', 'SPRING', 'SQL'];
+  competences : string[] = [];
 
   ngOnInit(): void {
     this.fetchCategories();

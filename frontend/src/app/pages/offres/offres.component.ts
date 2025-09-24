@@ -62,17 +62,17 @@ export class OffresComponent implements OnInit{
   fetchOffres(){
     this._auth.authenticatedUser$.pipe(
       tap(user => {
-        this.currentRole = user?.roles;
+        this.currentRole = user?.roles[0];
         this.currentUserId = user!.id;
       }),
       switchMap(user => {
-        if(this.currentRole.includes('RECRUTEUR')){
+        if(this.currentRole == 'RECRUTEUR'){
           return this._offres.findByRecruteur(user?.id!)
         }
-        if(this.currentRole.includes('USER')){
+        if(this.currentRole == 'USER'){
           return this._offres.findAll()
         }
-        if(this.currentRole.includes('ADMIN')){
+        if(this.currentRole == 'ADMIN'){
           return this._offres.findAll()
         }
         return EMPTY;
@@ -138,22 +138,7 @@ export class OffresComponent implements OnInit{
   }
 
   seeApplications(offreId : string){
-    // const dialogRef = this.dialog.open(OffreApplicationsDialogComponent, { data : { id : offreId }, width : '700px' });
-  this._router.navigate([this.currentRole[0].toLowerCase(), 'offres', offreId, 'applications'])
-    // dialogRef.afterClosed().subscribe((result) => {
-      //   if(result && result.data){
-      //     if(obj == null){
-      //       this.offres = [result.data, ...this.offres];
-      //       this.filteredOffres = this.offres;
-      //     }
-      //     if(obj != null){
-      //       const index = this.offres.findIndex(e => e.id === obj.id)
-      //       this.offres[index] = result.data;
-      //       this.filteredOffres = [...this.offres];
-      //     }
-      //     this.refreshMatTable(this.filteredOffres);
-      //   }
-      // });
+    this._router.navigate([this.currentRole[0].toLowerCase(), 'offres', offreId, 'applications'])
   }
 
 
