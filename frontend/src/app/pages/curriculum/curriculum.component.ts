@@ -147,5 +147,8 @@ export class CurriculumComponent implements OnInit{
         this._files.downloadFile(cv.file);
     }
 
-
+    openPreview(cv : Curriculum){
+      const url = `${environment.apiUrl}/api/files/${cv.file}`;
+      window.open(url, '_blank');
+    }
 }

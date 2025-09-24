@@ -100,6 +100,12 @@
                                 </div>
                             </button>
                             }
+                            <button mat-menu-item (click)="openPreview(element)">
+                                <div class="d-flex align-items-center gap-4">
+                                    <i-tabler name="eye"></i-tabler>
+                                    <span class="f-s-14">{{ 'Open preview' | translate }}</span>
+                                </div>
+                            </button>
                             <button mat-menu-item (click)="download(element)">
                                 <div class="d-flex align-items-center gap-4">
                                     <i-tabler name="download"></i-tabler>
