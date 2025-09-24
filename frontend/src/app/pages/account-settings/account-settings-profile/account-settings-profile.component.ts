@@ -61,8 +61,8 @@ export class AccountSettingsProfileComponent implements OnInit {
 
     dialogRef.afterClosed().subscribe((result) => {
       if(!result || !result.event) return;
-      // console.log(result.event)
-      this.currentUser = { ...this.currentUser, ...result.event }
+      
+        this.currentUser = { ...this.currentUser, ...result.event }
     })
   }
 

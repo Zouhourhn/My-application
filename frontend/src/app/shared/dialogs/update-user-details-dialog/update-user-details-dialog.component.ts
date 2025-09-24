@@ -29,7 +29,6 @@ export class UpdateUserDetailsDialogComponent implements OnInit{
   constructor(
     private _fb : FormBuilder,
     private _auth : AuthService,
-    private _user : UserService,
     private _profile : ProfileService,
     private _message : MessageService,
     public dialogRef: MatDialogRef<UpdateUserDetailsDialogComponent>,
@@ -76,7 +75,7 @@ export class UpdateUserDetailsDialogComponent implements OnInit{
       take(1),
       switchMap(user => {
         if(!user) return EMPTY;
-        return this._user.updateProfile(user?.id, this.form.value)
+        return this._profile.update(user?.id, { ...this.form.value, userId : user.id })
       })
     ).subscribe(
       res => {

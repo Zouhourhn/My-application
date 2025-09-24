@@ -21,7 +21,7 @@ export class ProfileService {
     }
 
     update(id : string, data : Profile){
-        return this._http.post<ApiResponse<Profile>>(`${this.baseUrl}/${id}`, data);
+        return this._http.put<ApiResponse<any>>(`${this.baseUrl}/${id}`, data);
     }
 
     updateImage(id : string, file : File){
