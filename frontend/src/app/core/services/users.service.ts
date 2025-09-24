@@ -111,7 +111,7 @@ export class UserService {
     return this._http.get<ApiResponse<User[]>>(`${url}`)
   }
   disableUser(id : string){
-    return this._http.get<ApiResponse<User>>(`${this.baseUrl}/${id}//enable`)
+    return this._http.get<ApiResponse<User>>(`${this.baseUrl}/${id}/enable`)
   }
   findAll(filter? : { id? : string, roles? : string[] }){
     let url = `${this.baseUrl}?`;

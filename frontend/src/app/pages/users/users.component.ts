@@ -92,6 +92,7 @@ export class UsersComponent implements OnInit, AfterViewInit{
       switchMap(data => {
         this.role = data['role'];
         if(data['searchedRole']  == 'DISABLED'){
+          this.tableTitle = 'Disabled users';
           return this._users.fetchDisabled()
         }
         if(this.role){
@@ -111,7 +112,6 @@ export class UsersComponent implements OnInit, AfterViewInit{
   }
 
   disableUser(id : string){
-
     const dialogRef = this.dialog.open(ConfirmDeleteDialogComponent, { data : id });
       dialogRef.afterClosed().subscribe((result) => {
         //handle delete here
@@ -128,7 +128,7 @@ export class UsersComponent implements OnInit, AfterViewInit{
         )
       })
   }
-  
+
   changeRole(user : User){
     const dialogRef = this.dialog.open(ChangeUserRoleDialogComponent, { data : { id : user.id, role: user.roles  }, width : '500px' });
     dialogRef.afterClosed().subscribe((result) => {
@@ -152,16 +152,6 @@ export class UsersComponent implements OnInit, AfterViewInit{
     this.dataSource.paginator = this.paginator;
   }
 
-  enableUser(id : string){
-    this._users.enableUser(id).subscribe(
-      res=>{
-        this.users = this.users.filter(u => u.id !== id);
-        this.filteredUsers = this.users;
-        this.refreshMatTable(this.filteredUsers);
-        this._message.showSuccessMessage(res.message);
-      }
-    )
-  }
 
   updateAvatar(user : User){
     const dialogRef = this.dialog.open(UpdateUserImageComponent, { data : { userID : user.id }, width : '600px'});
