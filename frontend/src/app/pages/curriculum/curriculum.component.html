@@ -1,16 +1,16 @@
 @if(loading){
-    <app-loader></app-loader>
+<app-loader></app-loader>
 }@else{
-    <mat-card class="shadow-none b-radius-30 theme-card">
+<mat-card class="shadow-none b-radius-30 theme-card">
     <mat-card-header class="d-flex justify-content-between">
         <mat-card-title>{{ 'My curriculums' | translate}}</mat-card-title>
         <div class="d-flex justify-content-between align-items-center">
-        @if(currentRole[0]=='USER'){
+            @if(currentRole[0]=='USER'){
             <button mat-button (click)="addCV(null)" mat-flat-button color="primary">{{'Add Cv' |
-            translate}}</button>
+                translate}}</button>
             }
             <button mat-button (click)="fetchCurriculums()" mat-flat-button color="primary" class="m-l-6">{{'Refresh' |
-            translate}}</button>
+                translate}}</button>
         </div>
         <!-- <mat-card-subtitle class="mat-body-1">get nore item with pagination</mat-card-subtitle> -->
     </mat-card-header>
@@ -19,17 +19,17 @@
         <app-loader></app-loader>
         }@else{
         @if(filteredCvs.length == 0){
-            <app-empty-data></app-empty-data>
+        <app-empty-data></app-empty-data>
         }@else{
-            <div class="table-responsive">
+        <div class="table-responsive">
             <table mat-table [dataSource]="dataSource" class="w-100 f-w-500 no-wrap">
                 <ng-container matColumnDef="title">
                     <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">{{ 'Title' | translate }}</th>
                     <td mat-cell *matCellDef="let element" (click)="showDetails(element.id)" style="cursor: pointer;">
                         <div class="d-flex flex-column gap-8">
-                        <span matTooltip="{{ element.title }}" style="text-wrap: wrap;">
-                            {{ element.title }}
-                        </span>
+                            <span matTooltip="{{ element.title }}" style="text-wrap: wrap;">
+                                {{ element.title }}
+                            </span>
                         </div>
                     </td>
                 </ng-container>
@@ -38,10 +38,10 @@
                     <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">{{ 'Visibility' | translate }}</th>
                     <td mat-cell *matCellDef="let element" class="f-s-14">
                         @if(element.visibility){
-                            <i-tabler name="eye"></i-tabler>
+                        <i-tabler name="eye"></i-tabler>
                         }
                         @if(!element.visibility){
-                            <i-tabler name="eye-off"></i-tabler>
+                        <i-tabler name="eye-off"></i-tabler>
                         }
                     </td>
                 </ng-container>
@@ -50,68 +50,74 @@
                     <td mat-cell *matCellDef="let element" class="f-s-14">
                         <div class="d-flex gap-8" style="flex-wrap: wrap;">
                             @for(item of element.competences; track item.id){
-                                <span class="bg-light-primary text-primary rounded f-w-600 p-6 p-y-2 f-s-12 m-r-4">
-                                    {{ item.title }}
-                                </span>
-                            }                            
+                            <span class="bg-light-primary text-primary rounded f-w-600 p-6 p-y-2 f-s-12 m-r-4">
+                                {{ item.title }}
+                            </span>
+                            }
                         </div>
                     </td>
-                </ng-container>                
-        
-                <ng-container matColumnDef="actions">
-                <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
-                    {{ 'Actions' | translate }}
-                </th>
-                <td mat-cell *matCellDef="let element" class="action-link" style="position: relative;">
-                    <button mat-icon-button [matMenuTriggerFor]="menu">
-                    <mat-icon>
-                        <i-tabler name="dots" class="icon-20"></i-tabler>
-                    </mat-icon>
-                    </button>
-                    <!-- <div [class.lab-banner]="element.type === 'Lab'">LAB</div> -->
-                    <mat-menu #menu="matMenu" class="cardWithShadow" xPosition="before">
-                    <button mat-menu-item (click)="showDetails(element.id)">
-                        <div class="d-flex align-items-center gap-4">
-                        <i-tabler name="eye"></i-tabler>
-                        <span class="f-s-14">{{ 'Details' | translate }}</span>
-                        </div>
-                    </button>
-                    @if(currentRole[0] == 'USER'){
-                    <button mat-menu-item (click)="addCV(element)">
-                        <div class="d-flex align-items-center gap-4">
-                        <i-tabler name="pencil"></i-tabler>
-                        <span class="f-s-14">{{ 'Update' | translate }}</span>
-                        </div>
-                    </button>
-                    }
-                    @if(currentRole[0] == 'USER'){
-                    <button mat-menu-item (click)="addCompetence(element.id, null)">
-                        <div class="d-flex align-items-center gap-4">
-                        <i-tabler name="plus"></i-tabler>
-                        <span class="f-s-14">{{ 'Add competence' | translate }}</span>
-                        </div>
-                    </button>
-                    }
-                    @if(currentRole[0] == 'USER'){
-                    <button mat-menu-item (click)="delete(element.id)">
-                        <div class="d-flex align-items-center gap-4">
-                        <i-tabler name="trash"></i-tabler>
-                        <span class="f-s-14">{{ 'Delete' | translate }}</span>
-                        </div>
-                    </button>
-                    }
-                    </mat-menu>
-                </td>
                 </ng-container>
-        
+
+                <ng-container matColumnDef="actions">
+                    <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+                        {{ 'Actions' | translate }}
+                    </th>
+                    <td mat-cell *matCellDef="let element" class="action-link" style="position: relative;">
+                        <button mat-icon-button [matMenuTriggerFor]="menu">
+                            <mat-icon>
+                                <i-tabler name="dots" class="icon-20"></i-tabler>
+                            </mat-icon>
+                        </button>
+                        <!-- <div [class.lab-banner]="element.type === 'Lab'">LAB</div> -->
+                        <mat-menu #menu="matMenu" class="cardWithShadow" xPosition="before">
+                            <button mat-menu-item (click)="showDetails(element.id)">
+                                <div class="d-flex align-items-center gap-4">
+                                    <i-tabler name="eye"></i-tabler>
+                                    <span class="f-s-14">{{ 'Details' | translate }}</span>
+                                </div>
+                            </button>
+                            @if(currentRole[0] == 'USER'){
+                            <button mat-menu-item (click)="addCV(element)">
+                                <div class="d-flex align-items-center gap-4">
+                                    <i-tabler name="pencil"></i-tabler>
+                                    <span class="f-s-14">{{ 'Update' | translate }}</span>
+                                </div>
+                            </button>
+                            }
+                            @if(currentRole[0] == 'USER'){
+                            <button mat-menu-item (click)="addCompetence(element.id, null)">
+                                <div class="d-flex align-items-center gap-4">
+                                    <i-tabler name="plus"></i-tabler>
+                                    <span class="f-s-14">{{ 'Add competence' | translate }}</span>
+                                </div>
+                            </button>
+                            }
+                            @if(currentRole[0] == 'USER'){
+                            <button mat-menu-item (click)="delete(element.id)">
+                                <div class="d-flex align-items-center gap-4">
+                                    <i-tabler name="trash"></i-tabler>
+                                    <span class="f-s-14">{{ 'Delete' | translate }}</span>
+                                </div>
+                            </button>
+                            }
+                            <button mat-menu-item (click)="download(element)">
+                                <div class="d-flex align-items-center gap-4">
+                                    <i-tabler name="download"></i-tabler>
+                                    <span class="f-s-14">{{ 'Download' | translate }}</span>
+                                </div>
+                            </button>
+                        </mat-menu>
+                    </td>
+                </ng-container>
+
                 <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
                 <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
             </table>
-            </div>
+        </div>
         }
         }
-    <mat-paginator [pageSizeOptions]="[10, 20]" showFirstLastButtons>
-    </mat-paginator>
-  </mat-card-content>
-    </mat-card>
+        <mat-paginator [pageSizeOptions]="[10, 20]" showFirstLastButtons>
+        </mat-paginator>
+    </mat-card-content>
+</mat-card>
 }

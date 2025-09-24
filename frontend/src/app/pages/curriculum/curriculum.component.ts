@@ -2,17 +2,21 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material/table';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { switchMap, tap } from 'rxjs';
 import { EmptyDataComponent } from 'src/app/components/empty-data/empty-data.component';
 import { Curriculum } from 'src/app/core/models/carriculum.model';
 import { AuthService } from 'src/app/core/services/auth.service';
 import { CompetenceService } from 'src/app/core/services/competence.service';
 import { CurriculumService } from 'src/app/core/services/curriculum.service';
+import { FilesService } from 'src/app/core/services/files.service';
 import { AddCcompetenceDialogComponent } from 'src/app/shared/dialogs/add-competence-dialog/add-competence-dialog.component';
 import { AddCvDialogComponent } from 'src/app/shared/dialogs/add-cv-dialog/add-cv-dialog.component';
 import { ConfirmDeleteDialogComponent } from 'src/app/shared/dialogs/confirm-delete-dialog/confirm-delete-dialog.component';
 import { CvDetailsDialogComponent } from 'src/app/shared/dialogs/cv-details-dialog/cv-details-dialog.component';
+import { DocumentPreviewDialog } from 'src/app/shared/dialogs/document-preview-dialog/document-preview-dialog.component';
 import { SharedModule } from 'src/app/shared/shared/shared.module';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-curriculum',
@@ -30,6 +34,8 @@ export class CurriculumComponent implements OnInit{
     private _auth : AuthService,
     private _curriculum : CurriculumService,
     private _competences : CompetenceService,
+    private sanitizer: DomSanitizer,
+    private _files : FilesService,
     public dialog: MatDialog,
   ){}
 
@@ -41,17 +47,13 @@ export class CurriculumComponent implements OnInit{
   filteredCvs : Curriculum[] = [];
   displayedColumns: string[] = ['title','visibility','competences', 'actions'];
   loading = true;
+  filesUrl = environment.filesUrl;
 
   dataSource : MatTableDataSource<Curriculum> = new MatTableDataSource<Curriculum>();
 
   ngOnInit(): void {
     this.fetchCurriculums();
   }
-
-  uploadFile(data : any, t : boolean){
-
-  }
-
   
   fetchCurriculums(){
     this._auth.authenticatedUser$.pipe(
@@ -135,6 +137,14 @@ export class CurriculumComponent implements OnInit{
           this.refreshMatTable(this.filteredCvs);
         }
       });
+    }
+
+    getSafeUrl(url: string): SafeResourceUrl {
+        return this.sanitizer.bypassSecurityTrustResourceUrl(url);
+      }
+
+    download(cv : Curriculum){
+        this._files.downloadFile(cv.file);
     }
 
 

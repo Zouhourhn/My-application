@@ -49,4 +49,18 @@ export class FilesService {
     delete(id : string){
         return this._http.delete<ApiResponse<{ _id : string }>>(`${this.baseUrl}/${id}`)
     }
+
+    downloadFile(filename: string) {
+    this._http.get(`${environment.apiUrl}/api/files/download/${filename}`, { responseType: 'blob' })
+        .subscribe((blob: Blob) => {
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
+        });
+    }
 }

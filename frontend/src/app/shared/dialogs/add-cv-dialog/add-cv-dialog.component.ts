@@ -3,8 +3,6 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { MessageService } from 'src/app/core/services/message.service';
 import { SharedModule } from '../../shared/shared.module';
-import { environment } from 'src/environments/environment.development';
-import { UserService } from 'src/app/core/services/users.service';
 import { CurriculumService } from 'src/app/core/services/curriculum.service';
 import { AuthService } from 'src/app/core/services/auth.service';
 import { switchMap } from 'rxjs';
@@ -33,6 +31,7 @@ export class AddCvDialogComponent {
   selectedImagePreview : any;
   alignhide = true;
   file : File;
+  showFileUploadError = false;
 
   ngOnInit(): void {
 
@@ -50,11 +49,15 @@ export class AddCvDialogComponent {
 
   onFileSelected(event: any) {
     if(event.target.files.length != 0){
+      if (event.target.files[0].type !== 'application/pdf') {
+        //support only pdf
+        this.showFileUploadError = true;
+        return;
+      }
+      this.showFileUploadError = false;
       this.file = event.target.files[0];
-      console.log(this.file)
     }
-}
-
+  }
   get f(){
     return this.form.controls;
   }
@@ -80,7 +83,6 @@ export class AddCvDialogComponent {
           this.dialogRef.close({ data : res.data })
           this._message.showSuccessMessage(res.message);
         }
-      );     
-    
+      );         
   }
 }

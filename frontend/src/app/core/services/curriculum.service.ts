@@ -36,6 +36,4 @@ export class CurriculumService {
     create(data : FormData){
         return this._http.post<ApiResponse<any>>(`${this.baseUrl}`, data)
     }
-
-
 }

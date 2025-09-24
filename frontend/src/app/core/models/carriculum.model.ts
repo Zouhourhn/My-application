@@ -7,5 +7,6 @@ export interface Curriculum {
     url : string;
     userId : string;
     competences : Competences[];
-    createdAt : Date
+    createdAt : Date;
+    file : string
 }
