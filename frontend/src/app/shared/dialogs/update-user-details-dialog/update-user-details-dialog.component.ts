@@ -4,7 +4,6 @@ import { SharedModule } from '../../shared/shared.module';
 import { AuthService } from 'src/app/core/services/auth.service';
 import { MessageService } from 'src/app/core/services/message.service';
 import { MatDialogRef } from '@angular/material/dialog';
-import { UserService } from 'src/app/core/services/users.service';
 import { EMPTY, switchMap, take } from 'rxjs';
 import { AuthResponse } from 'src/app/core/models/auth-response.model';
 import { ProfileService } from 'src/app/core/services/profile.service';

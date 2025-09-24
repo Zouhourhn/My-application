@@ -3,6 +3,7 @@ package com.interviewApp.interviewApp.services;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.interviewApp.interviewApp.authentication.RegisterRequest;
 import com.interviewApp.interviewApp.dtos.AddUserRequest;
+import com.interviewApp.interviewApp.dtos.UpdatePasswordRequest;
 import com.interviewApp.interviewApp.dtos.UpdateProfileRequest;
 import com.interviewApp.interviewApp.dtos.UserDto;
 import com.interviewApp.interviewApp.entities.Category;
@@ -93,6 +94,20 @@ public class UserService {
         return userRepository.findAllByRole("ROLE_" + roles).stream().map(UserDto::fromEntity).toList();
     }
 
+    public String updatePassword(Long id, UpdatePasswordRequest request){
+        User user = findUserDtoById(id);
+        String hashed = passwordEncoder.encode(request.getOldPassword());
+//        if(!user.getPassword().matches(hashed)){
+//            throw new InvalidEntityException("Password doesnt match");
+//        }
+        if(!request.getNewPassword().matches(request.getConfirmPassword())){
+            throw new InvalidEntityException("New Password doesnt match");
+        }
+        user.setPassword(passwordEncoder.encode(request.getNewPassword()));
+        userRepository.save(user);
+        return "Password updated successfully";
+    }
+
     public List<User> findAllDisabledUsers(String roles) {
         return userRepository.findAllDisabled(roles);
     }
@@ -137,6 +152,5 @@ public class UserService {
         }catch(Exception e) {
         throw new InvalidEntityException(e.getMessage());
         }
-
     }
 }

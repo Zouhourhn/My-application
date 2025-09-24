@@ -2,6 +2,7 @@ package com.interviewApp.interviewApp.controller;
 
 import com.interviewApp.interviewApp.dtos.AddUserRequest;
 import com.interviewApp.interviewApp.dtos.ApiResponse;
+import com.interviewApp.interviewApp.dtos.UpdatePasswordRequest;
 import com.interviewApp.interviewApp.dtos.UpdateProfileRequest;
 import com.interviewApp.interviewApp.services.UserService;
 import lombok.AllArgsConstructor;
@@ -87,6 +88,16 @@ public class UserController {
                 .message("Profile updated successfully")
                 .code(HttpStatus.NO_CONTENT.value())
                 .data(userService.updateUserProfile(id, request))
+                .build();
+    }
+
+    @PatchMapping("/{id}/password")
+    public ApiResponse updatePassword(@PathVariable Long id, @RequestBody UpdatePasswordRequest request) {
+        return ApiResponse.builder()
+                .code(HttpStatus.OK.value())
+                .message("Password updated successfully")
+                .code(HttpStatus.NO_CONTENT.value())
+                .data(userService.updatePassword(id, request))
                 .build();
     }
 }

@@ -41,8 +41,7 @@ export class AccountSettingsSecurityComponent implements OnInit{
   }
 
   onSubmit(){
-    const { newPassword, confirmPassword, oldpassword } = this.form.value;
-    if(newPassword !== confirmPassword) {
+    if(this.form.value.newPassword !== this.form.value.confirmPassword) {
       this._message.showErrorMessage('New password missmatch');
       return;
     }
