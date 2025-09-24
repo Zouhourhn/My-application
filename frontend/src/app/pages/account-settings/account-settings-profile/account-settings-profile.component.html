@@ -9,7 +9,7 @@
               <div class="profile-img-overlay rounded-circle" (click)="changeImage()">
                 <i-tabler name="pencil" style="color: white;" class="m-0 p-0"></i-tabler>
               </div>
-              <img src="/assets/images/svgs/icon-account.svg" class="rounded-circle" style="height: 160px;width: 160px;aspect-ratio: 1/1;object-fit: cover;" />
+              <img src="{{filesUrl}}/{{currentUser?.image}}" class="rounded-circle" style="height: 160px;width: 160px;aspect-ratio: 1/1;object-fit: cover;" />
             </div>
           </mat-card-content>
         </mat-card>

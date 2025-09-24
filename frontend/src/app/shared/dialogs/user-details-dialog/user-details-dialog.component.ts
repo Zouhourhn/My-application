@@ -3,6 +3,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { User } from 'src/app/core/models/user.model';
 import { SharedModule } from '../../shared/shared.module';
 import { UserService } from 'src/app/core/services/users.service';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-user-details-dialog',
@@ -17,6 +18,7 @@ export class UserDetailsDialogComponent implements OnInit{
 
   user : User | null = null;
   contentLoading = true;
+  filesUrl = environment.filesUrl;
   
   constructor(
     private _user : UserService,

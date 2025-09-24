@@ -5,7 +5,7 @@ import { AuthService } from 'src/app/core/services/auth.service';
 import { EMPTY, switchMap, take } from 'rxjs';
 import { MatDialogRef } from '@angular/material/dialog';
 import { AuthResponse } from 'src/app/core/models/auth-response.model';
-import { UserService } from 'src/app/core/services/users.service';
+import { ProfileService } from 'src/app/core/services/profile.service';
 
 @Component({
   selector: 'app-upload-image-dialog',
@@ -19,7 +19,7 @@ import { UserService } from 'src/app/core/services/users.service';
 export class UploadImageDialogComponent {
   
   constructor(
-    private _user : UserService,
+    private _profile : ProfileService,
     private _auth : AuthService,
     public dialogRef: MatDialogRef<UploadImageDialogComponent>,
   ){}
@@ -51,7 +51,7 @@ export class UploadImageDialogComponent {
       take(1),
       switchMap(user => {
         if(!user) return EMPTY;
-        return this._user.updateImage(user.id, this.selectedImage);
+        return this._profile.updateImage(user.id, this.selectedImage);
       })
     ).subscribe(
       res => {
@@ -61,6 +61,6 @@ export class UploadImageDialogComponent {
         this.dialogRef.close({ data : res.data });
       }
     )
-   }
+  }
 
 }

@@ -60,17 +60,23 @@ public class UserService {
         return UserDto.fromEntity(findUserDtoById(id));
     }
 
-    public UpdateProfileRequest updateUserProfile(Long id,  UpdateProfileRequest updateProfileRequest) {
-        User user = userRepository.findById(id).orElseThrow(()->new EntityNotFoundException("User with this id not found"));
-        user.setFirstName(updateProfileRequest.getFirstName());
-        user.setLastName(updateProfileRequest.getLastName());
-        Profile profile = user.getProfile();
-        profile.setAddress(updateProfileRequest.getAddress());
-        profile.setPhone(updateProfileRequest.getPhone());
-        profile.setPresentation(updateProfileRequest.getPresentation());
-        user.setProfile(profile);
-        userRepository.save(user);
-        return updateProfileRequest;
+    public UserDto updateUserProfile(Long id,  UpdateProfileRequest request) {
+        try{
+            User user = userRepository.findById(id).orElseThrow(()->new EntityNotFoundException("User with this id not found"));
+            user.setFirstName(request.getFirstName());
+            user.setLastName(request.getLastName());
+            Profile profile = user.getProfile();
+            profile.setAddress(request.getAddress());
+            profile.setPhone(request.getPhone());
+            profile.setPresentation(request.getPresentation());
+            user.setProfile(profile);
+            User updated =  userRepository.save(user);
+            return UserDto.fromEntity(updated);
+
+
+        }catch(Exception e){
+            throw new InvalidEntityException(e.getMessage());
+        }
     }
 
     public UserDto enableUser(Long id){
@@ -122,9 +128,9 @@ public class UserService {
             profile.setAddress(mappedUser.getAddress());
             profile.setPhone(mappedUser.getPhone());
             profile.setPresentation(mappedUser.getPresentation());
+            profile.setImage(fileName);
             user.setProfile(profile);
             user.setRoles("ROLE_" + mappedUser.getRoles());
-            user.setImage(fileName);
             user.setCompany(mappedUser.getCompany());
             userRepository.save(user);
             return UserDto.fromEntity(user);

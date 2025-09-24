@@ -3,6 +3,7 @@ package com.interviewApp.interviewApp.authentication;
 import com.interviewApp.interviewApp.entities.User;
 import com.interviewApp.interviewApp.repository.UserRepository;
 import com.interviewApp.interviewApp.security.JwtService;
+import com.interviewApp.interviewApp.services.ProfileService;
 import com.interviewApp.interviewApp.services.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -17,6 +18,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class AuthenticationService {
     private final UserService userService;
+    private final ProfileService profileService;
     private final UserRepository repository;
     private final JwtService jwtService;
     private final AuthenticationManager authenticationManager;
@@ -43,6 +45,7 @@ public class AuthenticationService {
                 .email(user.getEmail())
                 .token(jwtToken)
                 .profile_id(user.getProfile().getId())
+                .image(user.getProfile().getImage())
                 .build();
     }
 

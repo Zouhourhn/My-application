@@ -19,140 +19,147 @@
     </mat-card-header>
     <mat-card-content>
         @if(loading){
-            <app-loader></app-loader>
+        <app-loader></app-loader>
         }@else{
-            @if(filteredUsers.length == 0){
-                <app-empty-data></app-empty-data>
-            }@else{
-                <div class="table-responsive m-t-30">
-                    <mat-table #table [dataSource]="dataSource">
-                        <!-- Position Column -->
-                        <ng-container matColumnDef="name">
-                            <mat-header-cell *matHeaderCellDef class="f-w-600 mat-subtitle-1 f-s-14 p-l-0">
-                                {{ 'User' | translate }}
-                            </mat-header-cell>
-                            <mat-cell class="p-16 p-l-0" *matCellDef="let element" (click)="showDetails(element.id)"
-                                style="cursor: pointer;">
-                                <div class="d-flex align-items-center">
-                                    <img [src]="element.image ?? '../assets/images/profile/user-1.jpg'" [alt]="element.fullName"
-                                        width="40" style="aspect-ratio: 1/1;" class="rounded-circle" />
-                                    <div class="m-l-16">
-                                        <h6 class="mat-subtitle-1 f-s-14 f-w-600">
-                                            {{ element.fullName }}
-                                        </h6>
-                                    </div>
+        @if(filteredUsers.length == 0){
+        <app-empty-data></app-empty-data>
+        }@else{
+        <div class="table-responsive m-t-30">
+            <mat-table #table [dataSource]="dataSource">
+                <!-- Position Column -->
+                <ng-container matColumnDef="name">
+                    <mat-header-cell *matHeaderCellDef class="f-w-600 mat-subtitle-1 f-s-14 p-l-0">
+                        {{ 'User' | translate }}
+                    </mat-header-cell>
+                    <mat-cell class="p-16 p-l-0" *matCellDef="let element" (click)="showDetails(element.id)"
+                        style="cursor: pointer;">
+                        <div class="d-flex align-items-center">
+                            @if(element.image){
+                            <img src="{{filesUrl}}/{{element?.image}}" width="40" style="aspect-ratio: 1/1;"
+                                class="rounded-circle" />
+                            }@else{
+                            <img src="../assets/images/profile/user-1.jpg" width="40"
+                                style="aspect-ratio: 1/1;" class="rounded-circle" />
+                            }
+                            <div class="m-l-16">
+                                <h6 class="mat-subtitle-1 f-s-14 f-w-600">
+                                    {{ element.fullName }}
+                                </h6>
+                            </div>
+                        </div>
+                    </mat-cell>
+                </ng-container>
+
+                <!-- Name Column -->
+                <ng-container matColumnDef="email">
+                    <mat-header-cell *matHeaderCellDef class="f-w-600 mat-subtitle-1 f-s-14">
+                        {{ 'Email' | translate }}
+                    </mat-header-cell>
+                    <mat-cell class="p-16" *matCellDef="let element" class="mat-body-1">
+                        {{ element.email }}</mat-cell>
+                </ng-container>
+
+                <!-- Weight Column -->
+                <ng-container matColumnDef="createdAt">
+                    <mat-header-cell *matHeaderCellDef class="f-w-600 mat-subtitle-1 f-s-14">
+                        {{ 'Creation date' | translate }}
+                    </mat-header-cell>
+                    <mat-cell class="p-16" *matCellDef="let element">
+                        {{ element.createdAt | date : 'dd/MM/yyyy'}}
+                    </mat-cell>
+                </ng-container>
+
+                <ng-container matColumnDef="roles">
+                    <mat-header-cell *matHeaderCellDef class="f-w-600 mat-subtitle-1 f-s-14">
+                        {{ 'Role' | translate }}
+                    </mat-header-cell>
+                    <mat-cell class="p-16" *matCellDef="let element">
+                        <div class="d-flex gap-8" style="flex-wrap: wrap;">
+
+                            <span
+                                class="bg-light-{{ element.roles == 'ADMIN' ? 'primary' : 'error' }} text-{{ element.roles == 'ADMIN' ? 'primary' : 'error' }} rounded f-w-600 p-6 p-y-2 f-s-12">
+                                {{ element.roles }}
+                            </span>
+
+                        </div>
+                    </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="enabled">
+                    <mat-header-cell *matHeaderCellDef class="f-w-600 mat-subtitle-1 f-s-14">
+                        {{ 'Status' | translate }}
+                    </mat-header-cell>
+                    <mat-cell class="p-16" *matCellDef="let element">
+                        <div class="d-flex gap-8" style="flex-wrap: wrap;">
+
+                            <span
+                                class="bg-light-{{ element.enabled ? 'success' : 'error' }} text-{{ element.enabled ? 'success' : 'error' }} rounded f-w-600 p-6 p-y-2 f-s-12">
+                                {{ element.enabled ? 'Enabled' : 'Disabled' }}
+                            </span>
+
+                        </div>
+                    </mat-cell>
+                </ng-container>
+
+                <!-- Symbol Column -->
+                <ng-container matColumnDef="actions">
+                    <mat-header-cell *matHeaderCellDef class="f-w-600 mat-subtitle-1 f-s-14 text-right p-r-0">
+                        {{ 'Actions' | translate }}
+                    </mat-header-cell>
+                    <mat-cell class="p-16 mat-body-1 p-r-0 text-right" *matCellDef="let element">
+                        <button mat-icon-button [matMenuTriggerFor]="menu">
+                            <mat-icon>
+                                <i-tabler name="dots" class="icon-20"></i-tabler>
+                            </mat-icon>
+                        </button>
+                        <mat-menu #menu="matMenu" class="cardWithShadow" xPosition="before">
+                            @if(showDetailsButton){
+                            <button mat-menu-item (click)="showDetails(element.id)">
+                                <div class="d-flex align-items-center gap-4">
+                                    <i-tabler name="eye"></i-tabler>
+                                    <span class="f-s-14">{{ 'Details' | translate }}</span>
                                 </div>
-                            </mat-cell>
-                        </ng-container>
-        
-                        <!-- Name Column -->
-                        <ng-container matColumnDef="email">
-                            <mat-header-cell *matHeaderCellDef class="f-w-600 mat-subtitle-1 f-s-14">
-                                {{ 'Email' | translate }}
-                            </mat-header-cell>
-                            <mat-cell class="p-16" *matCellDef="let element" class="mat-body-1">
-                                {{ element.email }}</mat-cell>
-                        </ng-container>
-        
-                        <!-- Weight Column -->
-                        <ng-container matColumnDef="createdAt">
-                            <mat-header-cell *matHeaderCellDef class="f-w-600 mat-subtitle-1 f-s-14">
-                                {{ 'Creation date' | translate }}
-                            </mat-header-cell>
-                            <mat-cell class="p-16" *matCellDef="let element">
-                                {{ element.createdAt | date : 'dd/MM/yyyy'}}
-                            </mat-cell>
-                        </ng-container>
-        
-                        <ng-container matColumnDef="roles">
-                            <mat-header-cell *matHeaderCellDef class="f-w-600 mat-subtitle-1 f-s-14">
-                                {{ 'Role' | translate }}
-                            </mat-header-cell>
-                            <mat-cell class="p-16" *matCellDef="let element">
-                                <div class="d-flex gap-8" style="flex-wrap: wrap;">
-                                    
-                                    <span class="bg-light-{{ element.roles == 'ADMIN' ? 'primary' : 'error' }} text-{{ element.roles == 'ADMIN' ? 'primary' : 'error' }} rounded f-w-600 p-6 p-y-2 f-s-12">
-                                        {{ element.roles }}
-                                    </span>
-                                    
+                            </button>
+                            }
+                            <button mat-menu-item (click)="addUser('update',element)">
+                                <div class="d-flex align-items-center gap-4">
+                                    <i-tabler name="pencil"></i-tabler>
+                                    <span class="f-s-14">{{ 'Update' | translate }}</span>
                                 </div>
-                            </mat-cell>
-                        </ng-container>
-                        <ng-container matColumnDef="enabled">
-                            <mat-header-cell *matHeaderCellDef class="f-w-600 mat-subtitle-1 f-s-14">
-                                {{ 'Status' | translate }}
-                            </mat-header-cell>
-                            <mat-cell class="p-16" *matCellDef="let element">
-                                <div class="d-flex gap-8" style="flex-wrap: wrap;">
-                                    
-                                    <span class="bg-light-{{ element.enabled ? 'success' : 'error' }} text-{{ element.enabled ? 'success' : 'error' }} rounded f-w-600 p-6 p-y-2 f-s-12">
-                                        {{ element.enabled ? 'Enabled' : 'Disabled' }}
-                                    </span>
-                                    
+                            </button>
+                            <button mat-menu-item (click)="enableUser(element.id)">
+                                <div class="d-flex align-items-center gap-4">
+                                    <i-tabler name="user-off"></i-tabler>
+                                    <span class="f-s-14">{{ 'Disable' | translate }}</span>
                                 </div>
-                            </mat-cell>
-                        </ng-container>
-        
-                        <!-- Symbol Column -->
-                        <ng-container matColumnDef="actions">
-                            <mat-header-cell *matHeaderCellDef class="f-w-600 mat-subtitle-1 f-s-14 text-right p-r-0">
-                                {{ 'Actions' | translate }}
-                            </mat-header-cell>
-                            <mat-cell class="p-16 mat-body-1 p-r-0 text-right" *matCellDef="let element">
-                                <button mat-icon-button [matMenuTriggerFor]="menu">
-                                    <mat-icon>
-                                        <i-tabler name="dots" class="icon-20"></i-tabler>
-                                    </mat-icon>
-                                </button>
-                                <mat-menu #menu="matMenu" class="cardWithShadow" xPosition="before">
-                                    @if(showDetailsButton){
-                                        <button mat-menu-item (click)="showDetails(element.id)">
-                                            <div class="d-flex align-items-center gap-4">
-                                                <i-tabler name="eye"></i-tabler>
-                                                <span class="f-s-14">{{ 'Details' | translate }}</span>
-                                            </div>
-                                        </button>
-                                    }
-                                    <button mat-menu-item (click)="addUser('update',element)">
-                                        <div class="d-flex align-items-center gap-4">
-                                            <i-tabler name="pencil"></i-tabler>
-                                            <span class="f-s-14">{{ 'Update' | translate }}</span>
-                                        </div>
-                                    </button>
-                                    <button mat-menu-item (click)="enableUser(element.id)">
-                                        <div class="d-flex align-items-center gap-4">
-                                            <i-tabler name="user-off"></i-tabler>
-                                            <span class="f-s-14">{{ 'Disable' | translate }}</span>
-                                        </div>
-                                    </button>
-                                    @if(role == "Admin"){
-                                    <button mat-menu-item (click)="changeRole(element)">
-                                        <div class="d-flex align-items-center gap-4">
-                                            <i-tabler name="switch-3"></i-tabler>
-                                            <span class="f-s-14">{{ 'Change role' | translate }}</span>
-                                        </div>
-                                    </button>
-                                    }
-                                    @if(role == "Admin"){
-                                    <button mat-menu-item (click)="updateAvatar(element)">
-                                        <div class="d-flex align-items-center gap-4">
-                                            <i-tabler name="photo-edit"></i-tabler>
-                                            <span class="f-s-14">{{ 'Update image' | translate }}</span>
-                                        </div>
-                                    </button>
-                                    }
-                                </mat-menu>
-                            </mat-cell>
-                        </ng-container>
-        
-                        <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
-                        <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
-                    </mat-table>
-        
-                    <mat-paginator #paginator [pageSize]="5" [pageSizeOptions]="[5, 10, 20]">
-                    </mat-paginator>
-                </div>
-            }
+                            </button>
+                            @if(role == "Admin"){
+                            <button mat-menu-item (click)="changeRole(element)">
+                                <div class="d-flex align-items-center gap-4">
+                                    <i-tabler name="switch-3"></i-tabler>
+                                    <span class="f-s-14">{{ 'Change role' | translate }}</span>
+                                </div>
+                            </button>
+                            }
+                            @if(role == "Admin"){
+                            <button mat-menu-item (click)="updateAvatar(element)">
+                                <div class="d-flex align-items-center gap-4">
+                                    <i-tabler name="photo-edit"></i-tabler>
+                                    <span class="f-s-14">{{ 'Update image' | translate }}</span>
+                                </div>
+                            </button>
+                            }
+                        </mat-menu>
+                    </mat-cell>
+                </ng-container>
+
+                <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
+            </mat-table>
+
+            <mat-paginator #paginator [pageSize]="5" [pageSizeOptions]="[5, 10, 20]">
+            </mat-paginator>
+        </div>
+        }
         }
     </mat-card-content>
 </mat-card>

@@ -166,7 +166,11 @@
   <!-- profile Dropdown -->
   <!-- --------------------------------------------------------------- -->
   <button mat-icon-button [matMenuTriggerFor]="profilemenu" aria-label="Notifications">
-    <img src="/assets/images/svgs/icon-account.svg" class="rounded-circle object-cover icon-35 profile-dd" style="width: 35px;height: 35px;aspect-ratio: 1/1;" />
+    @if(currentUser?.image){
+      <img src="{{filesUrl}}/{{currentUser?.image}}" class="rounded-circle object-cover icon-35 profile-dd" style="width: 35px;height: 35px;aspect-ratio: 1/1;" />
+    }@else{
+      <img src="./assets/images/profile/user-1.jpg" class="rounded-circle object-cover icon-35 profile-dd" style="width: 35px;height: 35px;aspect-ratio: 1/1;" />
+    }
   </button>
   <mat-menu #profilemenu="matMenu" class="topbar-dd cardWithShadow">
     <ng-scrollbar class="position-relative" style="height: 647px">
@@ -174,7 +178,11 @@
         <h6 class="f-s-16 f-w-600 m-0 mat-subtitle-1">{{ 'User Profile' | translate }}</h6>
         @if(currentUser){
           <div class="d-flex align-items-center p-b-24 b-b-1 m-t-16">
-            <img src="/assets/images/svgs/icon-account.svg" class="rounded-circle" style="width: 95px;height: 95px;aspect-ratio: 1/1;" />
+            @if(currentUser?.image){
+              <img src="{{filesUrl}}/{{currentUser?.image}}" class="rounded-circle" style="width: 95px;height: 95px;aspect-ratio: 1/1;" />
+            }@else{
+              <img src="./assets/images/profile/user-1.jpg" class="rounded-circle" style="width: 95px;height: 95px;aspect-ratio: 1/1;" />
+            }
             <div class="m-l-16">
               <h6 class="f-s-14 f-w-600 m-0 mat-subtitle-1"> {{ currentUser.fullName }} </h6>
               <!-- <span class="f-s-14 d-block m-b-4">{{ currentUser!.roles[0] }}</span> -->

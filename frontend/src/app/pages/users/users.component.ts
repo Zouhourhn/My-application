@@ -37,7 +37,7 @@ export class UsersComponent implements OnInit, AfterViewInit{
     private _route : ActivatedRoute
   ){}
 
-  imagesUrl = environment.userImagesUrl;
+  filesUrl = environment.filesUrl;
   displayedColumns: string[] = ['name','email','enabled', 'createdAt', 'roles', 'actions'];
   users : User[] = [];
   filteredUsers : User[] = [];
@@ -197,7 +197,7 @@ export class UsersComponent implements OnInit, AfterViewInit{
     dialogRef.afterClosed().subscribe(
       result => {
         const index = this.users.findIndex(user => user.id === user.id);
-        this.users[index].image = `${this.imagesUrl}/${result.data}`;
+        this.users[index].image = `${this.filesUrl}/${result.data}`;
         this.filteredUsers = this.users;
         this.refreshMatTable(this.filteredUsers);
       }

@@ -67,7 +67,6 @@ public class InitDbService {
             user.setEnabled(true);
             Profile profile = new Profile();
             profile.setPresentation("Admin");
-            profile.setImage("Admin");
             profile.setPhone("9999999");
             profile.setAddress("Admin address");
             user.setProfile(profile);
@@ -88,7 +87,6 @@ public class InitDbService {
             user.setEnabled(true);
             Profile profile = new Profile();
             profile.setPresentation("User");
-            profile.setImage("User");
             profile.setPhone("9999999");
             profile.setAddress("User address");
             user.setProfile(profile);
@@ -107,7 +105,6 @@ public class InitDbService {
             user.setEnabled(true);
             Profile profile = new Profile();
             profile.setPresentation("User");
-            profile.setImage("User");
             profile.setPhone("9999999");
             profile.setAddress("User address");
             user.setProfile(profile);
@@ -126,7 +123,6 @@ public class InitDbService {
             user.setEnabled(true);
             Profile profile = new Profile();
             profile.setPresentation("User");
-            profile.setImage("User");
             profile.setPhone("9999999");
             profile.setAddress("User address");
             user.setProfile(profile);
@@ -147,7 +143,6 @@ public class InitDbService {
             user.setEnabled(true);
             Profile profile = new Profile();
             profile.setPresentation("Recruteur");
-            profile.setImage("Recruteur");
             profile.setPhone("9999999");
             profile.setAddress("recruteur address");
             user.setProfile(profile);

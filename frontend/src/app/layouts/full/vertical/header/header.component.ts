@@ -118,7 +118,7 @@ export class HeaderComponent implements OnInit{
 
   showFiller = false;
 
-  imagesUrl = environment.userImagesUrl;
+  filesUrl = environment.filesUrl;
   serverNotifications : NotificationsData;
   notifications$ = this._notificationService.notifications$;
   loading$ = this._notificationService.loading$;

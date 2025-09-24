@@ -75,7 +75,6 @@ export class UpdateUserDetailsDialogComponent implements OnInit{
     this._auth.authenticatedUser$.pipe(
       take(1),
       switchMap(user => {
-        console.log(this.form.value)
         if(!user) return EMPTY;
         return this._user.updateProfile(user?.id, this.form.value)
       })

@@ -1,7 +1,7 @@
 import { Component, Inject, Optional } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { UserService } from 'src/app/core/services/users.service';
 import { SharedModule } from '../../shared/shared.module';
+import { ProfileService } from 'src/app/core/services/profile.service';
 
 @Component({
   selector: 'app-update-user-image',
@@ -15,7 +15,7 @@ import { SharedModule } from '../../shared/shared.module';
 export class UpdateUserImageComponent {
 
   constructor(
-      private _user : UserService,
+      private _profile : ProfileService,
       public dialogRef: MatDialogRef<UpdateUserImageComponent>,
       @Optional() @Inject(MAT_DIALOG_DATA) public data: any,
     ){}
@@ -44,10 +44,9 @@ export class UpdateUserImageComponent {
   
     handleUpload(){
       if(!this.data.userID) return;
-      this._user.updateImage(this.data.userID, this.selectedImage).subscribe(
+      this._profile.updateImage(this.data.userID, this.selectedImage).subscribe(
         res => {
           this.dialogRef.close({ data : res.data });
-          console.log(res);
         }
       )
     }

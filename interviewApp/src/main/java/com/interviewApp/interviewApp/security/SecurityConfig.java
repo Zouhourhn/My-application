@@ -38,7 +38,7 @@ public class SecurityConfig {
         http.authorizeHttpRequests(authz -> {
                     authz.requestMatchers("/api/v1/auth/**",
                                     "/ws/**",
-                                    "/api/v1/category/**").permitAll()
+                                    "/api/files/**").permitAll()
                             .anyRequest().authenticated();
                 }
         );

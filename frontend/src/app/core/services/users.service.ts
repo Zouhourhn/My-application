@@ -56,21 +56,7 @@ export class UserService {
   }
   
   updateUser(id : string, data : any) {
-    return this._http.put<ApiResponse<User>>(`${this.baseUrl}/${id}`, data).pipe(
-      map(res=>({
-        ...res,
-        data : {
-          ...res.data!,
-          image: `${environment.userImagesUrl}/${res.data!.image}`
-        }
-      }))
-    );
-  }
-
-  updateImage(id : string, file : File){
-    const formData = new FormData();
-    formData.append('image', file)
-    return this._http.patch<ApiResponse<string>>(`${this.baseUrl}/${id}/avatar`, formData)
+    return this._http.put<ApiResponse<User>>(`${this.baseUrl}/${id}`, data);
   }
 
   //switchRoles
@@ -138,39 +124,15 @@ export class UserService {
       if (filter.roles) url += `roles=${filter.roles.join('-')}&`;
     }
 
-    return this._http.get<ApiResponse<{ users :  User[], total : number}>>(`${url}`).pipe(
-      map(res => {
-        return {
-          data : {
-            ...res.data,
-            users : res.data?.users.map(user => ({ ...user, image: `${environment.userImagesUrl}/${user.image}` }))
-          },
-          message : res.message
-        }
-      })
-    );
+    return this._http.get<ApiResponse<{ users :  User[], total : number}>>(`${url}`);
   }
   findMyClients(id : string){
     let url = `${this.baseUrl}/${id}/clients`;
-    return this._http.get<ApiResponse<User[]>>(`${url}`).pipe(
-      map(res => {
-        return {
-          data : res.data?.map(user => ({ ...user, image: `${environment.userImagesUrl}/${user.image}`})),
-          message : res.message
-        }
-      })
-    );
+    return this._http.get<ApiResponse<User[]>>(`${url}`);
   }
   findTeamLeaderClients(id : string){
     let url = `${this.baseUrl}/leader/${id}/clients`;
-    return this._http.get<ApiResponse<User[]>>(`${url}`).pipe(
-      map(res => {
-        return {
-          data : res.data?.map(user => ({ ...user, image: `${environment.userImagesUrl}/${user.image}`})),
-          message : res.message
-        }
-      })
-    );
+    return this._http.get<ApiResponse<User[]>>(`${url}`);
   }
   filter(data : any){
     return this._http.post(`${this.baseUrl}/filter`, data);
@@ -187,31 +149,20 @@ export class UserService {
     return this._http.get<ApiResponse<User>>(`${url}`)
   }
   getallEngineer() {
-    return this._http.get<User[]>(`${this.baseUrl}/getAllEng`).pipe(
-      map((users: any) => users.map((user : any) => ({ ...user, image: `${environment.userImagesUrl}/${user.image}` })))
-    );
-
+    return this._http.get<User[]>(`${this.baseUrl}/getAllEng`);
   }
   getEngineer(){
-    return this._http.get<User[]>(`${this.baseUrl}/getEngi`).pipe(
-      map(users => users.map(user => ({ ...user, image: `${environment.userImagesUrl}/${user.image}` })))
-    )
+    return this._http.get<User[]>(`${this.baseUrl}/getEngi`);
   }
   getAllEngineersAndTeamLeaders(){
-    return this._http.get<User[]>(`${this.baseUrl}/getAllEngineersAndTeamLeaders`).pipe(
-      map(users => users.map(user => ({ ...user, image: `${environment.userImagesUrl}/${user.image}` })))
-    )
+    return this._http.get<User[]>(`${this.baseUrl}/getAllEngineersAndTeamLeaders`);
   }
   getallCient(){
-    return this._http.get<[]>(`${this.baseUrl}/getAllClient`).pipe(
-      map((users: any) => users.map((user : any) => ({ ...user, image: `${environment.userImagesUrl}/${user.image}` })))
-    );
+    return this._http.get<[]>(`${this.baseUrl}/getAllClient`);
 
   }
   getallTeamLeader(){
-    return this._http.get<[]>(`${this.baseUrl}/getAllTeamLeader`).pipe(
-      map(users => users.map((user : any) => ({ ...user, image: `${environment.userImagesUrl}/${user.image}` })))
-    );
+    return this._http.get<[]>(`${this.baseUrl}/getAllTeamLeader`);
 
   }
   sendMail(data : any){

@@ -33,7 +33,7 @@ export class AccountSettingsProfileComponent implements OnInit {
   ){}
 
   currentUserImage : string | null = null;
-  imagesUrl = environment.userImagesUrl;
+  filesUrl = environment.filesUrl;
   currentUser : any | null = null;
   loading = false;
 
@@ -61,14 +61,15 @@ export class AccountSettingsProfileComponent implements OnInit {
 
     dialogRef.afterClosed().subscribe((result) => {
       if(!result || !result.event) return;
-      this.currentUser = result.event
+      // console.log(result.event)
+      this.currentUser = { ...this.currentUser, ...result.event }
     })
   }
 
   changeImage(){
     const dialogRef = this.dialog.open(UploadImageDialogComponent, {});
     dialogRef.afterClosed().subscribe((result) => {
-      if(!result || !result.data) return;
+      if(!result) return;
       this.currentUserImage = result.data
     })            
   }

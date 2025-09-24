@@ -40,25 +40,24 @@ export class AddUserDialogComponent {
       password : ['', this.data.action == 'Add' ?[Validators.required, Validators.minLength(6)] : null],
       confirmPassword : ['', this.data.action == 'Add' ? [Validators.required, Validators.minLength(6)] : null],
       roles : ['', [Validators.required, Validators.minLength(1)]],
-      // DateOfBirth : ['', Validators.required],
-      // hiringDate : ['', Validators.required],
       address : [''],
       presentation : [''],
+      grade : [''],
+      company : [''],
     })
     if(this.data.action == 'update'){
       // this.selectedImagePreview = `${environment.userImagesUrl}/${this.data.image}`;
       this._user.findById(this.data.id).subscribe(
         res=>{
         this.form.patchValue({ 
-        firstName : res.data!.firstName,
-        lastName : res.data!.lastName,
-        // email : this.data.email, 
-        phone : this.data.phone, 
-        // roles : this.data.roles,
-        // DateOfBirth : this.data.DateOfBirth,
-        // hiringDate : this.data.hiringDate,
-        address : this.data.address,
-        presentation : res.data!.presentation
+          firstName : res.data!.firstName,
+          lastName : res.data!.lastName,
+          phone : this.data.phone, 
+          address : this.data.address,
+          presentation : res.data!.presentation,
+          roles : res.data!.roles,
+          grade : res.data!.grade,
+          company : res.data!.company
       });
       }
       )
@@ -75,15 +74,27 @@ export class AddUserDialogComponent {
       this._message.showErrorMessage('Please provide all fields');
       return;
     }
-    // const formData = new FormData;
-    // Object.keys(this.form.value).forEach(key => {
-    //   formData.append(key, this.form.value[key]);
-    // });
-    // if(this.userImage){
-    //   formData.append('image', this.userImage);
-    // }
-
+    if(this.userImage){
+      this._message.showErrorMessage("Image is required");
+    }
+    let payload : any = {
+      firstName : this.form.value.firstName,
+      lastName : this.form.value.lastName,
+      phone : this.form.value.phone,
+      address : this.form.value.address,
+      presentation : this.form.value.presentation,
+      company : this.form.value.company,
+      grade : this.form.value.grade
+    }
     if(this.data.action === 'Add'){
+      payload = { 
+        ...payload,
+        password : this.form.value.password,
+        email : this.form.value.email
+      }
+      const formData = new FormData;
+      formData.append('image', this.userImage);
+      formData.append("user", JSON.stringify(payload));
       this._user.addUser(this.form.value).subscribe(
         res => {
           this.dialogRef.close({ data : res.data, action :'add' })
@@ -91,16 +102,10 @@ export class AddUserDialogComponent {
         }
       )
     }else{
-      const updates = { 
-        firstName : this.form.value.firstName, 
-        lastName : this.form.value.lastName, 
-        phone : this.form.value.phone,
-        address : this.form.value.address,
-        emil : this.form.value.email,
-        presentation : this.form.value.company,
-        // DateOfBirth : this.form.value.DateOfBirth
-      };
-      this._user.updateUser(this.data._id, updates).subscribe(
+      const formData = new FormData;
+      formData.append('image', this.userImage);
+      formData.append("user", JSON.stringify(payload));
+      this._user.updateUser(this.data._id, formData).subscribe(
         res => {
           this.dialogRef.close({ data : res.data, action :'update' })
           this._message.showSuccessMessage(res.message);
