@@ -45,7 +45,7 @@ export class ApplicationsComponent implements OnInit{
   currentRole : string | any;
   applications : Application[] = [];
   filteredApplications : Application[] = [];
-  displayedColumns: string[] = ['user', 'date','status','recruteur', 'actions'];
+  displayedColumns: string[] = ['offre', 'user','status','recruteur', 'actions'];
   loading = true;
   currentUserId : string;
   title = "Applications";

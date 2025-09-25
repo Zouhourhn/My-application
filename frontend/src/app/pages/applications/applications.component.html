@@ -16,9 +16,20 @@
         }@else{
         <div class="table-responsive">
             <table mat-table [dataSource]="dataSource" class="w-100 f-w-500 no-wrap">
+                <ng-container matColumnDef="offre">
+                    <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">{{ 'Offre' | translate }}</th>
+                    <td mat-cell *matCellDef="let element" (click)="showDetails(element.id)" style="cursor: pointer;">
+                        <div class="d-flex flex-column gap-8">
+                            <span style="text-wrap: wrap;">
+                                {{ element.offre?.title }}
+                            </span>
+                            <span class="f-s-12">{{ element.createdAt | date : 'dd/MM/yyyy' }}</span>
+                        </div>
+                    </td>
+                </ng-container>
                 <ng-container matColumnDef="user">
                     <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">{{ 'User' | translate }}</th>
-                    <td mat-cell *matCellDef="let element" (click)="showDetails(element.id)" style="cursor: pointer;">
+                    <td mat-cell *matCellDef="let element" style="cursor: pointer;">
                         <div class="d-flex flex-column gap-8">
                             <span matTooltip="{{ element.title }}" style="text-wrap: wrap;">
                                 {{ element.user?.firstName }} {{ element.user?.lastName }}
@@ -26,13 +37,6 @@
                         </div>
                     </td>
                 </ng-container>
-                <ng-container matColumnDef="date">
-                    <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">{{ 'Date' | translate }}</th>
-                    <td mat-cell *matCellDef="let element" class="f-s-14">
-                        {{ element.createdAt | date : 'dd/MM/yyyy' }}
-                    </td>
-                </ng-container>
-
                 <ng-container matColumnDef="status">
                     <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">{{ 'Status' | translate }}</th>
                     <td mat-cell *matCellDef="let element" class="f-s-14">
