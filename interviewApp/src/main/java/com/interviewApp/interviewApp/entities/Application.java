@@ -5,6 +5,8 @@ import com.interviewApp.interviewApp.entities.User;
 import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @AllArgsConstructor
@@ -31,11 +33,11 @@ public class Application {
     @JoinColumn(name = "offre_id", nullable = false)
     private Offre offre;
 
-    @OneToOne(mappedBy = "application", cascade = CascadeType.ALL)
-    private Entretien entretien;
+    @OneToMany(mappedBy = "application", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Entretien> entretiens = new ArrayList<>();
 
-    @OneToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "curriculum_id", referencedColumnName = "id")
+    @ManyToOne
+    @JoinColumn(name = "curriculum_id") // many applications can share the same CV
     private Curriculum curriculum;
 
     @PrePersist

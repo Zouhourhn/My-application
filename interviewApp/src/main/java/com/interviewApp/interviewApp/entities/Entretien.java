@@ -21,8 +21,8 @@ public class Entretien {
     private String type;
     private String comment;
 
-    @OneToOne
-    @JoinColumn(name = "application_id", referencedColumnName = "id", unique = true, nullable = false)
+    @ManyToOne
+    @JoinColumn(name = "application_id", nullable = false)
     private Application application;
 
 
