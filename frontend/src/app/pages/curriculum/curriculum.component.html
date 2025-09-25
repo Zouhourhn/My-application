@@ -37,12 +37,9 @@
                 <ng-container matColumnDef="visibility">
                     <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">{{ 'Visibility' | translate }}</th>
                     <td mat-cell *matCellDef="let element" class="f-s-14">
-                        @if(element.visibility){
-                        <i-tabler name="eye"></i-tabler>
-                        }
-                        @if(!element.visibility){
-                        <i-tabler name="eye-off"></i-tabler>
-                        }
+                        <span class="bg-light-{{ element.visibility ? 'success' : 'error' }} text-{{ element.visibility ? 'success' : 'error' }} rounded f-w-600 p-6 p-y-2 f-s-12 m-r-4">
+                                {{ element.visibility ? 'Visible' : 'Invisible' }}
+                            </span>
                     </td>
                 </ng-container>
                 <ng-container matColumnDef="competences">
@@ -92,14 +89,6 @@
                                 </div>
                             </button>
                             }
-                            @if(currentRole[0] == 'USER'){
-                            <button mat-menu-item (click)="delete(element.id)">
-                                <div class="d-flex align-items-center gap-4">
-                                    <i-tabler name="trash"></i-tabler>
-                                    <span class="f-s-14">{{ 'Delete' | translate }}</span>
-                                </div>
-                            </button>
-                            }
                             <button mat-menu-item (click)="openPreview(element)">
                                 <div class="d-flex align-items-center gap-4">
                                     <i-tabler name="eye"></i-tabler>
@@ -112,6 +101,14 @@
                                     <span class="f-s-14">{{ 'Download' | translate }}</span>
                                 </div>
                             </button>
+                            @if(currentRole[0] == 'USER'){
+                            <button mat-menu-item (click)="delete(element.id)">
+                                <div class="d-flex align-items-center gap-4">
+                                    <i-tabler name="trash"></i-tabler>
+                                    <span class="f-s-14">{{ 'Delete' | translate }}</span>
+                                </div>
+                            </button>
+                            }
                         </mat-menu>
                     </td>
                 </ng-container>

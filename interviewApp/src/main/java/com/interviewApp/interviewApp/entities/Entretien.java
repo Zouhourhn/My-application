@@ -22,7 +22,7 @@ public class Entretien {
     private String comment;
 
     @OneToOne
-    @JoinColumn(name = "application_id", referencedColumnName = "id")
+    @JoinColumn(name = "application_id", referencedColumnName = "id", unique = true, nullable = false)
     private Application application;
 
 

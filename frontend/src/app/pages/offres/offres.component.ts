@@ -12,8 +12,8 @@ import { MessageService } from 'src/app/core/services/message.service';
 import { OffreService } from 'src/app/core/services/offre.service';
 import { AddCcompetenceDialogComponent } from 'src/app/shared/dialogs/add-competence-dialog/add-competence-dialog.component';
 import { AddOffreDialogComponent } from 'src/app/shared/dialogs/add-offre-dialog/add-offre-dialog.component';
+import { ApplyApplicationDialogComponent } from 'src/app/shared/dialogs/apply-application-dialog/apply-application-dialog.component';
 import { ConfirmDeleteDialogComponent } from 'src/app/shared/dialogs/confirm-delete-dialog/confirm-delete-dialog.component';
-import { OffreApplicationsDialogComponent } from 'src/app/shared/dialogs/offre-applications-dialog/offre-applications-dialog.component';
 import { OffreDetailsDialogComponent } from 'src/app/shared/dialogs/offre-details-dialog/offre-details-dialog.component';
 import { SharedModule } from 'src/app/shared/shared/shared.module';
 
@@ -108,20 +108,34 @@ export class OffresComponent implements OnInit{
             this.refreshMatTable(this.filteredOffres);
           }
       )
-      })
+    })
   }
 
-  apply(offerId : string){
-    this._application.apply(offerId, this.currentUserId).subscribe(
-        res=>{
-          this._message.showSuccessMessage(res.message);
-          const index = this.offres.findIndex(o => o.id === offerId);
-          this.offres[index].applications = [ ...this.offres[index].applications, res.data ]
+  apply(offer : Offre){
+    const dialogRef = this.dialog.open(ApplyApplicationDialogComponent, { data : { offer }, width : '700px' });
+      dialogRef.afterClosed().subscribe((result) => {
+        //handle delete here
+        if(!result || !result.event) return;
+        if(result.event.answer == false) return;
+        const index = this.offres.findIndex(o => o.id == offer.id);
+        if(index != -1){
+          console.log("index found");
+          this.offres[index].applications = [ ...this.offres[index].applications, result.event ]
           this.offres = [ ...this.offres ]
           this.filteredOffres = this.offres;
           this.refreshMatTable(this.filteredOffres)
         }
-      )
+      })
+    // this._application.apply(offerId, this.currentUserId).subscribe(
+    //     res=>{
+    //       this._message.showSuccessMessage(res.message);
+    //       const index = this.offres.findIndex(o => o.id === offerId);
+    //       this.offres[index].applications = [ ...this.offres[index].applications, res.data ]
+    //       this.offres = [ ...this.offres ]
+    //       this.filteredOffres = this.offres;
+    //       this.refreshMatTable(this.filteredOffres)
+    //     }
+    //   )
   }
 
   cancel(offerId : string){
@@ -138,7 +152,7 @@ export class OffresComponent implements OnInit{
   }
 
   seeApplications(offreId : string){
-    this._router.navigate([this.currentRole[0].toLowerCase(), 'offres', offreId, 'applications'])
+    this._router.navigate([this.currentRole.toLowerCase(), 'offres', offreId, 'applications'])
   }
 
 

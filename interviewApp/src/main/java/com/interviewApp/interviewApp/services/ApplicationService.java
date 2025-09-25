@@ -1,13 +1,16 @@
 package com.interviewApp.interviewApp.services;
 
 import com.interviewApp.interviewApp.dtos.ApplicationDto;
+import com.interviewApp.interviewApp.dtos.ApplyApplicationRequest;
 import com.interviewApp.interviewApp.dtos.OfferWithApplicationsDto;
 import com.interviewApp.interviewApp.entities.Application;
+import com.interviewApp.interviewApp.entities.Curriculum;
 import com.interviewApp.interviewApp.entities.Offre;
 import com.interviewApp.interviewApp.entities.User;
 import com.interviewApp.interviewApp.exception.EntityNotFoundException;
 import com.interviewApp.interviewApp.exception.InvalidEntityException;
 import com.interviewApp.interviewApp.repository.ApplicationRepository;
+import com.interviewApp.interviewApp.repository.CurriculumRepository;
 import com.interviewApp.interviewApp.repository.OffreRepository;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -31,6 +34,8 @@ public class ApplicationService {
     private UserService userService;
     @Autowired
     private OffreRepository offreRepository;
+    @Autowired
+    private CurriculumRepository curriculumRepository;
 
     public Application findById(Long id) {
         return  applicationRepository.findById(id).orElseThrow(()->new EntityNotFoundException("Application not found"));
@@ -57,17 +62,20 @@ public class ApplicationService {
         return applicationRepository.findByUser(userId).stream().map(ApplicationDto::fromEntity).toList();
     }
 
-    public ApplicationDto create(Long offerId, Long userId){
-        List<Application> applications = applicationRepository.findByOfferAndUser(offerId, userId);
+    public ApplicationDto create(ApplyApplicationRequest request){
+        List<Application> applications = applicationRepository.findByOfferAndUser(request.getOfferId(), request.getUserId());
         if(!applications.isEmpty()){
             throw new InvalidEntityException("Your application is already saved");
         }
         Application application = new Application();
-        User user = userService.findUserDtoById(userId);
-        Offre offre = offreRepository.findById(offerId).orElseThrow(()->new EntityNotFoundException("Offre not found"));
+        User user = userService.findUserDtoById(request.getUserId());
+        Offre offre = offreRepository.findById(request.getOfferId()).orElseThrow(()->new EntityNotFoundException("Offre not found"));
         application.setUser(user);
         application.setOffre(offre);
         application.setStatus("Pending");
+        Curriculum curriculum = curriculumRepository.findById(request.getCvId()).orElseThrow(()->new EntityNotFoundException("Curriculum not found"));
+        application.setCurriculum(curriculum);
+        application.setComment(request.getComment());
         applicationRepository.save(application);
         return ApplicationDto.fromEntity(application);
     }

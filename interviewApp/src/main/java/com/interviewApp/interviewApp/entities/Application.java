@@ -34,6 +34,10 @@ public class Application {
     @OneToOne(mappedBy = "application", cascade = CascadeType.ALL)
     private Entretien entretien;
 
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "curriculum_id", referencedColumnName = "id")
+    private Curriculum curriculum;
+
     @PrePersist
     public void prePersist() {
         createdAt = LocalDateTime.now();

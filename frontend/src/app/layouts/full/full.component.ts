@@ -4,7 +4,7 @@ import { Subscription } from 'rxjs';
 import { MatSidenav, MatSidenavContent } from '@angular/material/sidenav';
 import { CoreService } from 'src/app/core/services/core.service';
 import { AppSettings } from 'src/app/config';
-import { filter, map, switchMap, take } from 'rxjs/operators';
+import { filter, map, switchMap, take, tap } from 'rxjs/operators';
 import { NavigationEnd, Router } from '@angular/router';
 import { navItems } from './vertical/sidebar/sidebar-data';
 import { NavService } from '../../core/services/nav.service';
@@ -226,8 +226,13 @@ export class FullComponent implements OnInit {
       });
   }
 
-  authenticatedUser$ = this._auth.authenticatedUser$;
-  imagesUrl = environment.userImagesUrl;
+  authenticatedUser$ = this._auth.authenticatedUser$.pipe(
+    tap(user => {
+      console.log("user from full", user)
+    })
+  );
+  filesUrl = environment.filesUrl;
+
 
   showNavItem(item: NavItem) {
     if(item.roles?.includes('ALL')) return true;

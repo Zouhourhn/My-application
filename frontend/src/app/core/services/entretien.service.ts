@@ -34,6 +34,10 @@ export class EntretienService {
         return this._http.get<ApiResponse<Entretien[]>>(`${this.baseUrl}/recruteur/${recruteurId}`)
     }
 
+    findByApplication(applicationId : string){
+        return this._http.get<ApiResponse<Entretien>>(`${this.baseUrl}/application/${applicationId}`);
+    }
+
     delete(id : string){
         return this._http.delete<ApiResponse<Entretien>>(`${this.baseUrl}/${id}`)
     }

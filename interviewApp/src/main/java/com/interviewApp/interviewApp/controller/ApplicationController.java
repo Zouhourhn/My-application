@@ -1,6 +1,7 @@
 package com.interviewApp.interviewApp.controller;
 
 import com.interviewApp.interviewApp.dtos.ApiResponse;
+import com.interviewApp.interviewApp.dtos.ApplyApplicationRequest;
 import com.interviewApp.interviewApp.services.ApplicationService;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
@@ -47,13 +48,15 @@ public class ApplicationController {
                 .build();
     }
 
-    @GetMapping("/user/{userId}/offer/{offerId}")
-    public ApiResponse create(@PathVariable Long userId, @PathVariable Long offerId) {
+    @PostMapping("/apply")
+    public ApiResponse create(
+            @RequestBody ApplyApplicationRequest request
+    ) {
         return ApiResponse.builder()
                 .status(HttpStatus.OK)
                 .message("Application submitted successfully")
                 .code(HttpStatus.OK.value())
-                .data(applicationService.create(userId, offerId))
+                .data(applicationService.create(request))
                 .build();
     }
 

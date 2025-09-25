@@ -31,6 +31,15 @@ public class EntretienController {
                 .data(entretienService.findById(id))
                 .build();
     }
+    @GetMapping("/application/{applicationId}")
+    public ApiResponse findByApplication(@PathVariable Long applicationId){
+        return ApiResponse.builder()
+                .message("Entretien retrieved successfully")
+                .status(HttpStatus.OK)
+                .code(HttpStatus.OK.value())
+                .data(entretienService.findByApplication(applicationId))
+                .build();
+    }
     @GetMapping("/user/{userId}")
     public ApiResponse findByUser(@PathVariable Long userId){
         return ApiResponse.builder()

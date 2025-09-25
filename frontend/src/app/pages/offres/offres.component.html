@@ -5,12 +5,12 @@
     <mat-card-header class="d-flex justify-content-between">
         <mat-card-title>{{ 'My offers' | translate}}</mat-card-title>
         <div class="d-flex justify-content-between align-items-center">
-        @if(currentRole[0]=='RECRUTEUR'){
+        @if(currentRole=='RECRUTEUR'){
             <button mat-button (click)="addOffre(null)" mat-flat-button color="primary">{{'Add offre' |
             translate}}</button>
-            }
-            <button mat-button (click)="fetchOffres()" mat-flat-button color="primary" class="m-l-6">{{'Refresh' |
-            translate}}</button>
+        }
+        <button mat-button (click)="fetchOffres()" mat-flat-button color="primary" class="m-l-6">{{'Refresh' |
+        translate}}</button>
         </div>
         <!-- <mat-card-subtitle class="mat-body-1">get nore item with pagination</mat-card-subtitle> -->
     </mat-card-header>
@@ -90,7 +90,7 @@
                         <span class="f-s-14">{{ 'Details' | translate }}</span>
                         </div>
                     </button>
-                    @if(currentRole[0] == 'RECRUTEUR'){
+                    @if(currentRole == 'RECRUTEUR'){
                     <button mat-menu-item (click)="addOffre(element)">
                         <div class="d-flex align-items-center gap-4">
                         <i-tabler name="pencil"></i-tabler>
@@ -98,7 +98,7 @@
                         </div>
                     </button>
                     }
-                    @if(currentRole[0] == 'RECRUTEUR'){
+                    @if(currentRole == 'RECRUTEUR'){
                         <button mat-menu-item (click)="delete(element.id)">
                             <div class="d-flex align-items-center gap-4">
                             <i-tabler name="trash"></i-tabler>
@@ -106,25 +106,25 @@
                             </div>
                         </button>
                     }
-                    @if(currentRole[0] == 'USER'){
+                    @if(currentRole == 'USER'){
                         @if(canApply(element)){
-                            <button mat-menu-item (click)="apply(element.id)">
+                            <button mat-menu-item (click)="apply(element)">
                                 <div class="d-flex align-items-center gap-4">
                                 <i-tabler name="plus"></i-tabler>
                                 <span class="f-s-14">{{ 'Apply' | translate }}</span>
                                 </div>
                             </button>
                         }
-                        @else{
+                        <!-- @else{
                             <button mat-menu-item (click)="cancel(element.id)">
                                 <div class="d-flex align-items-center gap-4">
                                 <i-tabler name="minus"></i-tabler>
                                 <span class="f-s-14">{{ 'Cancel application' | translate }}</span>
                                 </div>
                             </button>
-                        }
+                        } -->
                     }
-                    @if(currentRole[0] == 'RECRUTEUR' || currentRole[0] == 'ADMIN'){
+                    @if(currentRole == 'RECRUTEUR' || currentRole == 'ADMIN'){
                         <button mat-menu-item (click)="seeApplications(element.id)">
                             <div class="d-flex align-items-center gap-4">
                             <i-tabler name="eye"></i-tabler>

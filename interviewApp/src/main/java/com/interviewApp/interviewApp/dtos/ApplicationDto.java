@@ -17,6 +17,7 @@ public class ApplicationDto {
     private String status;
     private OffreDto offre;
     private String comment;
+    private CurriculumDto curriculum;
 
 
 
@@ -28,6 +29,7 @@ public class ApplicationDto {
                 .status(application.getStatus())
                 .offre(OffreDto.fromEntity(application.getOffre()))
                 .comment(application.getComment())
+                .curriculum(CurriculumDto.fromEntity(application.getCurriculum()))
                 .build();
     }
 }

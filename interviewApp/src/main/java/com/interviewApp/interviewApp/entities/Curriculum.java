@@ -35,6 +35,9 @@ public class Curriculum {
     )
     private List<Competence> competences = new ArrayList<>();
 
+    @OneToOne(mappedBy = "curriculum")
+    private Application application;
+
     @PrePersist
     public void prePersist() {
         createdAt = LocalDateTime.now();

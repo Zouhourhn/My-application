@@ -1,0 +1,63 @@
+<h5 mat-dialog-title class="mat-subtitle-1">{{ 'Submit application' | translate }}</h5>
+
+<mat-dialog-content style="max-width: 700px">
+    <div class="d-flex align-items-center m-t-24 m-b-12">
+        <button mat-mini-fab class="bg-light-primary shadow-none rounded icon-48">
+            <i-tabler name="file" class="icon-20 d-flex text-primary"></i-tabler>
+        </button>
+        <div class="m-l-16 w-100">
+            <span class="f-s-14">
+                {{ 'Offer' | translate }}
+            </span>
+            <h5 class="f-s-16 f-w-600 m-0 m-b-4">{{ data?.offer?.title}}</h5>
+        </div>
+    </div>
+    <div class="d-flex align-items-center m-t-24 m-b-12">
+        <button mat-mini-fab class="bg-light-primary shadow-none rounded icon-48">
+            <i-tabler name="calendar" class="icon-20 d-flex text-primary"></i-tabler>
+        </button>
+        <div class="m-l-16 w-100">
+            <span class="f-s-14">
+                {{ 'Created at' | translate }}
+            </span>
+            <h5 class="f-s-16 f-w-600 m-0 m-b-4">{{ data?.offer?.createdAt | date : 'dd/MM/yyy HH:mm'}}</h5>
+        </div>
+    </div>
+    <form class="m-b-30" [formGroup]="form" (ngSubmit)="submit()">
+        <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">{{ 'Select a cv' | translate }}</mat-label>
+        @if(cvs.length == 0){
+            <span class="bg-light-error text-error rounded f-w-600 p-12 p-y-6 f-s-14 m-r-4" style="display: flex; gap: 1rem; align-items : center">                
+                <i-tabler name="exclamation-circle"></i-tabler>
+                {{ 'You have 0 cv, please create at least one !' }}
+            </span>
+        }
+        <div class="cv-container">
+            @for(cv of cvs; track cv){
+            <div class="cv-item" (click)="handleCvSelect(cv)" [class.selected]="selectedCv?.id === cv.id">
+                <div class="icon">
+                    <i-tabler name="file"></i-tabler>
+                </div>
+                <span>
+                    {{ cv.title }}
+                </span>
+            </div>
+            }
+        </div>
+        <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">{{ 'Comment' | translate }}</mat-label>
+        <mat-form-field appearance="outline" class="w-100" color="primary">
+            <input matInput formControlName="comment" type="text" />
+            <!-- @if(f['comment'].touched && f['comment'].invalid){
+            <mat-hint class="m-b-16 error-msg">
+                @if(f['comment'].errors && f['comment'].errors['required']){
+                <div class="text-error">
+                    {{ 'Comment is required' | translate }}
+                </div>
+                }
+            </mat-hint>
+            } -->
+        </mat-form-field>
+        <button mat-flat-button color="primary" class="w-100" [disabled]="!form.valid || !selectedCv">
+            {{ 'Submit' | translate }}
+        </button>
+    </form>
+</mat-dialog-content>

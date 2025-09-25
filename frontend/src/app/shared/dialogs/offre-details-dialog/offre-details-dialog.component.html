@@ -14,9 +14,14 @@
                             {{ 'Recruteur' | translate }}
                         </span>
                         <h5 class="f-s-16 f-w-600 m-0 m-b-4">Name : {{ offre?.recruteur?.firstName }} {{ offre?.recruteur?.lastName }}</h5>
-                        <span class="f-s-14">
-                            Email : {{ offre?.recruteur?.email }}
-                        </span>
+                        <div style="display: flex; flex-direction: column; gap: 1rem;">
+                            <span class="f-s-14">
+                                Email : {{ offre?.recruteur?.email }}
+                            </span>
+                            <span class="f-s-14">
+                                {{'Created at' | translate}} : {{ offre?.createdAt | date : 'dd/MM/yyy HH:mm' }}
+                            </span>
+                        </div>
                     </div>
                 </div>
         }
@@ -70,7 +75,7 @@
                             {{ 'Applicants' | translate }}
                         </span>
                         @if(offre?.applications?.length  == 0){
-                            <h5 class="f-s-16 f-w-600 m-0 m-b-4">{{ 'No application available at this moment' | translate }}</h5>
+                            <h5 class="f-s-16 f-w-600 m-0 m-b-4">{{ '0 Applicants' | translate }}</h5>
                         }@else{
                             <h5 class="f-s-16 f-w-600 m-0 m-b-4">{{ offre?.applications?.length }}</h5>
                         }

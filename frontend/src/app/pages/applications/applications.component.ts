@@ -6,18 +6,17 @@ import { Router } from '@angular/router';
 import { EMPTY, switchMap, tap } from 'rxjs';
 import { EmptyDataComponent } from 'src/app/components/empty-data/empty-data.component';
 import { Application } from 'src/app/core/models/application.model';
-import { Offre } from 'src/app/core/models/offre.model';
+import { Entretien } from 'src/app/core/models/entretien.model';
 import { ApplicationService } from 'src/app/core/services/application.service';
 import { AuthService } from 'src/app/core/services/auth.service';
+import { EntretienService } from 'src/app/core/services/entretien.service';
 import { MessageService } from 'src/app/core/services/message.service';
-import { OffreService } from 'src/app/core/services/offre.service';
-import { AddCcompetenceDialogComponent } from 'src/app/shared/dialogs/add-competence-dialog/add-competence-dialog.component';
-import { AddOffreDialogComponent } from 'src/app/shared/dialogs/add-offre-dialog/add-offre-dialog.component';
 import { ConfirmDeleteDialogComponent } from 'src/app/shared/dialogs/confirm-delete-dialog/confirm-delete-dialog.component';
 import { CreateEntretienDialog } from 'src/app/shared/dialogs/create-entetien-dialog/create-entretien-dialog.component';
-import { OffreApplicationsDialogComponent } from 'src/app/shared/dialogs/offre-applications-dialog/offre-applications-dialog.component';
+import { EntretienDetailsDialogComponent } from 'src/app/shared/dialogs/entretien-details-dialog/entretien-details-dialog.component';
 import { OffreDetailsDialogComponent } from 'src/app/shared/dialogs/offre-details-dialog/offre-details-dialog.component';
 import { SharedModule } from 'src/app/shared/shared/shared.module';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-applications',
@@ -36,6 +35,7 @@ export class ApplicationsComponent implements OnInit{
     private _application : ApplicationService,
     public dialog: MatDialog,
     private _message : MessageService,
+    private _entretien : EntretienService,
     private _router : Router
   ){}
 
@@ -49,6 +49,7 @@ export class ApplicationsComponent implements OnInit{
   loading = true;
   currentUserId : string;
   title = "Applications";
+  associatedEntretien : Entretien;
 
   dataSource : MatTableDataSource<Application> = new MatTableDataSource<Application>();
 
@@ -120,6 +121,12 @@ export class ApplicationsComponent implements OnInit{
     //   })
   }
 
+  seeCV(appl : Application){
+    console.log(appl)
+    const url = `${environment.apiUrl}/api/files/${appl.curriculum.file}`;
+      window.open(url, '_blank');
+  }
+
   approveApplication(id : string){
     const dialogRef = this.dialog.open(CreateEntretienDialog, { data : { id }, width : '700px' });
       dialogRef.afterClosed().subscribe((result) => {
@@ -134,6 +141,29 @@ export class ApplicationsComponent implements OnInit{
       })
   }
   declineApplication(id : string){
+    const dialogRef = this.dialog.open(ConfirmDeleteDialogComponent, { data : id });
+          dialogRef.afterClosed().subscribe((result) => {
+            //handle delete here
+            if(!result || !result.event) return;
+            if(result.event.answer == false) return;
+            this._application.decline(id).subscribe(
+              res=>{
+                  const index = this.applications.findIndex(a=>a.id == res.data!.id);
+                  this.applications[index] = res.data!;
+                  this.applications = [...this.applications];
+                  this.filteredApplications = this.applications;
+                  this.refreshMatTable(this.filteredApplications);
+              }
+          )
+          })
+    }
 
+  seeEntretienDetails(id : string){
+    this._entretien.findByApplication(id).subscribe(
+      res=>{
+        this.associatedEntretien = res.data!;
+      }
+    )
+    const dialogRef = this.dialog.open(EntretienDetailsDialogComponent, { data : { id }, width : '700px' });
   }
 }

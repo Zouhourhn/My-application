@@ -57,6 +57,14 @@ public class EntretienService {
         Entretien savedEntretien = entretienRepository.save(entretien);
         return EntretienDto.fromEntity(savedEntretien);
     }
+
+    public EntretienDto findByApplication(Long applicationId){
+        Application application = applicationService.findById(applicationId);
+        if(application == null){
+            throw new EntityNotFoundException("Application not found");
+        }
+        return EntretienDto.fromEntity(entretienRepository.findByApplication(application.getId()));
+    }
     public ApplicationDto create(AddEntretienRequest request){
         Application application = applicationService.findById(request.getApplicationId());
         //accept the application

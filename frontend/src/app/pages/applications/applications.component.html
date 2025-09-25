@@ -96,6 +96,22 @@
                                 </div>
                             </button>
                             }
+                            @if(currentRole == 'RECRUTEUR' || currentRole == 'ADMIN'){
+                            <button mat-menu-item (click)="seeCV(element)">
+                                <div class="d-flex align-items-center gap-4">
+                                    <i-tabler name="file-cv"></i-tabler>
+                                    <span class="f-s-14">{{ 'See cv' | translate }}</span>
+                                </div>
+                            </button>
+                            }
+                            @if((currentRole == 'RECRUTEUR' || currentRole == 'USER') && element.status == 'Accepted' ){
+                            <button mat-menu-item (click)="seeEntretienDetails(element.id)">
+                                <div class="d-flex align-items-center gap-4">
+                                    <i-tabler name="calendar-stats"></i-tabler>
+                                    <span class="f-s-14">{{ 'See entretien' | translate }}</span>
+                                </div>
+                            </button>
+                            }
                         </mat-menu>
                     </td>
                 </ng-container>

@@ -31,7 +31,11 @@
     @if(authenticatedUser$ | async; as user){
       <div class="p-24 m-t-auto profile-bar">
         <div class="bg-light-accent d-flex align-items-center rounded p-16">
-          <img src="{{ imagesUrl }}/{{ user.image }}" class="rounded-circle" style="width: 40px;aspect-ratio: 1/1;" />
+          @if(!user?.image){
+            <img src="./assets/images/profile/user-1.jpg" class="rounded-circle" style="width: 40px;aspect-ratio: 1/1;" />
+          }@else{
+            <img src="{{ filesUrl }}/{{ user?.image }}" class="rounded-circle" style="width: 40px;aspect-ratio: 1/1;" />
+          }
           <div class="m-l-16">
             <h4 class="mat-subtitle-2 f-w-600">{{ user.fullName }}</h4>
             <!-- <span class="p-x-8 p-y-4 bg-light f-w-600 rounded-pill f-s-12">
@@ -67,9 +71,9 @@
   @if(authenticatedUser$ | async; as user){
     <div class="p-24 m-t-auto profile-bar">
       <div class="bg-light-accent d-flex align-items-center rounded p-16">
-        <img src="/assets/images/profile/user-1.jpg" class="rounded-circle" width="40" />
+        <img src="{{ filesUrl }}/{{ user.image }}" class="rounded-circle" width="40" />
         <div class="m-l-16">
-          <h4 class="mat-subtitle-2 f-w-600">{{ user.fullName }}</h4>
+          <h4 class="mat-subtitle-2 f-w-600">{{ user?.fullName }}</h4>
           <!-- <span class="p-x-8 p-y-4 bg-light f-w-600 rounded-pill f-s-12">
             {{ user?.company?.name }}
           </span> -->

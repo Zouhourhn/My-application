@@ -1,5 +1,6 @@
 package com.interviewApp.interviewApp.repository;
 
+import com.interviewApp.interviewApp.dtos.EntretienDto;
 import com.interviewApp.interviewApp.entities.Entretien;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -18,4 +19,7 @@ public interface EntretienRepository extends JpaRepository<Entretien, Long> {
 
     @Query("select e from Entretien e where e.application.id= :applicationId and e.application.user.id = :userId")
     List<Entretien> findByApplicationAndUser(@Param("applicationId") Long applicationId, @Param("userId") Long userId);
+
+    @Query("select e from Entretien e where e.application.id = :id")
+    Entretien findByApplication(Long id);
 }
