@@ -3,6 +3,7 @@ import { ApplicationService } from 'src/app/core/services/application.service';
 import { AuthService } from 'src/app/core/services/auth.service';
 import { EntretienService } from 'src/app/core/services/entretien.service';
 import { OffreService } from 'src/app/core/services/offre.service';
+import { ReclamService } from 'src/app/core/services/reclam.service';
 import { UserService } from 'src/app/core/services/users.service';
 import { SharedModule } from 'src/app/shared/shared/shared.module';
 
@@ -22,13 +23,15 @@ export class Admin1DashboardComponent implements OnInit{
         private _entretien : EntretienService,
         private _offers : OffreService,
         private _auth : AuthService,
-        private _user : UserService
+        private _user : UserService,
+        private _reclams : ReclamService,
       ){}
     
       entretiens  = 0;
       applications =0;
       offres = 0;
       users = 0;
+      reclamations = 0;
       currentUserId : string;
     
       ngOnInit(): void {
@@ -37,6 +40,7 @@ export class Admin1DashboardComponent implements OnInit{
         this.fetchEntretiens();
         this.fetchOffers();
         this.fetchUsers();
+        this.fetchReclamations();
       }
     
       initUser(){
@@ -51,6 +55,13 @@ export class Admin1DashboardComponent implements OnInit{
         this._application.findAll().subscribe(
           res=>{
             this.applications = res.data!.length;
+          }
+        )
+      }
+      fetchReclamations(){
+        this._reclams.findAll().subscribe(
+          res=>{
+            this.reclamations = res.data!.length;
           }
         )
       }
