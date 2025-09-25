@@ -6,11 +6,11 @@
 <mat-dialog-content style="max-width: 600px">
     <div class="text-center">
         <div class="d-block m-b-10">
-            @if(user?.image){
-            <img src="./assets/images/profile/user-1.jpg" alt="{{ user?.firstName }} {{ user?.lastName }}"
+            @if(!user?.image){
+            <img src="./assets/images/profile/user-1.jpg"
                 class="rounded-circle border p-5" width="150" style="aspect-ratio: 1/1;">
             }@else{
-                <img src="{{filesUrl}}/{{user?.image}}" alt="{{ user?.firstName }} {{ user?.lastName }}"
+                <img src="{{filesUrl}}/{{user?.image}}"
                     class="rounded-circle border p-5" width="150" style="aspect-ratio: 1/1;">
             }
         </div>
