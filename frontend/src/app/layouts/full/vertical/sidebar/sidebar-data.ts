@@ -9,7 +9,7 @@ export const navItems: NavItem[] = [
     displayName: 'Dashboard',
     iconName: 'dashboard',
     route: '/admin/dashboard',
-    roles : ['Admin']
+    roles : ['ADMIN']
   },
   {
     displayName: 'Admins',

@@ -27,7 +27,7 @@ public class UserController {
 
     @GetMapping
     public ApiResponse  findAll(
-            @RequestParam String roles
+            @RequestParam(required = false) String roles
     ) {
         return ApiResponse.builder()
                 .status(HttpStatus.OK)
