@@ -4,9 +4,6 @@ import { FullComponent } from './layouts/full/full.component';
 import { AuthGuard } from './core/guards/auth.guard';
 import { AccountSettingHomeComponent } from './pages/account-settings/account-setting-home/account-setting-home.component';
 import { AdminGuard } from './core/guards/admin.guard';
-import { EngnieerGuard } from './core/guards/engineer.guard';
-import { LeaderGuard } from './core/guards/leader.guard';
-import { ClientGuard } from './core/guards/client.guard';
 import { UserGuard } from './core/guards/user.guard';
 import { RecruteurGuard } from './core/guards/recruteur.guard';
 import { AppChatComponent } from './pages/chat/chat.component';
@@ -21,24 +18,6 @@ export const routes: Routes = [
         path: '',
         redirectTo: '/auth',
         pathMatch: 'full',
-      },
-      
-      {
-        path : 'tasks',
-        loadComponent: () => import('./pages/tasks/tasks.component').then(m => m.TasksComponent),
-      },
-      {
-        path : 'tasks/:id',
-        loadComponent: () => import('./pages/task-details/task-details.component').then(m => m.TaskDetailsComponent),
-      },
-      {
-        path : 'notifications',
-        loadComponent: () => import('./pages/notifications/notifications.component').then(m => m.NotificationsComponent),
-      },
-      //projects route
-      {
-        path : 'projects',
-        loadChildren : ()=>import('./pages/project-details/project-details.routes').then(m => m.ProjectDetailsRoutes),
       },
       {
         path: 'account',
@@ -113,45 +92,6 @@ export const routes: Routes = [
       {
         path: 'reclamations',
         component: ReclamsComponent,
-      },
-      {
-        path: 'leader',
-        canActivate : [ AuthGuard, LeaderGuard ],
-        children: [
-          {
-            path: '',
-            loadChildren: () =>
-              import('./routes/leader.routes').then(
-                (m) => m.LeaderRoutes
-              ),
-          },
-        ],
-      },
-      {
-        path: 'engineer',
-        canActivate : [ AuthGuard, EngnieerGuard ],
-        children: [
-          {
-            path: '',
-            loadChildren: () =>
-              import('./routes/engineer.routes').then(
-                (m) => m.EngineerRoutes
-              ),
-          },
-        ],
-      },
-      {
-        path: 'client',
-        canActivate : [ AuthGuard, ClientGuard ],
-        children: [
-          {
-            path: '',
-            loadChildren: () =>
-              import('./routes/client.routes').then(
-                (m) => m.ClientRoutes
-              ),
-          },
-        ],
       },
     ],
   },

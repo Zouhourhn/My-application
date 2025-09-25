@@ -120,7 +120,7 @@ export class UserService {
       if (filter.roles) url += `roles=${filter.roles.join('-')}&`;
     }
 
-    return this._http.get<ApiResponse<{ users :  User[], total : number}>>(`${url}`);
+    return this._http.get<ApiResponse<User[]>>(`${url}`);
   }
   findMyClients(id : string){
     let url = `${this.baseUrl}/${id}/clients`;

@@ -70,33 +70,4 @@ export const RecruteurRoutes: Routes = [
                 }
             ]
         }
-    // {
-    //     path : 'projects',
-    //     // loadComponent : ()=>import('../pages/projects/projects.component').then(m => m.ProjectsComponent),
-    //     data : {
-    //         role : 'Client'
-    //     },
-    //     children : [
-    //         {
-    //             path : '',
-    //             redirectTo : '',
-    //             pathMatch : 'full'
-    //         },
-    //         {
-    //             path : '',
-    //             loadComponent : ()=>import('../pages/projects/projects.component').then(m => m.ProjectsComponent),
-    //         },
-    //         {
-    //             path : ':id',
-    //             loadChildren : ()=>import('../pages/project-details/project-details.routes').then(m => m.ProjectDetailsRoutes)
-    //         },
-    //     ]
-    // },
-    // {
-    //     path : 'reclamations',
-    //     loadComponent : ()=>import('../pages/reclamations/reclamations.component').then(m => m.ReclamationsComponent),
-    //     data : {
-    //         role : 'Client',
-    //     }
-    // }
 ];

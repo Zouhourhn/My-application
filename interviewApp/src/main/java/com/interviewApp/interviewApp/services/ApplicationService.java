@@ -2,7 +2,6 @@ package com.interviewApp.interviewApp.services;
 
 import com.interviewApp.interviewApp.dtos.ApplicationDto;
 import com.interviewApp.interviewApp.dtos.ApplyApplicationRequest;
-import com.interviewApp.interviewApp.dtos.OfferWithApplicationsDto;
 import com.interviewApp.interviewApp.entities.Application;
 import com.interviewApp.interviewApp.entities.Curriculum;
 import com.interviewApp.interviewApp.entities.Offre;
@@ -60,6 +59,10 @@ public class ApplicationService {
 
     public List<ApplicationDto> findByUser(Long userId) {
         return applicationRepository.findByUser(userId).stream().map(ApplicationDto::fromEntity).toList();
+    }
+
+    public List<Application> findEntityByUser(Long userId) {
+        return applicationRepository.findByUser(userId);
     }
 
     public ApplicationDto create(ApplyApplicationRequest request){

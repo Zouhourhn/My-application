@@ -54,5 +54,9 @@ export class OffreService {
         return this._http.delete<ApiResponse<Offre>>(`${this.baseUrl}/${offerId}/user/${userId}/apply`)
     }
 
+    findByUser(userId : string){
+        return this._http.get<ApiResponse<Offre[]>>(`${this.baseUrl}/user/${userId}`)
+    }
+
 
 }

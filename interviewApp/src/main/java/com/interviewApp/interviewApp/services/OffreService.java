@@ -1,10 +1,7 @@
 package com.interviewApp.interviewApp.services;
 
 import com.interviewApp.interviewApp.dtos.*;
-import com.interviewApp.interviewApp.entities.Category;
-import com.interviewApp.interviewApp.entities.Competence;
-import com.interviewApp.interviewApp.entities.Offre;
-import com.interviewApp.interviewApp.entities.User;
+import com.interviewApp.interviewApp.entities.*;
 import com.interviewApp.interviewApp.exception.EntityNotFoundException;
 import com.interviewApp.interviewApp.exception.InvalidEntityException;
 import com.interviewApp.interviewApp.repository.CategoryRepository;
@@ -85,6 +82,12 @@ public class OffreService {
     public Offre findById(Long id) {
         Offre offre = offreRepository.findById(id).orElseThrow(()->new EntityNotFoundException("Offre with this id not found"));
         return offre;
+    }
+
+    public List<OffreDto> findByUser(Long userId){
+        List<Application> userApplications = applicationService.findEntityByUser(userId);
+        List<Offre> applicationsOffes = userApplications.stream().map(Application::getOffre).toList();
+        return applicationsOffes.stream().map(com.interviewApp.interviewApp.dtos.OffreDto::fromEntity).toList();
     }
 
     public OffreDto enableOffer(Long id) {

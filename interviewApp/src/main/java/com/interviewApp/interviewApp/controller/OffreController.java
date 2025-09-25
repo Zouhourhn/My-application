@@ -34,6 +34,15 @@ public class OffreController {
                 .build();
     }
 
+    @GetMapping("/user/{userId}")
+    public ApiResponse findByUser(@PathVariable Long userId){
+        return ApiResponse.builder()
+                .data(offreServicee.findByUser(userId))
+                .code(HttpStatus.OK.value())
+                .status(HttpStatus.OK)
+                .build();
+    }
+
     @PatchMapping("/{id}")
     public ApiResponse enableOffer(@PathVariable Long id){
         return ApiResponse.builder()

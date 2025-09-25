@@ -55,6 +55,12 @@ export const navItems: NavItem[] = [
   },
   // ======== recruteur ========
   {
+    displayName: 'Dashboard',
+    iconName: 'Home',
+    route: '/recruteur/dashboard',
+    roles : ['RECRUTEUR',]
+  },
+  {
     displayName: 'Offers',
     iconName: 'file',
     route: '/recruteur/offres',
