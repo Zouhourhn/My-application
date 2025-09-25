@@ -9,7 +9,6 @@ import { User } from 'src/app/core/models/user.model';
 import { MessageService } from 'src/app/core/services/message.service';
 import { UserService } from 'src/app/core/services/users.service';
 import { AddUserDialogComponent } from 'src/app/shared/dialogs/add-user-dialog/add-user-dialog.component';
-import { ChangeUserRoleDialogComponent } from 'src/app/shared/dialogs/change-user-role-dialog/change-user-role-dialog.component';
 import { ConfirmDeleteDialogComponent } from 'src/app/shared/dialogs/confirm-delete-dialog/confirm-delete-dialog.component';
 import { UpdateUserImageComponent } from 'src/app/shared/dialogs/update-user-image/update-user-image.component';
 import { UserDetailsDialogComponent } from 'src/app/shared/dialogs/user-details-dialog/user-details-dialog.component';
@@ -127,20 +126,6 @@ export class UsersComponent implements OnInit, AfterViewInit{
           }
         )
       })
-  }
-
-  changeRole(user : User){
-    const dialogRef = this.dialog.open(ChangeUserRoleDialogComponent, { data : { id : user.id, role: user.roles  }, width : '500px' });
-    dialogRef.afterClosed().subscribe((result) => {
-      if(result && result.data){
-        if(result.action == 'update'){
-          const index = this.users.findIndex(e => e.id === result.data._id)
-          this.users[index] = result.data;
-          this.filteredUsers = [...this.users];
-        }
-        this.refreshMatTable(this.filteredUsers);
-      }
-    });
   }
 
   showDetails(id : any){

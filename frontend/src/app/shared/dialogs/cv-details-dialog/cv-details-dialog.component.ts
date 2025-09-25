@@ -1,7 +1,6 @@
 import { Component, Inject, OnInit, Optional } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { SharedModule } from '../../shared/shared.module';
-import { TasksService } from 'src/app/core/services/tasks.service';
 import { Curriculum } from 'src/app/core/models/carriculum.model';
 import { CurriculumService } from 'src/app/core/services/curriculum.service';
 

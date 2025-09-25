@@ -131,14 +131,6 @@
                                 </div>
                             </button>
                             @if(role == "Admin"){
-                            <button mat-menu-item (click)="changeRole(element)">
-                                <div class="d-flex align-items-center gap-4">
-                                    <i-tabler name="switch-3"></i-tabler>
-                                    <span class="f-s-14">{{ 'Change role' | translate }}</span>
-                                </div>
-                            </button>
-                            }
-                            @if(role == "Admin"){
                             <button mat-menu-item (click)="updateAvatar(element)">
                                 <div class="d-flex align-items-center gap-4">
                                     <i-tabler name="photo-edit"></i-tabler>
