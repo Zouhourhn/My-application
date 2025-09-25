@@ -114,17 +114,14 @@ export class OffresComponent implements OnInit{
   apply(offer : Offre){
     const dialogRef = this.dialog.open(ApplyApplicationDialogComponent, { data : { offer }, width : '700px' });
       dialogRef.afterClosed().subscribe((result) => {
-        //handle delete here
-        if(!result || !result.event) return;
-        if(result.event.answer == false) return;
-        const index = this.offres.findIndex(o => o.id == offer.id);
-        if(index != -1){
-          console.log("index found");
-          this.offres[index].applications = [ ...this.offres[index].applications, result.event ]
-          this.offres = [ ...this.offres ]
-          this.filteredOffres = this.offres;
-          this.refreshMatTable(this.filteredOffres)
-        }
+          if(!result) return;
+          const index = this.offres.findIndex(o => o.id == offer.id);
+          if(index != -1){
+            this.offres[index].applications = [ ...this.offres[index].applications, result.data ]
+            this.offres = [ ...this.offres ]
+            this.filteredOffres = this.offres;
+            this.refreshMatTable(this.filteredOffres)
+          }
       })
     // this._application.apply(offerId, this.currentUserId).subscribe(
     //     res=>{

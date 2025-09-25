@@ -226,11 +226,7 @@ export class FullComponent implements OnInit {
       });
   }
 
-  authenticatedUser$ = this._auth.authenticatedUser$.pipe(
-    tap(user => {
-      console.log("user from full", user)
-    })
-  );
+  authenticatedUser$ = this._auth.authenticatedUser$;
   filesUrl = environment.filesUrl;
 
 
