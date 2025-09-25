@@ -60,7 +60,7 @@ public class ReclamationService {
 
     public ReclamationDto resolve(Long id, String status){
         Reclamation reclamation = reclamationRepository.findById(id).orElseThrow(()->new InvalidEntityException("Reclamation not found"));
-        reclamation.setType(status);
+        reclamation.setStatus(status);
         return ReclamationDto.fromEntity(reclamationRepository.save(reclamation));
     }
 }
