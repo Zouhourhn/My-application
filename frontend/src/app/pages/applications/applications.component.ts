@@ -67,7 +67,7 @@ export class ApplicationsComponent implements OnInit{
       tap(user => {
         this.currentRole = user?.roles[0];
         this.currentUserId = user!.id;
-        if(this.currentRole == 'USER') this.title = 'My Applications';
+        if(this.currentRole == 'USER') this.title = 'My applications';
       }),
       switchMap(user => {
         if(this.currentRole.includes('RECRUTEUR')){

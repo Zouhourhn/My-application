@@ -126,8 +126,12 @@
                             </button>
                             <button mat-menu-item (click)="disableUser(element.id)">
                                 <div class="d-flex align-items-center gap-4">
-                                    <i-tabler name="{{ element.enabled ? 'user-off' : 'user-check' | translate }}"></i-tabler>
-                                    <span class="f-s-14">{{ element.enabled ? 'Disable' : 'Enable' | translate }}</span>
+                                    <i-tabler name="{{ element.enabled ? 'user-off' : 'user-check' }}"></i-tabler>
+                                    @if(element.enabled){
+                                        <span class="f-s-14">{{ 'Disable' | translate }}</span>
+                                    }@else{
+                                        <span class="f-s-14">{{ 'Enable' | translate }}</span>
+                                    }
                                 </div>
                             </button>
                             @if(role == "Admin"){

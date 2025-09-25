@@ -149,11 +149,11 @@ export class HeaderComponent implements OnInit{
       }
     );
     // this.fetchNotifications();
-    this.notifications$.subscribe(
-      res=> {
-        this.serverNotifications = res!;
-      }
-    );
+    // this.notifications$.subscribe(
+    //   res=> {
+    //     this.serverNotifications = res!;
+    //   }
+    // );
     // this._socketService.receiveEvent().subscribe(
     //   (event  : any) => {
     //     this._notificationService.setNotifications(event);

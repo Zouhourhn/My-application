@@ -31,8 +31,8 @@
         }
         <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">{{ 'Visibility' | translate }}</mat-label>
         <div class="d-flex align-items-center m-b-12 m-t-12">
-            <mat-checkbox formControlName="visibility" color="primary">Do you want this cv to be visible
-                ?</mat-checkbox>
+            <mat-checkbox formControlName="visibility" color="primary">{{ 'Do you want this cv to be visible
+                ?'| translate  }}</mat-checkbox>
         </div>
         <button mat-flat-button color="primary" class="w-100" [disabled]="!form.valid">
             {{ 'Submit' | translate }}
