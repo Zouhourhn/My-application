@@ -1,5 +1,4 @@
 import { Component, ViewChild, ElementRef, OnInit } from '@angular/core';
-import { messages } from './chat-data';
 import { CommonModule } from '@angular/common';
 import { NgScrollbarModule } from 'ngx-scrollbar';
 import { TablerIconsModule } from 'angular-tabler-icons';
@@ -10,10 +9,10 @@ import { ConversationService } from 'src/app/core/services/conversation.service'
 import { AuthService } from 'src/app/core/services/auth.service';
 import { EMPTY, map, switchMap, tap } from 'rxjs';
 import { Conversation } from 'src/app/core/models/conversation.model';
-import { Message } from 'src/app/core/models/message.model';
 import { ActivatedRoute } from '@angular/router';
 import { User } from 'src/app/core/models/user.model';
 import { UserService } from 'src/app/core/services/users.service';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-chat',
@@ -39,12 +38,12 @@ export class AppChatComponent implements OnInit{
   // MESSAGE
   selectedMessage: any;
 
-  public messages: Array<any> = messages;
   selectedConversation : Conversation | null = null;
   conversations : Conversation[] = [];
   filteredConversations : Conversation[] = [];
   selectedUser : User;
   currentUserId : string;
+  filesUrl = environment.filesUrl;
 
   constructor(
     private _chat : ChatService,
@@ -53,8 +52,7 @@ export class AppChatComponent implements OnInit{
     private _user : UserService,
     private _activatedRoute : ActivatedRoute
   ) {
-    this.selectedMessage = this.messages[0];
-    _chat.connect();
+    // _chat.connect();
   }
 
   @ViewChild('myInput', { static: true }) myInput: ElementRef =

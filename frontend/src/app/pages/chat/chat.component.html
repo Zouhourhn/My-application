@@ -73,7 +73,9 @@
         <mat-icon>short_text</mat-icon>
       </button>
       <div class="d-flex align-items-center">
-        <img src="{{ selectedMessage.photo }}" width="40" class="rounded-circle" />
+        @if(selectedUser?.image){
+          <img src="{{ filesUrl }}/{{ selectedUser?.image }}" width="40" class="rounded-circle" />
+        }
         <div class="mat-subtitle-1 f-s-16 f-w-600 m-b-0 m-l-16">
           {{ selectedUser?.firstName }} {{ selectedUser?.lastName }}
         </div>
