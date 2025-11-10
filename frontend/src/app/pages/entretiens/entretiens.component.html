@@ -76,6 +76,12 @@
                                     <span class="f-s-14">{{ 'Update' | translate }}</span>
                                 </div>
                             </button>
+                            <button mat-menu-item (click)="delete(element.id)">
+                                <div class="d-flex align-items-center gap-4">
+                                    <i-tabler name="trash"></i-tabler>
+                                    <span class="f-s-14">{{ 'Delete' | translate }}</span>
+                                </div>
+                            </button>
                             }
                         </mat-menu>
                     </td>

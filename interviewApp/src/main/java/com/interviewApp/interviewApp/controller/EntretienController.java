@@ -31,6 +31,17 @@ public class EntretienController {
                 .data(entretienService.findById(id))
                 .build();
     }
+
+    @DeleteMapping("/{id}")
+    public ApiResponse delete(@PathVariable Long id){
+        return ApiResponse.builder()
+                .message("Entretien deleted successfully")
+                .status(HttpStatus.OK)
+                .code(HttpStatus.OK.value())
+                .data(entretienService.delete(id))
+                .build();
+    }
+
     @GetMapping("/application/{applicationId}")
     public ApiResponse findByApplication(@PathVariable Long applicationId){
         return ApiResponse.builder()
