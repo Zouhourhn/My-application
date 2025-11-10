@@ -81,7 +81,7 @@
                         <span class="f-s-14">{{ 'Details' | translate }}</span>
                         </div>
                     </button>
-                    @if((currentRole != 'ADMIN') && element.status != 'Resolved' ){
+                    @if((currentRole != 'ADMIN') && element.status != 'Resolved'  ){
                     <button mat-menu-item (click)="addReclamation(element)">
                         <div class="d-flex align-items-center gap-4">
                         <i-tabler name="pencil"></i-tabler>
@@ -94,6 +94,14 @@
                         <div class="d-flex align-items-center gap-4">
                         <i-tabler name="pencil"></i-tabler>
                         <span class="f-s-14">{{ 'Update status' | translate }}</span>
+                        </div>
+                    </button>
+                    }
+                    @if(element.user.id == currentUserId && element.status != 'Resolved'){
+                    <button mat-menu-item (click)="delete(element.id)">
+                        <div class="d-flex align-items-center gap-4">
+                        <i-tabler name="trash"></i-tabler>
+                        <span class="f-s-14">{{ 'Delete' | translate }}</span>
                         </div>
                     </button>
                     }
